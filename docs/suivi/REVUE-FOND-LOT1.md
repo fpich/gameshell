@@ -1,0 +1,43 @@
+# 🔍 Revue transversale + audit adversarial — Lot 1 (commit a0fa62c)
+
+> Toutes les missions ayant déjà été relues une à une sur le fond (300/300,
+> revue personnelle chapitre par chapitre), ce lot applique l'approche transversale
+> demandée : cohérence monde↔sim↔histoires, puis audit adversarial (mauvaises
+> commandes, non-fuite A8). Ne pas juste relire : bilan nouveau ci-dessous.
+
+## 1. Cohérence monde ↔ simulation ↔ histoires (corrigée)
+
+| Problème | Détail | Correction |
+|---|---|---|
+| Double casquette 10.0.0.99 | pirate dans auth.log (3 mondes), ch4/ch18 espace, ch7 japon, ch8 reseau — mais « allié » dans sim hosts/net.rs et les débannissements espace 20.4 / japon 18.5 | IP alliée dédiée **10.0.0.50** (sim hosts, bans camp1/2, net.rs, espace 20.4, japon 18.5, fail2ban.log espace). .99 reste pirate partout |
+| fail2ban.log reseau ≠ sim | log UNBAN .66 vs bans sim [.66,.254] ; 14.1/14.2/10.4 incohérents | bans sim camp3 = [.66,.99,.254] ; log = BAN .66/.99/.254 (UNBAN supprimé) — 10.4 `grep BAN` ne matche plus que des BAN, 14.1 rétro vraie, 14.2 traçable |
+| Fuite hostname | monde-japon-gen auth.log ligne 2 « orion7 » (visible dans grep 7.1) | → « shiro » |
+| processus_suspects.txt espace | PID 8888/7777 inexistants dans sim | → 9999 backdoor + 4242 corbeau_miner (sim camp1) |
+| C13 non détecté | « PIERRE » en majuscules dans vaisseau-gen.sh (test case-sensitif) | → « Boz Tark » + test renforcé (variante to_uppercase) |
+| notes.txt espace | « fail2ban pas configuré » contredit 18.1 « le videur tourne » et le log | → « fail2ban bannit à l'aveugle → vérifier les bans! » (cohérent avec le faux positif allié 20.4) |
+| Anachronismes | esp 17.3 « j'ai durci la config » avant 18.2 ; esp 19.1 « avant de modifier » après 18.2 ; res 14.4 « config vient d'être modifiée » avant ch17 | phrases réécrites sans prétention de modification antérieure |
+| esp 19.2 pré-satisfaite | 18.2 ajoute déjà « PermitRootLogin no » → check vraie à l'arrivée + histoire fausse après 19.1 | 19.2 devient « MaxAuthTries 3 » (init « MaxAuthTries 6 », non vain A17) |
+| esp 18.2 équité A8 | checks config_contains sans citer les chaînes | story cite 'PermitRootLogin no' + 'PasswordAuthentication no' |
+| Rétros fausses | esp11.1 « toutes de .66 » (4×.66+2×.99) ; res12.1 « /logs encore large » (plein 92%) ; res4.5 + jap4.5 « rien d'inquiétant » (tentative échouée dans le tail) ; esp15.1 « contrôle moteur » inexistant ; res18.2 « tourne encore » (tué en 8.5) ; res19.5 goal « Karl » (story Rosa) | toutes corrigées d'après les données réelles |
+| Prémisses propriété fausses | esp7.5, res16.4, jap5.4, jap14.5 : fichiers déjà uid 1000 = joueur | phrases « appartient à un autre » retirées |
+| Rédaction | 21 titres sans accents ; ~15 fautes (dirigez, que…tourne, Il ne faut, Ajoute-y, « : si un saut », « comprimé »→« bordereau », doublons « Chaque seconde compte »/« bataille…bataille », jap20.3 slash, jap17.1 « déflecteurs » hors-thème château) | tous corrigés |
+
+## 2. Audit adversarial (résultats nouveaux)
+
+- **A8 non-fuite** : une seule voie d'échec (`src/game/mod.rs:540` « ❌ Mission non validée. Relisez le contexte et réessayez. ») — aucun nom de commande/fichier divulgué. Test pipe live : `gsh check` à vide ❌, `ls` seul ❌ (1.1 exige `-la`), `echo pwd ls` ❌ (commande en échec, A4), puis `pwd`+check ✅.
+- **Codes phase 2 (C5)** : les 15 `code_required` distincts sont tous trouvables dans les générateurs/sim (grep automatisé) ✅.
+- **A17 non-vacuité** : `cargo test checks_systeme_jamais_vrais_au_depart` vert avec les nouvelles tables de bans ; EDGE (check vide, garbage, mauvais code, préfixes) 3×100/100 0 problèmes ; TORTURE (isolation monde réel) 3×100/100 0 problèmes.
+- **Jouabilité mécanique** : banc AUTO (required_commands seules + gsh check + gsh code, home frais `mktemp` + `rm -rf` entre campagnes) : **3× 100/100** après corrections.
+- **Rejeu pipe réel** : harness `required_commands → gsh check → gsh code` en stdin ; atteint 48/100 (camp1, jusqu'au `ssh` 10.4), 34/100 (camp2), 84/100 (camp3) — au-delà, les commandes interactives (ssh/passwd/su/nano/chroot) lisent stdin via le tampon 8 Ko du sim et avalent la suite du pipe : **artefact du mode pipe, pas un bug tty** (le jeu lit octet par octet précisément pour laisser l'entrée aux commandes). Ces missions restent validées par les bancs in-process.
+
+## 3. Bilan chiffré lot 1
+
+- 37 fichiers, +116/−108 ; testeur SUCCÈS 7/7 (build 0 erreur, cargo test **105/105**, clippy -D warnings 0, fmt 0, run_tests **57/57**, AUTO 3×100/100, EDGE 3×100/100) ; review-fast OK.
+- docs/suivi : campagne2/ch14.md + campagne3/ch01–ch06.md créés (couverture 60/60 chapitres).
+
+## 4. Points restants connus (non bloquants, documentés)
+
+- sshd_config : les missions ajoutent les directives en fin de fichier après « yes » ; sur un sshd réel la première valeur gagne — note pédagogique à l'oral (sim OK).
+- Redondances assumées (même commande+check dans 2 missions) : ex. esp 14.4≈16.4, 19.4≈17.3 — choix de design, pas des bugs.
+- Bloom « Créer » parfois haut pour des missions d'application (esp act 5, res 18.2/19.2/20.3, jap 19.3/19.4) — calibration optionnelle.
+- tu/vous mélangé dans quelques dialogues reseau (4.2, 20.1) — cosmétique.

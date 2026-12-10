@@ -6,11 +6,16 @@
 
 ## En bref
 
+> **Lot 1 revue du fond (a0fa62c)** : 300 missions relues une à une + corrections
+> cohérence monde/sim/histoires (IP alliée 10.0.0.50, fail2ban aligné, anachronismes,
+> rétros fausses, 21 titres accentués, ~15 fautes) + audit adversarial (A8, A17, codes).
+> Bilan : `docs/suivi/REVUE-FOND-LOT1.md`.
+
 | Indicateur | Valeur |
 |------------|--------|
 | Version | **2.0.0** |
 | Campagnes | 3 × 100 missions EN DUR (20 chapitres × 5, 5 actes × 20) |
-| Conformité cargo | **103/103** (`cargo test --release`) |
+| Conformité cargo | **105/105** (`cargo test --release`) |
 | Suite moteur | **57/57** (`./tests/run_tests.sh`) |
 | Clippy | propre (`cargo clippy --release --all-targets -- -D warnings`) |
 | Formatage | `cargo fmt --check` (CI en échec sinon) |
@@ -21,7 +26,7 @@
 
 ## Tests
 
-### `cargo test --release` — 103/103
+### `cargo test --release` — 105/105
 
 | Test | Rôle |
 |------|------|
@@ -109,7 +114,7 @@
 
 - Toute modification respecte `AGENTS.md` (numérotation fixe, jamais renumérotée).
 - Avant chaque commit : `cargo clippy --release --all-targets`, `cargo fmt --check`,
-  `cargo test --release` (103/103) et `./tests/run_tests.sh` (57/57).
+  `cargo test --release` (105/105) et `./tests/run_tests.sh` (57/57).
 - Les tests tournent dans un `GAMESHELL_HOME` temporaire ; jamais sur les données réelles.
 - `git push` et publication de release : uniquement sur demande explicite du propriétaire.
 - Historique documentaire : `docs/historique/RETEX.md` et `CORRECTIONS.md` sont des records
