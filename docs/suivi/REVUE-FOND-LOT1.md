@@ -99,3 +99,9 @@ Toutes les assertions numériques des stories vérifiées contre monde/sim/requi
 ## 12. Lot 9 — synchro du suivi par chapitre
 
 Les 34 fichiers `docs/suivi/campagneN/chXX.md` concernés par les lots 1–2 ont été annotés d'une section « Corrections lots 1-2 » listant exactement les missions modifiées (extraction mécanique depuis `git diff -U0 ed6dfac..HEAD` : ~50 missions sur 34 chapitres), avec renvoi vers §1 pour le détail et le statut de rejeu.
+
+## 13. Lot 10 — robustesse A13 en live + cohérence README ↔ gsh (résultat : conforme)
+
+- **A13 live** : pipe avec ligne de 5000 caractères + octets binaires (\xff\xfe\x00) + Ctrl+D → RC=0, **0 panic**, déconnexion propre « 👋 Déconnexion (EOF) ». Troncature 4096 + nettoyage ANSI OK (règle A13 vérifiée en conditions réelles, au-delà des tests).
+- **README ↔ implémentation** : toutes les commandes `gsh` documentées (help, goal, check, code, cancel, reset, restart, export, skills) sont implémentées dans src/game/mod.rs (+ quit) ; le « gsh coh » du README est la règle C12 « textes gsh cohérents », pas une commande. Aucun écart.
+- Aucune correction requise.
