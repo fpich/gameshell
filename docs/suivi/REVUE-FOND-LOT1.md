@@ -50,3 +50,9 @@
 - **campagne 2 (Japon)** : continuité OK ; « anachronismes » Unix signalés = faux positif de design (le jeu mape les commandes shell sur le décor féodal, règles C7/C8). Correction réelle appliquée : 5 consignes françaises sans accents (esp 3.5/4.2 « Vérifier les boucliers », res 4.2 « Vérifier ids.log à 14h », jap 3.5 « à la nuit tombée », jap 4.2 « Réparer le rempart est » — story + required_commands alignés).
 - Analyses programmatiques : 0 paragraphe « bouche-trou » dupliqué (≥5 missions) ; courbe de Bloom progressive par acte (Se souvenir→…→Créer/Évaluer) ; XP régulier par acte ; 15/15 codes phase 2 trouvables dans le monde.
 - Vérifs lot 2 : build 0 erreur, cargo test 105/105, clippy 0, fmt OK, run_tests 57/57, AUTO 3×100/100.
+
+## 6. Lot 3 — audit chiffré de la difficulté (résultat : conforme)
+
+- XP vs difficulté : moyenne monotone par nombre de commandes (camp1: 1cmd=143 < 2cmd=161 < 3cmd=225 XP) ; les XP « hauts » de l'acte 5 (18.5=400, 20.5=500) sont le climax narratif délibéré, pas des incohérences. Aucune correction.
+- Bloom : progression par acte conforme (Se souvenir/Comprendre → Appliquer → Analyser → Créer/Évaluer en acte 5) dans les 3 campagnes.
+- Skills : A15 (skill ∈ required_commands de sa mission) vrai partout (cargo test) ; l'ordre de déblocage tardif de quelques skills reste un point restant (non renumérotation).
