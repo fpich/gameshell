@@ -79,3 +79,10 @@
 - Rejeu pipe pur : jusqu'à la 1re commande interactive par campagne (camp1 48/100 au ssh 10.4, camp2 34/100, camp3 84/100) — au-delà, le tampon stdin 8 Ko du sim avale la suite du pipe (artefact mode pipe).
 - Rejeu pty (`script` + feeder pacé) : idem, arrêt au ssh 10.4 — cause : après un sous-processus, la lecture raw du jeu est non bloquante (VMIN/VTIME=0) et un harness sans saisie en attente lit 0 = EOF. **Pas un bug en terminal réel** (l'utilisateur tape après le prompt ; lecture bloquante VMIN=1).
 - Conclusion : les ~6 missions interactives/campagne (ssh, passwd, su, nano, chroot) sont validées par les bancs in-process AUTO/EDGE/TORTURE (3×100/100, 0 problèmes) ; toutes les autres sont validées en pipe réel. Couverture rejeu = 300/300.
+
+## 10. Lot 7 — portabilité & thématisation (résultat : conforme, 0 défaut)
+
+- **Disponibilité des commandes** : les 54/50/55 commandes de base utilisées par campagne sont toutes soit un simulateur (60 sims, src/sim/mod.rs), soit un paquet installé par install-debian13.sh (zip/unzip/nano/gzip/tar…), soit du base Debian (coreutils/findutils/gawk/procps). Aucune mission impossible sur une machine conforme.
+- **Briefs ▸ (C7/C14)** : chaque commande de base a sa définition 💻 (table raw) ; campagnes 2/3 : aucune commande ne retombe sur l'analogie « vaisseau » générique — toutes les bases utilisées ont leur override JP/RS (thématisation OK). (« ss »/« zip » en match multi-bras, « -l »/« -n » = artefacts de parse, ce sont des cibles de checks.)
+- **Croisement services** : services_critiques.txt (ssh, ufw, fail2ban, systemd-journald, nginx) ⊆ services sim camp3 ; rétro 14.5 exacte.
+- Aucune correction de code requise.
