@@ -95,3 +95,7 @@ Toutes les assertions numériques des stories vérifiées contre monde/sim/requi
 - camp2 15.4 « Retard: village du haut - 10 koku » = ligne exacte citée + config_contains ✓ ; japon 7.1/7.2/7.3 « 4 refusés / 4 / 3 visites .66 » = auth.log réel ✓ ; espace 9.1 code « 6 » = 6 lignes Failed ✓
 - CI (.github/workflows/ci.yml) couvre toute la suite requise : clippy -D warnings, fmt --check, build --release, test --release, make-archive.sh, run_tests.sh ✓
 - Aucune correction requise.
+
+## 12. Lot 9 — synchro du suivi par chapitre
+
+Les 34 fichiers `docs/suivi/campagneN/chXX.md` concernés par les lots 1–2 ont été annotés d'une section « Corrections lots 1-2 » listant exactement les missions modifiées (extraction mécanique depuis `git diff -U0 ed6dfac..HEAD` : ~50 missions sur 34 chapitres), avec renvoi vers §1 pour le détail et le statut de rejeu.
