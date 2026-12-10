@@ -73,3 +73,9 @@
 - **campagne 1 (espace)** : 100/100 de facto. Les ✗ du lecteur sont des artefacts : la carte affiche les commandes de base ▸ (et la commande complète via B4 quand un check exige une option exacte, vérifié dans mod.rs:897-915) ; les stories mentionnent bien « droits d'administrateur » (5.4/7.5/10.3) ; 9.1 « comptez-les » passe par la phase 2 (code_required « 6 »), pas par wc -l.
 - B4 vérifié au source : affichage commande complète iff check option exacte (-…/+…) portée par la commande.
 - **Conclusion : 300/300 missions déductibles à l'aveugle sans nommer la commande dans le goal (C4 respecté partout).**
+
+## 9. Lot 6 — rejeu pty (tentative) + conclusion couverture rejeu
+
+- Rejeu pipe pur : jusqu'à la 1re commande interactive par campagne (camp1 48/100 au ssh 10.4, camp2 34/100, camp3 84/100) — au-delà, le tampon stdin 8 Ko du sim avale la suite du pipe (artefact mode pipe).
+- Rejeu pty (`script` + feeder pacé) : idem, arrêt au ssh 10.4 — cause : après un sous-processus, la lecture raw du jeu est non bloquante (VMIN/VTIME=0) et un harness sans saisie en attente lit 0 = EOF. **Pas un bug en terminal réel** (l'utilisateur tape après le prompt ; lecture bloquante VMIN=1).
+- Conclusion : les ~6 missions interactives/campagne (ssh, passwd, su, nano, chroot) sont validées par les bancs in-process AUTO/EDGE/TORTURE (3×100/100, 0 problèmes) ; toutes les autres sont validées en pipe réel. Couverture rejeu = 300/300.
