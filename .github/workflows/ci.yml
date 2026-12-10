@@ -124,7 +124,7 @@ jobs:
       - name: Install cargo-audit
         uses: taiki-e/install-action@v2
         with:
-          tool: cargo-audit@v0.21.2
+          tool: cargo-audit@0.21.2
 
       - name: cargo audit (dépendances, non bloquant)
         run: cargo audit --deny warnings || true
