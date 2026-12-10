@@ -5,7 +5,7 @@ pub fn missions() -> Vec<Mission> {
     vec![
         Mission {
             id: "12.1".into(), chapter: 12, chapter_title: "Diagnostic reseau".into(), act: 3,
-            title: "Coordonnees radio du vaisseau".into(),
+            title: "Coordonnées radio du vaisseau".into(),
             description: "Nira Okoro veut la configuration réseau complète d'Orion-7.".into(),
             story: "Nira Okoro, depuis la salle des communications, consulte une carte toute vide. « Capitaine, l'Andromède me demande nos coordonnées radio, et je n'ai rien à lui montrer. Toutes les interfaces, toutes les adresses IP du vaisseau. »\n\nElle précise: « Il me faut la configuration réseau complète: les interfaces, les adresses IP, l'état des liaisons. Vérifiez ce que le système lui-même connaît. »\n\nLe moyen le plus direct: demander la configuration réseau au système.\n\n« Montrez-moi la configuration réseau complète, Capitaine. »\n\nLes interfaces s'affichent: la boucle lo, puis eth0 avec son adresse. Nira Okoro la note.\n\n« Cette adresse, c'est notre carte d'identité dans le réseau », dit-elle. « L'Andromède pourra enfin nous joindre. »".into(),
             goal: "Affichez la configuration réseau complète du vaisseau (interfaces et IP).".into(),
@@ -47,7 +47,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "12.4".into(), chapter: 12, chapter_title: "Diagnostic reseau".into(), act: 3,
-            title: "Quels vaisseaux sont connectes?".into(),
+            title: "Quels vaisseaux sont connectés?".into(),
             description: "Quels ports du vaisseau sont en écoute?".into(),
             story: "Draz M'kal, le chef de la sécurité, regarde les portes du sas avec méfiance. « Un vaisseau peut avoir des dizaines de ports ouverts, Capitaine. Chaque port est une porte d'entrée pour un assaillant. Je veux la liste des connexions actives et des ports en écoute, avec les processus qui les gardent. »\n\nLe système connaît les ports ouverts, les connexions en cours et les programmes qui les utilisent.\n\n« Quels ports sont ouverts sur la station, et par qui? »\n\nLa liste s'affiche: le service SSH écoute sur toutes les interfaces, le courrier seulement en local. Draz M'kal compare chaque ligne à son inventaire.\n\n« Le service de commande est joignable de partout, le courrier non », constate-t-il. « C'est exactement ce que je devais vérifier avant de resserrer les accès. »".into(),
             goal: "Affichez les connexions réseau actives et les ports en écoute du vaisseau.".into(),
@@ -61,7 +61,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "12.5".into(), chapter: 12, chapter_title: "Diagnostic reseau".into(), act: 3,
-            title: "Coordonnees d'Orion-7".into(),
+            title: "Coordonnées d'Orion-7".into(),
             description: "Lisez le fichier des coordonnées de navigation.".into(),
             story: "Nira Okoro vous tend une tablette vide. « Pour le rapport à l'Andromède, j'ai besoin des coordonnées officielles de la station. Elles sont consignées dans la salle de navigation: /navigation/coordonnees/orion7.txt. »\n\nElle insiste: « Ouvrez ce fichier et lisez-moi le contenu: nous devons confirmer notre position officielle. »\n\nUn fichier texte se lit avec la commande qui affiche son contenu complet.\n\n« Lisez le fichier des coordonnées, Capitaine. »\n\nVous ouvrez le registre: secteur 7G, quadrant X-42, position et passerelle. Nira Okoro copie chaque valeur.\n\n« Ces coordonnées sont notre adresse dans l'espace », dit-elle. « Sans elles, personne ne saurait où nous trouver. »".into(),
             goal: "Lisez le fichier orion7.txt des coordonnées de navigation.".into(),

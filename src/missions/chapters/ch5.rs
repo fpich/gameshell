@@ -33,7 +33,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "5.3".into(), chapter: 5, chapter_title: "Securiser les acces".into(), act: 2,
-            title: "Rendre executable".into(),
+            title: "Rendre exécutable".into(),
             description: "Le plan de defense doit s'executer.".into(),
             story: "Vex Korshun vous montre le plan de défense de la station :\n« Capitaine, ce script plan_defense.sh est prêt : il active les\nboucliers, les logs et le pare-feu. Mais il ne peut pas s'exécuter :\nil lui manque le droit d'exécution. »\n\nIl précise que lire un fichier et l'exécuter sont deux choses\ndifférentes : ici, il faut ajouter le droit +x pour que le plan\npuisse se lancer.\n\n« Lancez ce dont il a besoin, Capitaine. Le plan de défense doit\npouvoir s'exécuter avant l'attaque. »\n\nAprès votre commande, le script passe en vert dans la liste des\npermissions : il est maintenant exécutable.\n\nVex Korshun hoche la tête : « Bien joué. Un plan inutilisable ne\nsert à rien. Dès que l'attaque commence, vous pourrez l'activer. »".into(),
             goal: "Le plan de défense ne peut pas se lancer. Il lui manque quelque chose. Corrigez.".into(),
@@ -61,7 +61,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "5.5".into(), chapter: 5, chapter_title: "Securiser les acces".into(), act: 2,
-            title: "Metadonnees".into(),
+            title: "Métadonnées".into(),
             description: "Tael Rhen veut la fiche detaillee de plan_defense.sh.".into(),
             story: "Tael Rhen, ingénieur-chef des machines, vous rejoint au poste de\ntravail :\n« Capitaine, une intrusion ne laisse pas toujours de traces visibles.\nMais chaque fichier garde son histoire : la date de sa dernière\nmodification, sa taille, ses permissions. Ces métadonnées ne mentent\npas. »\n\nIl pointe votre plan de défense plan_defense.sh :\n« Si quelqu'un l'a touché à votre insu, la date le trahira. Montrez-moi\ntoutes les informations du fichier, en détail — pas seulement la liste\nrapide. Je veux voir sa date exacte de modification. »\n\nAprès votre commande, le détail complet s'affiche : permissions,\ntaille, dates de modification et d'accès, numéro d'inode.\n\nTael Rhen étudie la date : « Une date suspecte peut révéler une\nintrusion, Capitaine. Ces métadonnées racontent l'histoire du\nfichier. »".into(),
             goal: "Montrez à Tael Rhen toutes les informations du fichier plan_defense.sh, en détail, pour vérifier sa date de modification.".into(),

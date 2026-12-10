@@ -5,7 +5,7 @@ pub fn missions() -> Vec<Mission> {
     vec![
         Mission {
             id: "3.1".into(), chapter: 3, chapter_title: "Explorer la station".into(), act: 1,
-            title: "Fichiers caches de la cabine".into(),
+            title: "Fichiers cachés de la cabine".into(),
             description: "Zyra-7: certains documents de la cabine sont invisibles au premier abord.".into(),
             story: "Zyra-7, l'IA de bord, vous parle depuis la salle des machines :\n« Capitaine, avant de poursuivre, familiarisez-vous avec votre cabine.\nCertains documents sont invisibles au premier abord : ils commencent\npar un point et un simple listing ne les montre pas. »\n\nElle ajoute que sur Orion-7, les documents sensibles du capitaine sont\nrangés dans ces fichiers cachés, et que le vôtre, .secret, attend\ntoujours d'être lu sur votre bureau.\n\n« Affichez tout le contenu de votre cabine, fichiers cachés compris,\npuis lisez ce fichier .secret. Je veux voir la liste complète. »\n\nAprès votre commande, la liste s'étire et les fichiers à point\napparaissent enfin ; le contenu de .secret s'affiche, marqué\n« CODE PERSONNEL: FALCON-9 ».\n\nZyra-7 approuve : « Bien vu, Capitaine. Les fichiers cachés sont la\nmémoire discrète du vaisseau : rien, à bord, ne doit vous échapper. »".into(),
             goal: "Zyra-7 veut la liste complète de votre cabine, fichiers cachés compris, et le contenu du fichier caché.".into(),

@@ -63,7 +63,7 @@ pub fn missions() -> Vec<Mission> {
             id: "4.5".into(), chapter: 4, chapter_title: "Registres du NOC".into(), act: 1,
             title: "Fin du syslog".into(),
             description: "Les 3 dernières lignes du syslog.".into(),
-            story: "Karl: « Quelles sont les DERNIÈRES nouvelles du cluster? La fin du\nsyslog. »\n\n« Le syslog se trouve dans /logs, avec les autres journaux du\nsystème. Je veux les toutes dernières lignes, les plus récentes: les\n3 dernières exactement. »\n\n« Un incident récent s'afficherait tout en bas du journal: c'est là\nqu'on regarde quand on veut savoir ce qui vient de se passer sur le\nréseau. Ne me montrez pas tout le fichier, seulement sa fin. »\n\nVous affichez les 3 dernières lignes du journal système.\n\nKarl lit la fin du syslog: « Les dernières nouvelles du cluster sont\nclaires, netrunner. Rien d'inquiétant pour l'instant. »".into(),
+            story: "Karl: « Quelles sont les DERNIÈRES nouvelles du cluster? La fin du\nsyslog. »\n\n« Le syslog se trouve dans /logs, avec les autres journaux du\nsystème. Je veux les toutes dernières lignes, les plus récentes: les\n3 dernières exactement. »\n\n« Un incident récent s'afficherait tout en bas du journal: c'est là\nqu'on regarde quand on veut savoir ce qui vient de se passer sur le\nréseau. Ne me montrez pas tout le fichier, seulement sa fin. »\n\nVous affichez les 3 dernières lignes du journal système.\n\nKarl lit la fin du syslog: « Les dernières nouvelles du cluster sont\nclaires, netrunner. Une tentative échouée, mais le cluster tourne rond. »".into(),
             goal: "Affichez les 3 dernières lignes du syslog.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment n'afficher que la fin?".into(),

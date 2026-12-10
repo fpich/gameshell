@@ -123,7 +123,7 @@ EOF
 cat > "$L/fail2ban.log" << 'EOF'
 Jan 15 08:35:00 nexus fail2ban[800]: BAN 10.0.0.66 (sshd)
 Jan 15 09:40:30 nexus fail2ban[800]: BAN 10.0.0.99 (sshd)
-Jan 15 10:20:00 nexus fail2ban[800]: UNBAN 10.0.0.66 (timeout)
+Jan 15 11:05:00 nexus fail2ban[800]: BAN 10.0.0.254 (sshd)
 EOF
 cat > "$L/syslog" << 'EOF'
 Jan 15 06:00:01 nexus CRON[900]: backup des configs

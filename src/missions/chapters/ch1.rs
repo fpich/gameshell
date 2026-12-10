@@ -85,7 +85,7 @@ sous-compartiment messages, fichier dernier_message.txt.
         },
         Mission {
             id: "1.4".into(), chapter: 1, chapter_title: "Arrivee a bord".into(), act: 1,
-            title: "Qui etes-vous?".into(),
+            title: "Qui êtes-vous?".into(),
             description: "Vex Korshun verifie votre identite.".into(),
             story: "Vex Korshun, le commandant de la station, vous interpelle depuis le poste de garde:
 « Capitaine? Ici Vex Korshun. Avant que je vous ouvre les accès sécurisés du pont,
@@ -127,7 +127,7 @@ avec les événements réels. L'Amiral Xylia Vorn exige des horodatages fiables 
 
 Vous consultez l'horloge du système de la station.
 
-Les Corbeaux Noirs ont été détectés dans le secteur 7G et leurs sondes scannent nos défenses. Chaque seconde compte. L'Amiral Xylia Vorn attend votre action depuis le vaisseau-mère Andromède.
+Les Corbeaux Noirs ont été détectés dans le secteur 7G et leurs sondes scannent nos défenses. Le temps presse. L'Amiral Xylia Vorn attend votre action depuis le vaisseau-mère Andromède.
 
 Zyra-7 confirme: « L'horloge de bord est notre référence commune. Sans elle, les journaux et les communications perdent toute cohérence. »
 

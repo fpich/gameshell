@@ -7,7 +7,7 @@ pub fn missions() -> Vec<Mission> {
             id: "11.1".into(), chapter: 11, chapter_title: "Logs de securite".into(), act: 3,
             title: "Tentatives de connexion pirates".into(),
             description: "Draz M'kal analyse auth.log: quelles attaques?".into(),
-            story: "Draz M'kal, le chef de la sécurité, fait défiler ses écrans d'un geste sec. « Capitaine, quelqu'un essaie d'entrer dans la station. Le journal d'authentification a tout noté: /securite/logs/auth.log. »\n\nIl zoome sur une ligne: « Chaque refus de connexion est marqué du mot 'Failed'. Je veux voir toutes les tentatives échouées, rien d'autre. »\n\nLe journal est long, des dizaines d'entrées s'y bousculent. Une recherche ciblée n'affichera que les échecs.\n\n« Montrez-moi les tentatives échouées, Capitaine. Chaque ligne est une attaque repoussée. »\n\nLes lignes 'Failed' défilent: six tentatives, toutes venues de la même adresse, 10.0.0.66. Draz M'kal compare avec ses notes.\n\n« Toutes les mêmes origines », constate-t-il. « Ces traces sont notre première preuve: il faut les garder. »".into(),
+            story: "Draz M'kal, le chef de la sécurité, fait défiler ses écrans d'un geste sec. « Capitaine, quelqu'un essaie d'entrer dans la station. Le journal d'authentification a tout noté: /securite/logs/auth.log. »\n\nIl zoome sur une ligne: « Chaque refus de connexion est marqué du mot 'Failed'. Je veux voir toutes les tentatives échouées, rien d'autre. »\n\nLe journal est long, des dizaines d'entrées s'y bousculent. Une recherche ciblée n'affichera que les échecs.\n\n« Montrez-moi les tentatives échouées, Capitaine. Chaque ligne est une attaque repoussée. »\n\nLes lignes 'Failed' défilent: six tentatives, quatre venues de 10.0.0.66 et deux de 10.0.0.99. Draz M'kal compare avec ses notes.\n\n« Deux origines en tout », constate-t-il. « Ces traces sont notre première preuve: il faut les garder. »".into(),
             goal: "Affichez uniquement les lignes contenant 'Failed' dans le fichier auth.log.".into(),
             bloom_level: "Analyser".into(),
             bloom_question: "Comment chercher un mot précis dans un fichier de logs?".into(),
@@ -47,7 +47,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "11.4".into(), chapter: 11, chapter_title: "Logs de securite".into(), act: 3,
-            title: "Qui a ete banni?".into(),
+            title: "Qui a été banni?".into(),
             description: "Le log fail2ban enregistre les bannissements de pirates.".into(),
             story: "Vex Korshun consulte le journal du videur automatique de la station, /securite/logs/fail2ban.log. « Ce programme surveille les entrées de la station et bannit les intrus. Je veux la liste des bannissements. »\n\nIl lève un doigt: « Attention: dans le journal, le mot peut s'écrire 'Ban', 'ban' ou 'BAN' selon l'outil qui l'a écrit. Je veux TOUTES ces lignes, quelle que soit la casse. »\n\nIl faut une recherche qui ignore la différence entre majuscules et minuscules.\n\n« Quels pirates ont été bannis? Montrez-les-moi, Capitaine. »\n\nLes lignes s'affichent: deux adresses ont été bloquées par le videur automatique. Vex Korshun les lit une à une.\n\n« Le videur fait son travail », note Draz M'kal. « Mais vérifions qu'il ne bannit pas des alliés par erreur. »".into(),
             goal: "Affichez les lignes parlant de bannissement dans fail2ban.log, insensible à la casse.".into(),

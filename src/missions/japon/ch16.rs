@@ -106,7 +106,7 @@ en route.".into(),
         },
         Mission {
             id: "16.4".into(), chapter: 16, chapter_title: "Inventaire complet".into(), act: 4,
-            title: "Etat des remparts".into(),
+            title: "État des remparts".into(),
             description: "Lisez l'état des remparts.".into(),
             story: "Le capitaine des gardes: « Seigneur, une ronde a repéré
 des fissures sur le rempart est. Avant de mobiliser les

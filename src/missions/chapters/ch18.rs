@@ -43,19 +43,21 @@ services attendus.
             id: "18.2".into(), chapter: 18, chapter_title: "Durcissement".into(), act: 5,
             title: "Durcir SSH".into(),
             description: "Interdisez root et MDP!".into(),
-            story: "Draz M'kal vous reçoit dans la salle de sécurité, un comprimé de config à la main.
+            story: "Draz M'kal vous reçoit dans la salle de sécurité, une copie de config à la main.
 
 « Nos pare-feu repoussent les attaques, Capitaine, mais le service d'accès à
 distance est encore vulnérable. Regardez : il accepte les connexions du
 compte root, et il accepte les mots de passe. C'est une porte ouverte pour
 les pirates : deux lignes du fichier de configuration les laissent entrer. »
 
-Il vous tend le comprimé.
+Il vous tend la copie.
 
 « La configuration du service ssh est dans /securite/config/sshd_config.
-Il faut fermer ces deux portes : interdire les connexions du compte root,
-et exiger autre chose que les mots de passe. Si un pirate essayait
-d'entrer en root avec un mot de passe deviné, il serait refusé. »
+Il faut fermer ces deux portes : ajoutez à la fin du fichier les deux
+lignes exactes 'PermitRootLogin no' (interdire les connexions du compte
+root) et 'PasswordAuthentication no' (exiger autre chose que les mots
+de passe). Si un pirate essayait d'entrer en root avec un mot de passe
+deviné, il serait refusé. »
 
 Il recule d'un pas.
 

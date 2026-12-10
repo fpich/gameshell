@@ -488,7 +488,7 @@ pub fn init_system(etc: &str, camp: u8, force: bool) {
         u = p.user, g1 = p.groups[0].0, i1 = p.groups[0].1, g2 = p.groups[1].0, i2 = p.groups[1].1));
     w("shadow", format!("root:*:19700:0:99999:7:::\ndaemon:*:19700:0:99999:7:::\nsshd:*:19700:0:99999:7:::\n{}:{}:19700:0:99999:7:::\nnobody:*:19700:0:99999:7:::\n", p.user, hash_pw(p.user)));
     w("hostname", format!("{}\n", p.host));
-    w("hosts", format!("127.0.0.1\tlocalhost\n127.0.1.1\t{h}\n{ip}\t{h}.{d} {h}\n10.0.0.1\tpasserelle andromede\n10.0.0.2\tnexus-02\n10.0.0.66\tcorbeau-noir\n10.0.0.99\tallie\n10.0.0.254\tfai\n", h = p.host, ip = p.ip, d = p.domain));
+    w("hosts", format!("127.0.0.1\tlocalhost\n127.0.1.1\t{h}\n{ip}\t{h}.{d} {h}\n10.0.0.1\tpasserelle andromede\n10.0.0.2\tnexus-02\n10.0.0.66\tcorbeau-noir\n10.0.0.50\tallie\n10.0.0.254\tfai\n", h = p.host, ip = p.ip, d = p.domain));
     w(
         "nsswitch.conf",
         "passwd: files\ngroup: files\nshadow: files\nhosts: files\n".into(),
@@ -659,8 +659,12 @@ pub fn init_system(etc: &str, camp: u8, force: bool) {
         ],
     );
     let bans: Vec<String> = match camp {
-        3 => vec!["sshd 10.0.0.66".into(), "sshd 10.0.0.254".into()],
-        _ => vec!["sshd 10.0.0.66".into(), "sshd 10.0.0.99".into()],
+        3 => vec![
+            "sshd 10.0.0.66".into(),
+            "sshd 10.0.0.99".into(),
+            "sshd 10.0.0.254".into(),
+        ],
+        _ => vec!["sshd 10.0.0.66".into(), "sshd 10.0.0.50".into()],
     };
     ctx.set_lines("fail2ban.bans", &bans);
     ctx.set_lines("audit.rules", &[]);

@@ -103,7 +103,7 @@ Vous vous souvenez que la fin d'un journal dit ce qui vient de se passer, tandis
 
 Vous allez aux archives des scribes, lisez la fin du syslog, et revenez rapporter les dernières consignes au moine.
 
-Tetsuo écoute, puis hoche la tête: « Les dernières nouvelles du château sont claires, Seigneur. Rien d'inquiétant pour l'instant. Le domaine veille. »".into(),
+Tetsuo écoute, puis hoche la tête: « Les dernières nouvelles du château sont claires, Seigneur. Une tentative échouée du ronin, mais le domaine veille. »".into(),
             goal: "Affichez les 3 dernières lignes du syslog.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment n'afficher que la fin?".into(),

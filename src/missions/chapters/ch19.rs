@@ -11,8 +11,8 @@ pub fn missions() -> Vec<Mission> {
             title: "Lire la config SSH".into(),
             description: "Vex Korshun audite la configuration SSH de la station.".into(),
             story: "Zyra-7, l'IA de bord, s'illumine dans la passerelle. « Capitaine, le
-durcissement de la liaison sécurisée est en cours. Avant de modifier un seul
-réglage, j'ai besoin que vous me montriez l'état actuel de la configuration :
+durcissement de la liaison sécurisée est en cours. Avant d'aller plus loin,
+j'ai besoin que vous me montriez l'état actuel de la configuration :
 elle est enregistrée dans /securite/config/sshd_config. »
 
 Elle affiche une copie du plan de travail.
@@ -50,31 +50,29 @@ enregistré : nous savons maintenant ce qui doit être fermé. »"
             chapter: 19,
             chapter_title: "Durcissement SSH".into(),
             act: 5,
-            title: "Interdire le login root".into(),
-            description: "Ajoutez 'PermitRootLogin no' à la config SSH.".into(),
+            title: "Limiter les tentatives".into(),
+            description: "Ramenez MaxAuthTries à 3 dans la config SSH.".into(),
             story: "Draz M'kal, de la sécurité, pointe l'écran de la console. « Capitaine, regardez
-la configuration que vous venez de lire : le compte root a encore le droit de
-se connecter. C'est la porte que les pirates essaient en premier, et elle est
-grande ouverte. »
+la configuration que vous venez de lire : le nombre de tentatives autorisées
+par connexion est encore réglé sur 6. Un pirate peut essayer six mots de passe
+à la suite, c'est beaucoup trop. »
 
 Il vérifie le plan de durcissement.
 
-« Nous allons la fermer : ajoutez la ligne 'PermitRootLogin no' à la fin du
-fichier /securite/config/sshd_config, sans effacer le reste. Une fois cette
-ligne en place, root ne pourra plus ouvrir de session à distance. »
+« Nous allons resserrer : ajoutez la ligne 'MaxAuthTries 3' à la fin du
+fichier /securite/config/sshd_config, sans effacer le reste. Trois tentatives
+par connexion, pas une de plus. »
 
-Vous ajoutez la ligne d'interdiction à la fin du fichier. La porte que les
-pirates visaient en premier est désormais condamnée.
+Vous ajoutez la ligne à la fin du fichier. Les attaques par dictionnaire
+seront trois fois plus courtes.
 
-« Bien, Capitaine. Le compte root est hors de portée des intrus. »"
+« Bien, Capitaine. Les tentatives sont désormais limitées. »"
                 .into(),
-            goal: "Ajoutez la ligne 'PermitRootLogin no' à la fin du fichier sshd_config.".into(),
+            goal: "Ajoutez la ligne 'MaxAuthTries 3' à la fin du fichier sshd_config.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment ajouter une ligne de configuration à la fin d'un fichier?"
                 .into(),
-            required_commands: vec![
-                "echo 'PermitRootLogin no' >> /securite/config/sshd_config".into()
-            ],
+            required_commands: vec!["echo 'MaxAuthTries 3' >> /securite/config/sshd_config".into()],
             checks: vec![
                 MissionCheck {
                     check_type: "command_executed".into(),
@@ -84,7 +82,7 @@ pirates visaient en premier est désormais condamnée.
                 MissionCheck {
                     check_type: "config_contains".into(),
                     target: "/securite/config/sshd_config".into(),
-                    expected: Some("PermitRootLogin no".into()),
+                    expected: Some("MaxAuthTries 3".into()),
                 },
             ],
             xp_reward: 150,
@@ -100,11 +98,11 @@ pirates visaient en premier est désormais condamnée.
             chapter: 19,
             chapter_title: "Durcissement SSH".into(),
             act: 5,
-            title: "Etat du service SSH".into(),
+            title: "État du service SSH".into(),
             description: "Le service SSH tourne-t-il encore sur la station?".into(),
             story: "Tael Rhen, depuis la salle des machines, vous appelle sur l'intercom. « Le
 fichier est modifié, Capitaine. Avant de redémarrer quoi que ce soit, vérifions
-le service de la liaison sécurisée tourne encore. »
+que le service de la liaison sécurisée tourne encore. »
 
 Il vous laisse un instant pour réfléchir.
 

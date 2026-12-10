@@ -5,7 +5,7 @@ pub fn missions() -> Vec<Mission> {
     vec![
         Mission {
             id: "17.1".into(), chapter: 17, chapter_title: "Pare-feu du chateau".into(), act: 5,
-            title: "État des déflecteurs".into(),
+            title: "État du pare-feu".into(),
             description: "État du pare-feu (ufw) en détaillé.".into(),
             story: "Le capitaine des gardes: « Seigneur, avant d'engager la
 chasse aux espions, je veux savoir où en est le pare-feu
@@ -17,7 +17,7 @@ Le pare-feu est le premier rempart du domaine: chaque
 règle posée hier décide de ce qui entre demain. Les
 sentinelles ont signalé des allées et venues suspectes
 sur les routes qui mènent au château; avant de lever les
-ponts, il faut lire l'état des déflecteurs.
+ponts, il faut lire l'état du pare-feu.
 
 Le capitaine ne demande pas un simple avis: il veut le
 détail des réglages, la politique appliquée aux
@@ -81,7 +81,7 @@ chaque trame qui entre ou sort. Montrez-moi ces règles
 de fond, telles qu'elles sont écrites, sans habillage.
 J'ai besoin de voir chaque adresse à l'état brut. »
 
-Le capitaine lit deux lignes de défense: les déflecteurs
+Le capitaine lit deux lignes de défense: les règles
 du pare-feu, que vous venez de vérifier, puis les tables
 du noyau, plus anciennes, où chaque passage est jugé.
 Si une règle de fond interdit ou laisse passer par
@@ -109,7 +109,7 @@ mise en défense du domaine.".into(),
             id: "17.4".into(), chapter: 17, chapter_title: "Pare-feu du chateau".into(), act: 5,
             title: "Autoriser le SSH".into(),
             description: "Autorisez le port 22 au pare-feu.".into(),
-            story: "Dame Kaguya: « Seigneur, les déflecteurs repoussent
+            story: "Dame Kaguya: « Seigneur, le pare-feu repousse
 l'espion, mais un allié doit pouvoir nous joindre: le
 clan Hattori envoie ses messagers par le passage chiffré.
 Ouvrez-lui la porte 22 du pare-feu, pour que sa parole

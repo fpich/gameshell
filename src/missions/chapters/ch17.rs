@@ -8,10 +8,10 @@ pub fn missions() -> Vec<Mission> {
             chapter: 17,
             chapter_title: "Maintenance".into(),
             act: 5,
-            title: "Mise a jour".into(),
+            title: "Mise à jour".into(),
             description: "Mettez a jour les paquets.".into(),
             story:
-                "Tael Rhen vous attend à la console du dépôt, un comprimé d'inventaire à la main.
+                "Tael Rhen vous attend à la console du dépôt, un bordereau d'inventaire à la main.
 
 « Capitaine, notre réserve de pièces est particulière : les modules et les
 correctifs de sécurité arrivent du dépôt central sous forme de fichiers, et le
@@ -25,7 +25,7 @@ rafraîchie : le système croit encore que les anciennes versions sont les
 seules disponibles. Tant que l'on ne met pas cette liste à jour, les nouvelles
 pièces restent invisibles et les failles connues ne sont pas traitées. »
 
-Il vous tend le comprimé.
+Il vous tend le bordereau.
 
 « Pouvez-vous mettre la liste des pièces disponibles à jour ? C'est une
 opération de maintenance de base, mais elle doit être faite avant toute
@@ -75,7 +75,7 @@ les écrans du vaisseau. J'ai trouvé un petit programme bien utile dans notre
 dépôt : cowsay, une vache qui affiche le message que l'on lui donne dans une
 bulle. Parfait pour diffuser une annonce de test bien visible. »
 
-Elle consulte son comprimé.
+Elle consulte son bordereau.
 
 « Le programme est dans le catalogue local, mais il n'est pas installé à
 bord. Installez l'outil cowsay, puis vérifiez auprès du système d'installation
@@ -120,13 +120,13 @@ Capitaine. »"
             chapter: 17,
             chapter_title: "Maintenance".into(),
             act: 5,
-            title: "Redemarrer SSH".into(),
-            description: "Apres modif config.".into(),
+            title: "Redémarrer SSH".into(),
+            description: "Relancer le service SSH proprement.".into(),
             story: "Draz M'kal, chef de la sécurité, vous arrête devant la salle des machines.
 
 « Les tentatives d'accès à distance de la nuit dernière ne me plaisent pas,
-Capitaine. J'ai durci la configuration du service d'administration à
-distance : nouvelle clé, restrictions d'accès, journalisation renforcée. »
+Capitaine. Le service d'administration à distance a subi des erreurs
+cette nuit : commençons par le relancer proprement. »
 
 Il montre une console.
 

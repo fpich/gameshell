@@ -16,8 +16,7 @@ rapports/ de votre cabine, et déposez-la dans les soutes : la caisse
 s'appellera backup_rapports.tar.gz. Sous-dossiers compris. »
 
 Vous vérifiez votre cabine : le dossier rapports/ est bien là, rangé par
-année et par mois, avec le rapport incident_15jan.txt et le contrôle
-moteur.
+année et par mois, avec le rapport incident_15jan.txt.
 
 Votre commande terminée, la caisse backup_rapports.tar.gz est dans les
 soutes, à côté des autres réserves. Les rapports y sont en sécurité.
@@ -119,7 +118,7 @@ commun des vaisseaux. »".into(),
         },
         Mission {
             id: "15.5".into(), chapter: 15, chapter_title: "Archives et sauvegardes".into(), act: 4,
-            title: "Etat des reservoirs".into(),
+            title: "État des réservoirs".into(),
             description: "Tael Rhen veut la jauge des réservoirs de données du vaisseau.".into(),
             story: "Tael Rhen vous rejoint à la passerelle, un bloc-notes à la main :
 « Capitaine, avant de charger de nouvelles données, il faut savoir où

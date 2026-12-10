@@ -99,7 +99,7 @@ Pour préparer notre réponse, il faut connaître le chemin que prennent nos paq
 
 Le premier saut doit être notre passerelle, vers le FAI. Ensuite, le trafic emprunte des relais dont nous ignorons encore l'existence: c'est exactement ce que la mission d'aujourd'hui doit révéler.
 
-La trace liste les routeurs un à un, du plus proche au plus lointain, avec le temps de réponse de chacun. si un saut ne répond pas mais que le suivant répond, c'est lui qui fait transiter nos paquets sans se faire voir: un comportement de relais qui vaut d'être noté.
+La trace liste les routeurs un à un, du plus proche au plus lointain, avec le temps de réponse de chacun : si un saut ne répond pas mais que le suivant répond, c'est lui qui fait transiter nos paquets sans se faire voir: un comportement de relais qui vaut d'être noté.
 
 Tracez le chemin des paquets jusqu'à 10.0.0.66 et listez les routeurs traversés. »".into(),
             goal: "Révélez à Rosa chaque routeur traversé par les paquets jusqu'à l'attaquant 10.0.0.66.".into(),

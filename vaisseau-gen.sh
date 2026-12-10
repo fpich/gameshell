@@ -169,7 +169,7 @@ NOTES PERSONNELLES DU CAPITAINE
 - Reçu ordre de l'Amiral Xylia Vorn: défendre Orion-7
 - Attaques SSH détectées depuis 10.0.0.66 et 10.0.0.99
 - UFW inactif → activer!
-- fail2ban pas configuré → installer!
+- fail2ban bannit à l'aveugle → vérifier les bans!
 - PermitRootLogin=yes → DANGER,changer!
 - Le coffre-fort est dans /securite/coffre-fort/
 - Mot de passe perso: ne pas oublier!
@@ -238,7 +238,7 @@ Nous restons en soutien à portée de phaser. »
 EOF
 
 cat > "$C/tael/etat_machines.txt" << 'EOF'
-ÉTAT DES MACHINES - PIERRE (Mécanicien)
+ÉTAT DES MACHINES - Boz Tark (Mécanicien)
 
 Réacteur: 89% - stable
 Boucliers: 67% - endommagés par les scans pirates
@@ -310,7 +310,7 @@ EOF
 
 cat > "$S/logs/fail2ban.log" << 'EOF'
 2024-01-15 08:35:00,123 fail2ban.actions [812]: NOTICE [sshd] Ban 10.0.0.66
-2024-01-15 10:20:00,456 fail2ban.actions [812]: NOTICE [sshd] Ban 10.0.0.99
+2024-01-15 10:20:00,456 fail2ban.actions [812]: NOTICE [sshd] Ban 10.0.0.50
 EOF
 
 cat > "$S/coffre-fort/codes_acces.txt" << 'EOF'
@@ -525,9 +525,8 @@ mkdir -p "$M"/{processus,services,logs,monitoring}
 cat > "$M/processus/processus_suspects.txt" << 'EOF'
 PROCESSUS SUSPECTS DÉTECTÉS:
 
-PID 9999 - "backdoor" - user: pirate - 🚨 À ÉLIMINER
-PID 8888 - "keylogger" - user: ? - 🚨 À ÉLIMINER
-PID 7777 - "cryptominer" - user: ? - 🚨 À ÉLIMINER
+PID 9999 - "/tmp/.pirate/backdoor" - 🚨 À ÉLIMINER
+PID 4242 - "corbeau_miner --pool 10.0.0.66:3333" - 🚨 À ÉLIMINER
 
 Commande pour tuer: kill PID
 EOF

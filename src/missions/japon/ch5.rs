@@ -77,7 +77,7 @@ Dame Kaguya consulte la fiche: « Taille, permissions, dates... tout y est, Seig
             description: "Le plan appartient officiellement au seigneur.".into(),
             story: "Un messager du donjon apporte un rouleau scellé: l'audit du domaine.
 
-Dame Kaguya le déroule et fronce les sourcils: « Seigneur, le plan de défense, plan_defense.sh, porte encore la marque de son ancien ordre: celle de la garde. D'après l'auditeur, un document de bataille doit appartenir au seigneur lui-même. »
+Dame Kaguya le déroule et fronce les sourcils: « Seigneur, d'après l'auditeur, un document de bataille doit appartenir au seigneur lui-même : faites porter officiellement votre nom sur plan_defense.sh. »
 
 Elle repose le rouleau: « Transférez la propriété du plan de défense à votre compte, pour que l'audit soit sans reproche. »
 

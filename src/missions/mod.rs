@@ -486,6 +486,13 @@ mod conformity_tests {
                     gen,
                     bad
                 );
+                // Variante MAJUSCULE (en-têtes de fichiers générés): « PIERRE » etc.
+                assert!(
+                    !content.contains(&bad.to_uppercase()),
+                    "{} contient le nom interdit '{}' en majuscules (règle C13)",
+                    gen,
+                    bad
+                );
             }
             assert!(
                 !content.contains("Capitaine Fabien"),

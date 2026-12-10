@@ -75,7 +75,7 @@ fn hosts(c: &Ctx) -> Vec<HostInfo> {
         },
         HostInfo {
             name: "allie".to_string(),
-            ip: "10.0.0.99".to_string(),
+            ip: "10.0.0.50".to_string(),
             up: true,
             ports: &[(22, "ssh", "OpenSSH 9.7p1")],
             ttl: 64,

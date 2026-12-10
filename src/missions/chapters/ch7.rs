@@ -5,7 +5,7 @@ pub fn missions() -> Vec<Mission> {
     vec![
         Mission {
             id: "7.1".into(), chapter: 7, chapter_title: "Permissions et acces".into(), act: 2,
-            title: "Verrouiller le plan de defense".into(),
+            title: "Verrouiller le plan de défense".into(),
             description: "Vex Korshun: le plan de défense ne doit être lisible que par vous.".into(),
             story: "Vex Korshun, le commandant de la station, frappe à votre porte :\n« Capitaine, le fichier plan_defense.sh sur votre bureau contient les\ncodes de déploiement des armes. En ce moment, tout l'équipage peut\nle lire ! Si un espion le consulte, il connaîtra notre plan avant\nqu'on le lance. »\n\nIl tapote sa tablette :\n« Il faut le verrouiller : que vous seul puissiez le lire et\nl'écrire. Les autres, aucun accès. Le reste du vaisseau n'a pas à\nconnaître les codes des armes. »\n\nSur votre bureau, le fichier affiche encore des permissions larges.\nRestreignez-les pour que le capitaine soit le seul à y toucher.\n\nAprès votre commande, les permissions passent à 700 : lecture et\nécriture pour vous, et rien pour les autres.\n\nVex Korshun vérifie : « Désormais, seul vous pouvez lire le plan de\ndéfense. C'est une question de sécurité vitale. »".into(),
             goal: "Restreignez plan_defense.sh pour que seul vous puissiez le lire (permissions 700).".into(),
@@ -19,7 +19,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "7.2".into(), chapter: 7, chapter_title: "Permissions et acces".into(), act: 2,
-            title: "Rendre le script executable".into(),
+            title: "Rendre le script exécutable".into(),
             description: "Le plan de défense doit pouvoir être lancé comme un programme.".into(),
             story: "Vex Korshun revient avec un air pressé :\n« Capitaine, le plan_defense.sh est un script : il ne se lit pas\ncomme un simple rapport, il SE LANCE. Quand l'attaque commencera, il\nfaudra l'exécuter en une seconde, pas ouvrir un éditeur. »\n\nIl explique qu'un fichier texte n'est pas exécutable par défaut : il\nfaut lui ajouter explicitement le droit de se lancer comme un\nprogramme.\n\n« Assurez-vous que le plan de défense peut s'exécuter. Vérifiez que\nce droit est bien présent, et ajoutez-le s'il manque. »\n\nAprès votre commande, le script affiche le droit d'exécution dans sa\nligne de permissions. Il peut maintenant être lancé directement.\n\nVex Korshun hoche la tête : « En cas d'urgence, vous pourrez lancer\nle plan d'une simple commande. Un fichier protégé mais inutilisable\nne sert à rien. »".into(),
             goal: "Rendez le fichier plan_defense.sh exécutable.".into(),
@@ -63,7 +63,7 @@ pub fn missions() -> Vec<Mission> {
             id: "7.5".into(), chapter: 7, chapter_title: "Permissions et acces".into(), act: 2,
             title: "Transférer la responsabilité".into(),
             description: "Le plan de défense relève officiellement du capitaine.".into(),
-            story: "Vex Korshun vous fait signe dans son bureau :\n« Capitaine, pour les audits de la station, le plan de défense doit\nofficiellement vous appartenir. C'est vous qui le lancez, c'est vous\nqui en répondez. Or le fichier est encore enregistré au nom d'un\nautre membre de l'équipage. »\n\nIl précise :\n« Il faut changer le propriétaire du fichier pour votre propre\ncompte. Utilisez votre nom d'utilisateur système : c'est le même que\ncelui affiché quand vous tapez la commande qui dit qui vous êtes. »\n\nChanger le propriétaire d'un fichier est un acte d'administration :\nil réclame les droits élevés du vaisseau.\n\nAprès votre commande, le fichier plan_defense.sh affiche votre nom\ncomme propriétaire.\n\nVex Korshun approuve : « Bien. La propriété d'un fichier doit\nrefléter la réalité des responsabilités. Les audits le vérifieront. »".into(),
+            story: "Vex Korshun vous fait signe dans son bureau :\n« Capitaine, pour les audits de la station, le plan de défense doit\nofficiellement vous appartenir. C'est vous qui le lancez, c'est vous\nqui en répondez. L'audit exige que le fichier porte officiellement\nvotre nom. »\n\nIl précise :\n« Il faut changer le propriétaire du fichier pour votre propre\ncompte. Utilisez votre nom d'utilisateur système : c'est le même que\ncelui affiché quand vous tapez la commande qui dit qui vous êtes. »\n\nChanger le propriétaire d'un fichier est un acte d'administration :\nil réclame les droits élevés du vaisseau.\n\nAprès votre commande, le fichier plan_defense.sh affiche votre nom\ncomme propriétaire.\n\nVex Korshun approuve : « Bien. La propriété d'un fichier doit\nrefléter la réalité des responsabilités. Les audits le vérifieront. »".into(),
             goal: "Changez le propriétaire de plan_defense.sh pour votre compte utilisateur.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment changer le propriétaire d'un fichier?".into(),

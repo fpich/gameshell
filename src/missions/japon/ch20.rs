@@ -90,7 +90,7 @@ Elle vous tend un parchemin vierge: « Rédigez le rapport
 de siège dans rapport_siege.txt, dans vos quartiers:
 d'abord la liste des attaques Failed du jour, puis, à la
 suite, l'état des remparts que me transmet le maître des
-travaux, dans remparts/etat_remparts.txt. »
+travaux, dans /remparts/etat_remparts.txt. »
 
 Le conseil lira ce rapport pour décider où renforcer les
 défenses dès l'aube: les attaques d'abord, l'état des
@@ -161,7 +161,7 @@ qu'à ceux qui maîtrisent ces deux gestes.
 Il désigne la galerie des archives secrètes: « Et placez
 une caméra d'audit du domaine sur les archives secrètes,
 /archives/secret, pour que chaque ouverture soit
-consignée: écrite ou modifiée, avant la contre-attaque.
+consignée, que ce soit une écriture ou un changement, avant la contre-attaque.
 »
 
 Lire les sceaux pour révéler le protocole, verrouiller

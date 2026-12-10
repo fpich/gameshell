@@ -139,10 +139,10 @@ si le domaine a été bien défendu.".into(),
         Mission {
             id: "18.5".into(), chapter: 18, chapter_title: "Services du chateau".into(), act: 5,
             title: "Débannir l'allié".into(),
-            description: "Le clan Hattori (10.0.0.99) a été banni par erreur.".into(),
+            description: "Le clan Hattori (10.0.0.50) a été banni par erreur.".into(),
             story: "Le capitaine des gardes, alarmé: « Seigneur, le videur
 automatique a commis une méprise: il a banni le messager
-du clan Hattori, 10.0.0.99, en pleine négociation! Ce
+du clan Hattori, 10.0.0.50, en pleine négociation! Ce
 n'est pas un espion, c'est notre allié. Levez son
 bannissement immédiatement, avec les droits
 d'administrateur. »
@@ -157,14 +157,14 @@ pour la négociation: l'allié attend à la porte, empêché
 d'approcher par une erreur. Le capitaine ne veut pas
 qu'une décision automatique fasse fuir un clan ami.
 
-Levez le bannissement du messager 10.0.0.99, avec les
+Levez le bannissement du messager 10.0.0.50, avec les
 droits d'administrateur. Quand la porte lui sera rouverte,
 le clan Hattori reprendra sa place au conseil.".into(),
-            goal: "Levez immédiatement le bannissement infligé par erreur au clan Hattori, 10.0.0.99, par le videur anti-intrusion.".into(),
+            goal: "Levez immédiatement le bannissement infligé par erreur au clan Hattori, 10.0.0.50, par le videur anti-intrusion.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment révoquer un bannissement?".into(),
-            required_commands: vec!["sudo fail2ban-client unban 10.0.0.99".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: "unban".into(), expected: None }, MissionCheck { check_type: "sim_not_contains".into(), target: "fail2ban.bans".into(), expected: Some("10.0.0.99".into()) }],
+            required_commands: vec!["sudo fail2ban-client unban 10.0.0.50".into()],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: "unban".into(), expected: None }, MissionCheck { check_type: "sim_not_contains".into(), target: "fail2ban.bans".into(), expected: Some("10.0.0.50".into()) }],
             xp_reward: 150,
             code_required: None,
             skill: Some(Skill { command: "fail2ban-client unban".into(), name: "fail2ban-client unban".into(), description: "fail2ban-client unban IP — révoque un ban".into() }),

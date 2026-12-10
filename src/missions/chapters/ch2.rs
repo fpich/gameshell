@@ -5,7 +5,7 @@ pub fn missions() -> Vec<Mission> {
     vec![
         Mission {
             id: "2.1".into(), chapter: 2, chapter_title: "Organisation de la cabine".into(), act: 1,
-            title: "Creer un rapport".into(),
+            title: "Créer un rapport".into(),
             description: "Vex Korshun a besoin d'un fichier vierge.".into(),
             story: "Vex Korshun, le commandant de la station, passe la tête par l'embrasure de la porte de votre cabine.
 « Capitaine, on démarre l'enquête sur les attaques. J'ai besoin d'un rapport vierge
@@ -34,9 +34,9 @@ Vous devez créer ce fichier vide pour commencer le rapport officiel.".into(),
         Mission {
             id: "2.2".into(), chapter: 2, chapter_title: "Organisation de la cabine".into(), act: 1,
             title: "Classer les rapports".into(),
-            description: "Creez une arborescence mensuelle.".into(),
+            description: "Créez une arborescence mensuelle.".into(),
             story: "Zyra-7, depuis la salle des machines, vous fait remarquer que votre cabine ressemble
-à un champ de bataille après une bataille spatiale.
+à un champ de ruines après un abordage.
 « Capitaine, on ne retrouve plus rien dans vos affaires!
 Il nous faut une vraie arborescence pour classer les rapports. »
 

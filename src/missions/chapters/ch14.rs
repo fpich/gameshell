@@ -19,7 +19,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "14.2".into(), chapter: 14, chapter_title: "Equipage".into(), act: 4,
-            title: "Equipe".into(),
+            title: "Équipe".into(),
             description: "Créez le groupe equipage pour gérer les droits collectifs de l'équipage.".into(),
             story: "Vex Korshun revient, votre rapport de la mission précédente en main :\n« Le compte de matelot est en place. Il faut maintenant organiser les\ndroits. Sur Orion-7, les autorisations se gèrent par équipe : on ne\ndéclare pas chaque accès personne par personne. »\n\nIl s'explique : « Créez le groupe equipage. Il regroupera le matelot et\nles prochains arrivants. Quand un nouveau rejoindra l'équipe, il\nbénéficiera d'un coup de tous les accès du groupe au lieu de les\ndemander un par un. »\n\nVous ouvrez la liste des équipes enregistrées sur la station :\nequipage n'y figure pas encore. Le groupe est bien à créer.\n\nUne fois votre commande passée, le groupe equipage est inscrit dans\nl'annuaire, prêt à accueillir ses membres.\n\n« Le groupe est enregistré », approuve Vex Korshun. « Les droits\ncollectifs de l'équipage s'appuieront sur lui. »".into(),
             goal: "Créez l'équipe « equipage » qui regroupera bientôt les nouveaux membres.".into(),

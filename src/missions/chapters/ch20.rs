@@ -5,7 +5,7 @@ pub fn missions() -> Vec<Mission> {
     vec![
         Mission {
             id: "20.1".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
-            title: "Etat des boucliers".into(),
+            title: "État des boucliers".into(),
             description: "Vex Korshun vérifie l'état du pare-feu du vaisseau.".into(),
             story: "Vex Korshun, le commandant de la station, vous accueille d'un geste brusque sur la passerelle. « Capitaine, les Corbeaux Noirs sont massés dans le secteur 7G. Avant de réagir, je veux un état précis de nos boucliers déflecteurs, le pare-feu du vaisseau. »
 
@@ -53,7 +53,7 @@ La règle est enregistrée: le pare-feu refuse désormais tout trafic en provena
         },
         Mission {
             id: "20.3".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
-            title: "Regles du noyau".into(),
+            title: "Règles du noyau".into(),
             description: "Vérifiez les règles de filtrage au niveau noyau (iptables).".into(),
             story: "Draz M'kal vous retrouve dans la salle des machines, devant les coffrets du réseau. « Le pare-feu est verrouillé, Capitaine, mais ce n'est pas la seule barrière: sous lui, le noyau du vaisseau filtre chaque paquet qui entre et sort. »
 
@@ -76,23 +76,23 @@ La liste s'affiche: chaînes, politiques par défaut, exceptions. Draz M'kal par
         Mission {
             id: "20.4".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
             title: "Revoquer un bannissement".into(),
-            description: "L'Andromède (10.0.0.99) a été banni par erreur: débannissez-le.".into(),
-            story: "Nira Okoro coupe la liaison avant même d'avoir salué. « Capitaine, problème grave: le videur automatique, notre surveillance des connexions, vient de bannir l'Andromède. L'adresse 10.0.0.99. »
+            description: "L'Andromède (10.0.0.50) a été banni par erreur: débannissez-le.".into(),
+            story: "Nira Okoro coupe la liaison avant même d'avoir salué. « Capitaine, problème grave: le videur automatique, notre surveillance des connexions, vient de bannir l'Andromède. L'adresse 10.0.0.50. »
 
 Elle se reprend: « C'est le vaisseau-mère, celui de l'Amiral Xylia Vorn! Le système a confondu une synchronisation de routine avec une tentative d'intrusion. »
 
 « Sans l'Andromède, nous perdons le soutien de la flotte au pire moment. Il faut révoquer ce bannissement immédiatement, avant qu'il ne coupe toute communication avec le QG. »
 
-Vex Korshun, l'air tendu, confirme: « Annulez le bannissement de 10.0.0.99, Capitaine. Le videur peut se tromper; nous devons pouvoir corriger son erreur. »
+Vex Korshun, l'air tendu, confirme: « Annulez le bannissement de 10.0.0.50, Capitaine. Le videur peut se tromper; nous devons pouvoir corriger son erreur. »
 
 Le bannissement est levé: l'adresse de l'Andromède peut à nouveau dialoguer avec la station. Nira Okoro relance la liaison, qui répond sans délai.
 
 « C'était une erreur », soupire-t-elle. « Savoir débannir une adresse, c'est réparer ce que l'automatisme a cassé. »".into(),
-            goal: "Révoquez le bannissement de l'adresse 10.0.0.99.".into(),
+            goal: "Révoquez le bannissement de l'adresse 10.0.0.50.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment révoquer un bannissement fail2ban?".into(),
-            required_commands: vec!["sudo fail2ban-client unban 10.0.0.99".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: "fail2ban-client".into(), expected: None }, MissionCheck { check_type: "sim_not_contains".into(), target: "fail2ban.bans".into(), expected: Some("10.0.0.99".into()) }],
+            required_commands: vec!["sudo fail2ban-client unban 10.0.0.50".into()],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: "fail2ban-client".into(), expected: None }, MissionCheck { check_type: "sim_not_contains".into(), target: "fail2ban.bans".into(), expected: Some("10.0.0.50".into()) }],
             xp_reward: 150,
             code_required: None,
             skill: Some(Skill { command: "fail2ban-client".into(), name: "fail2ban-client".into(), description: "fail2ban-client unban IP — révoque un bannissement".into() }),

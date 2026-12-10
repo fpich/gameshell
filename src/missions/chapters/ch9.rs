@@ -49,7 +49,7 @@ pub fn missions() -> Vec<Mission> {
             id: "9.4".into(), chapter: 9, chapter_title: "Enquete".into(), act: 3,
             title: "Rapport".into(),
             description: "Sauvegardez les traces.".into(),
-            story: "Le commandant Vex Korshun vous tend un dossier vide :\n« Capitaine, cette attaque sera jugée un jour : il faut une trace\nécrite, un rapport officiel. Chaque ligne 'Failed' du journal\nd'authentification doit être consignée dans un fichier rapport.txt,\ndans votre cabine. »\n\nIl précise la méthode :\n« Affichez les lignes 'Failed' de /securite/logs/auth.log et diriger\nleur contenu vers le fichier : la redirection écrit directement dans\nrapport.txt, sans afficher les lignes à l'écran. »\n\nLe fichier se remplit, ligne par ligne, chaque tentative consignée.\n\n« Un rapport clair, c'est une preuve exploitable », note Draz M'kal.\n« La documentation est notre arme. »".into(),
+            story: "Le commandant Vex Korshun vous tend un dossier vide :\n« Capitaine, cette attaque sera jugée un jour : il faut une trace\nécrite, un rapport officiel. Chaque ligne 'Failed' du journal\nd'authentification doit être consignée dans un fichier rapport.txt,\ndans votre cabine. »\n\nIl précise la méthode :\n« Affichez les lignes 'Failed' de /securite/logs/auth.log et dirigez\nleur contenu vers le fichier : la redirection écrit directement dans\nrapport.txt, sans afficher les lignes à l'écran. »\n\nLe fichier se remplit, ligne par ligne, chaque tentative consignée.\n\n« Un rapport clair, c'est une preuve exploitable », note Draz M'kal.\n« La documentation est notre arme. »".into(),
             goal: "Consignez toutes les lignes « Failed » de /securite/logs/auth.log dans le fichier rapport.txt de votre cabine.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Sauvegarder dans un fichier?".into(),
@@ -61,7 +61,7 @@ pub fn missions() -> Vec<Mission> {
         },
         Mission {
             id: "9.5".into(), chapter: 9, chapter_title: "Enquete".into(), act: 3,
-            title: "Completer".into(),
+            title: "Compléter".into(),
             description: "Ajoutez les IPs UFW.".into(),
             story: "Draz M'kal revient, le rapport à la main :\n« Capitaine, il manque les blocages du pare-feu dans votre\nrapport.txt. Le journal système /securite/logs/syslog note chaque\nadresse refusée avec la marque 'UFW'. »\n\nIl insiste sur le geste :\n« Ajoutez ces lignes à la FIN du rapport, sans effacer ce qui est déjà\ndedans : chaque attaquant bloqué viendra compléter la liste, pas la\nremplacer. »\n\nLe rapport s'allonge : les tentatives échouées, puis les adresses\nbloquées. Le dossier est complet.\n\n« Excellent », conclut Draz M'kal. « Toutes les traces sont réunies.\nNous avons maintenant une vision complète de l'attaque. »".into(),
             goal: "Ajoutez à la fin de rapport.txt, sans l'écraser, les lignes « UFW » de /securite/logs/syslog.".into(),

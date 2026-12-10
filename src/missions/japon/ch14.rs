@@ -166,9 +166,8 @@ nette qu'elle portera la marque des pleins pouvoirs.
             id: "14.5".into(), chapter: 14, chapter_title: "Comptes et acces".into(), act: 4,
             title: "Transférer un registre".into(),
             description: "Le registre des impôts appartient au seigneur.".into(),
-            story: "Dame Kaguya: « Seigneur, le registre des impôts a été tenu
-par l'intendant pendant des années. Pour l'audit de la cour,
-il doit porter votre nom: transférez-lui la propriété de
+            story: "Dame Kaguya: « Seigneur, pour l'audit de la cour, le registre
+des impôts doit porter votre nom: transférez-lui la propriété de
 /salle-du-trone/registres/registre_impots.txt. »
 
 Le registre des impôts recense chaque koku de riz et chaque
@@ -177,8 +176,8 @@ vérifier les comptes, et un document sans propriétaire ne
 peut pas être présenté comme preuve: il lui faut le sceau
 de son légitime maître, c'est-à-dire vous.
 
-L'intendant a déjà posé le rouleau sur la table du trône;
-il ne manque que le nom du nouveau propriétaire. Avec les
+Le rouleau est déjà posé sur la table du trône;
+il ne manque que le nom du propriétaire. Avec les
 pleins pouvoirs, le seigneur transfère le bien d'un trait,
 sans toucher à une seule ligne du registre.
 

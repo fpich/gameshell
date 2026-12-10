@@ -5,7 +5,7 @@ pub fn missions() -> Vec<Mission> {
     vec![
         Mission {
             id: "10.1".into(), chapter: 10, chapter_title: "Reseau".into(), act: 3,
-            title: "Coordonnees".into(),
+            title: "Coordonnées".into(),
             description: "IP du vaisseau?".into(),
             story: "Nira Okoro, la responsable des communications, s'approche de votre console sur le pont. « Capitaine, les Corbeaux Noirs ont été repérés dans le secteur 7G, mais je ne peux pas encore régler nos liaisons: il me manque les coordonnées réseau de la station. »\n\nNira Okoro appuie sur le pupitre: « Pour joindre l'Andromède, pour répondre à l'Amiral Xylia Vorn, je dois savoir sous quelle adresse nos interfaces répondent sur le réseau. »\n\nElle vous tend sa tablette: « Affichez-moi les adresses de nos interfaces réseau, Capitaine. Je les noterai et je configurerai les communications avec la flotte. »\n\nVex Korshun, le commandant de la station, confirme depuis la passerelle: « Chaque minute sans liaison nous coupe du QG. Faites vite. »\n\nLa liste des interfaces s'affiche sur le terminal. Nira Okoro la lit, note l'adresse de la station et valide la configuration.\n\n« C'est exactement ce qu'il me fallait », dit-elle en souriant. « Les communications avec l'Andromède sont prêtes. »".into(),
             goal: "Nira Okoro a besoin de nos coordonnées réseau pour régler les communications.".into(),
