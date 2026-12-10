@@ -105,3 +105,9 @@ Les 34 fichiers `docs/suivi/campagneN/chXX.md` concernés par les lots 1–2 ont
 - **A13 live** : pipe avec ligne de 5000 caractères + octets binaires (\xff\xfe\x00) + Ctrl+D → RC=0, **0 panic**, déconnexion propre « 👋 Déconnexion (EOF) ». Troncature 4096 + nettoyage ANSI OK (règle A13 vérifiée en conditions réelles, au-delà des tests).
 - **README ↔ implémentation** : toutes les commandes `gsh` documentées (help, goal, check, code, cancel, reset, restart, export, skills) sont implémentées dans src/game/mod.rs (+ quit) ; le « gsh coh » du README est la règle C12 « textes gsh cohérents », pas une commande. Aucun écart.
 - Aucune correction requise.
+
+## 14. Lot 11 — vérification depuis un clone frais de origin/master (résultat : conforme)
+
+- `git clone` de origin/master (HEAD 20cd307) dans un répertoire neuf : arbre propre, `cargo build --release` 0 erreur, `cargo test --release` **105/105**, clippy `-D warnings` 0, `cargo fmt --check` OK, `make-archive.sh` OK, `./tests/run_tests.sh` **57/57**, banc AUTO **3×100/100**.
+- L'état pushé est autonome et complet (aucune dépendance à des fichiers non commités).
+- Aucune correction requise.
