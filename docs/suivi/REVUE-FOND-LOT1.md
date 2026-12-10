@@ -41,3 +41,12 @@
 - Redondances assumées (même commande+check dans 2 missions) : ex. esp 14.4≈16.4, 19.4≈17.3 — choix de design, pas des bugs.
 - Bloom « Créer » parfois haut pour des missions d'application (esp act 5, res 18.2/19.2/20.3, jap 19.3/19.4) — calibration optionnelle.
 - tu/vous mélangé dans quelques dialogues reseau (4.2, 20.1) — cosmétique.
+- Ordre de déblocage des skills : quelques compétences sont débloquées après une première utilisation de la même base (ex. « sudo » en res 17.4) — non corrigeable sans renuméroter (interdit), consigné ici.
+
+## 5. Lot 2 — revue transversale déléguée (3 lecteurs scan-code-large, 1/campagne)
+
+- **campagne 3 (réseau)** : 20/20 chapitres OK — continuité, arcs, C4/C5 respectés, aucune anachronie.
+- **campagne 1 (espace)** : 17/20 OK ; signalements vérifiés un à un : 9.3/9.5 (faux positif, le story dit bien « affichez tous les processus, puis gardez les lignes 'ssh' »), 10.4 `$USER` (faux positif : le check n'exige que la base `ssh`, conforme A12), 18.5 chroot (OK : le README de la cellule explique + code FORTRESS). Aucune correction.
+- **campagne 2 (Japon)** : continuité OK ; « anachronismes » Unix signalés = faux positif de design (le jeu mape les commandes shell sur le décor féodal, règles C7/C8). Correction réelle appliquée : 5 consignes françaises sans accents (esp 3.5/4.2 « Vérifier les boucliers », res 4.2 « Vérifier ids.log à 14h », jap 3.5 « à la nuit tombée », jap 4.2 « Réparer le rempart est » — story + required_commands alignés).
+- Analyses programmatiques : 0 paragraphe « bouche-trou » dupliqué (≥5 missions) ; courbe de Bloom progressive par acte (Se souvenir→…→Créer/Évaluer) ; XP régulier par acte ; 15/15 codes phase 2 trouvables dans le monde.
+- Vérifs lot 2 : build 0 erreur, cargo test 105/105, clippy 0, fmt OK, run_tests 57/57, AUTO 3×100/100.

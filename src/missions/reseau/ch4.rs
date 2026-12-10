@@ -25,7 +25,7 @@ pub fn missions() -> Vec<Mission> {
             goal: "Ajoutez une ligne à la fin de notes.txt.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment ajouter à la fin d'un fichier?".into(),
-            required_commands: vec!["echo 'Verifier ids.log a 14h' >> notes.txt".into()],
+            required_commands: vec!["echo 'Vérifier ids.log à 14h' >> notes.txt".into()],
             checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }],
             xp_reward: 75,
             code_required: None,

@@ -31,17 +31,17 @@ Dame Kaguya observe, puis hoche la tête: « Voilà, Seigneur. Tout est en tête
             description: "Ajoutez une ligne à la fin de notes.txt.".into(),
             story: "Dame Kaguya revient de la cour, un rouleau froissé à la main: « Seigneur, un messager du rempart est vient de déposer ceci: le mur de l'est s'affaisse par endroits. Il faut le réparer avant l'hiver. »
 
-Elle fait glisser vos notes sur le bureau: « Ajoutez cette tâche à la fin de notes.txt, sans effacer ce qui est déjà écrit. La consigne exacte des charpentiers est: Reparer le rempart est. »
+Elle fait glisser vos notes sur le bureau: « Ajoutez cette tâche à la fin de notes.txt, sans effacer ce qui est déjà écrit. La consigne exacte des charpentiers est: Réparer le rempart est. »
 
 Vous songez aux édits du domaine: chaque tâche doit être consignée pour être exécutée. Vos notes ne doivent rien perdre des affaires en cours.
 
 Vous prenez le carnet, ajoutez la ligne à la suite des précédentes, et replacez notes.txt sur le bureau.
 
-Dame Kaguya relit le carnet: « Reparer le rempart est est bien consigné, après tout le reste, sans rien écraser. Le registre est complet, Seigneur. »".into(),
+Dame Kaguya relit le carnet: « Réparer le rempart est est bien consigné, après tout le reste, sans rien écraser. Le registre est complet, Seigneur. »".into(),
             goal: "Ajoutez une ligne à la fin de notes.txt sans l'écraser.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment ajouter à la fin d'un fichier?".into(),
-            required_commands: vec!["echo 'Reparer le rempart est' >> notes.txt".into()],
+            required_commands: vec!["echo 'Réparer le rempart est' >> notes.txt".into()],
             checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }],
             xp_reward: 75,
             code_required: None,

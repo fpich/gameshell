@@ -247,7 +247,7 @@ tombée\". C'est noté, Seigneur. Vos ordres seront exécutés. »"
             goal: "Créez ordre.txt dans vos quartiers avec le texte demandé.".into(),
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment écrire un texte directement dans un fichier?".into(),
-            required_commands: vec!["echo 'Fermer le portail a la nuit tombee' > ordre.txt".into()],
+            required_commands: vec!["echo 'Fermer le portail à la nuit tombée' > ordre.txt".into()],
             checks: vec![
                 MissionCheck {
                     check_type: "command_executed".into(),
