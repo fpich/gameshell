@@ -65,3 +65,11 @@
 - **E. Équité config_contains** : 100% des chaînes attendues sont citées verbatim dans story/goal/description (le fix 18.2 du lot 1 généralise bien).
 - **A8 au niveau source** : exactement 2 voies d'échec (mod.rs:540 check, mod.rs:1164 code), toutes deux génériques ; le détail `missing` est explicitement ignoré (`let _ = missing; // JAMAIS révéler (A8)`). Aucun eprintln dans le chemin de check.
 - **B. Motifs de recherche** : sous-commande/options exclues (affichées par B4) ; les motifs clés (Failed, BAN, ALERT, UFW BLOCK, registre*, *.txt, IPs, ports) sont cités dans les stories — vérifié par échantillon + règles C4/C5 des tests.
+
+## 8. Lot 5 — rejouabilité « débutant à l'aveugle » (3 lecteurs scan-code-large, déduction story/goal seul)
+
+- **campagne 3 (réseau)** : 100/100 déductibles à l'aveugle, 0 correction.
+- **campagne 2 (Japon)** : 100/100 (2 faux positifs lecteur : 2.3 artefact de parse — required non vide ; 8.4 le check dir_reached "/" accepte aussi `cd /`).
+- **campagne 1 (espace)** : 100/100 de facto. Les ✗ du lecteur sont des artefacts : la carte affiche les commandes de base ▸ (et la commande complète via B4 quand un check exige une option exacte, vérifié dans mod.rs:897-915) ; les stories mentionnent bien « droits d'administrateur » (5.4/7.5/10.3) ; 9.1 « comptez-les » passe par la phase 2 (code_required « 6 »), pas par wc -l.
+- B4 vérifié au source : affichage commande complète iff check option exacte (-…/+…) portée par la commande.
+- **Conclusion : 300/300 missions déductibles à l'aveugle sans nommer la commande dans le goal (C4 respecté partout).**
