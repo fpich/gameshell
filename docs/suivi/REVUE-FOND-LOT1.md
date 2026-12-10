@@ -56,3 +56,12 @@
 - XP vs difficulté : moyenne monotone par nombre de commandes (camp1: 1cmd=143 < 2cmd=161 < 3cmd=225 XP) ; les XP « hauts » de l'acte 5 (18.5=400, 20.5=500) sont le climax narratif délibéré, pas des incohérences. Aucune correction.
 - Bloom : progression par acte conforme (Se souvenir/Comprendre → Appliquer → Analyser → Créer/Évaluer en acte 5) dans les 3 campagnes.
 - Skills : A15 (skill ∈ required_commands de sa mission) vrai partout (cargo test) ; l'ordre de déblocage tardif de quelques skills reste un point restant (non renumérotation).
+
+## 7. Lot 4 — audits mécaniques nouveaux (résultat : 0 défaut, aucune correction)
+
+- **A. Chemins cités dans story/goal/description vs monde généré** (3 mondes régénérés en temp) : 0 référence manquante — tout chemin/fichier cité existe (hors cibles de création par le joueur). A12 vérifié mécaniquement au-delà du test C5 (qui ne couvrait que les cibles de checks).
+- **C. Chemins en argument des required_commands vs monde** : 0 chemin inexistant (ex. /pont/journaux-de-bord/historique.txt existe bien).
+- **D. Blacklist C13 en insensible à la casse sur les 300 missions** : 0 hit (hors nom commun « pierre » ; le test renforcé lot 1 couvre désormais les MAJUSCULES côté générateurs).
+- **E. Équité config_contains** : 100% des chaînes attendues sont citées verbatim dans story/goal/description (le fix 18.2 du lot 1 généralise bien).
+- **A8 au niveau source** : exactement 2 voies d'échec (mod.rs:540 check, mod.rs:1164 code), toutes deux génériques ; le détail `missing` est explicitement ignoré (`let _ = missing; // JAMAIS révéler (A8)`). Aucun eprintln dans le chemin de check.
+- **B. Motifs de recherche** : sous-commande/options exclues (affichées par B4) ; les motifs clés (Failed, BAN, ALERT, UFW BLOCK, registre*, *.txt, IPs, ports) sont cités dans les stories — vérifié par échantillon + règles C4/C5 des tests.
