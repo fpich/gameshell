@@ -111,3 +111,9 @@ Les 34 fichiers `docs/suivi/campagneN/chXX.md` concernés par les lots 1–2 ont
 - `git clone` de origin/master (HEAD 20cd307) dans un répertoire neuf : arbre propre, `cargo build --release` 0 erreur, `cargo test --release` **105/105**, clippy `-D warnings` 0, `cargo fmt --check` OK, `make-archive.sh` OK, `./tests/run_tests.sh` **57/57**, banc AUTO **3×100/100**.
 - L'état pushé est autonome et complet (aucune dépendance à des fichiers non commités).
 - Aucune correction requise.
+
+## 15. Lot 12 — générateurs de monde : déterminisme, idempotence, garde-fou A25 (résultat : conforme)
+
+- Les 3 générateurs (vaisseau 52 fichiers, monde_japon 35, monde_reseau 28) produisent un contenu **identique** à chaque exécution et sont **idempotents** (ils commencent par `rm -rf --one-file-system "$V"`, vaisseau-gen.sh:25) — test : double exécution dans le même dossier == exécution simple.
+- Garde-fou A25 vérifié en live : `vaisseau-gen.sh` sans args → usage + exit ; destination `/etc` ou nom de dossier incorrect → « ❌ Destination refusée » + exit 1 (seuls $GAMESHELL_HOME et les dossiers temporaires sont acceptés).
+- Aucune correction requise.
