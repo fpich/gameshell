@@ -86,3 +86,12 @@
 - **Briefs ▸ (C7/C14)** : chaque commande de base a sa définition 💻 (table raw) ; campagnes 2/3 : aucune commande ne retombe sur l'analogie « vaisseau » générique — toutes les bases utilisées ont leur override JP/RS (thématisation OK). (« ss »/« zip » en match multi-bras, « -l »/« -n » = artefacts de parse, ce sont des cibles de checks.)
 - **Croisement services** : services_critiques.txt (ssh, ufw, fail2ban, systemd-journald, nginx) ⊆ services sim camp3 ; rétro 14.5 exacte.
 - Aucune correction de code requise.
+
+## 11. Lot 8 — revendications chiffrées des stories vs données réelles (résultat : conforme)
+
+Toutes les assertions numériques des stories vérifiées contre monde/sim/required :
+- camp1 12.3 « 4 sondes vers 10.0.0.66 » = `ping -c 4 10.0.0.66` ✓ ; camp3 5.5 « exactement 4 paquets vers 10.0.0.254 » = `ping -c 4 10.0.0.254` ✓
+- camp1 13.3 « 90 % sur /soutes » = df sim camp1 (vdb1 90%) ✓ ; camp3 12.1 « /logs plein à 92 % » = df sim camp3 (188416000/204800000) ✓
+- camp2 15.4 « Retard: village du haut - 10 koku » = ligne exacte citée + config_contains ✓ ; japon 7.1/7.2/7.3 « 4 refusés / 4 / 3 visites .66 » = auth.log réel ✓ ; espace 9.1 code « 6 » = 6 lignes Failed ✓
+- CI (.github/workflows/ci.yml) couvre toute la suite requise : clippy -D warnings, fmt --check, build --release, test --release, make-archive.sh, run_tests.sh ✓
+- Aucune correction requise.
