@@ -81,19 +81,22 @@ pub fn is_sim(name: &str) -> bool {
     NAMES.contains(&name)
 }
 
-/// Sanitise un nom de fichier d'état : jamais de séparateur de chemin ni de traversal.
-fn safe_state_name(name: &str) -> String {
+/// Sanitise un nom de fichier d'état : jamais de séparateur de chemin, de traversal
+/// ni de fichier caché. `None` si le nom est invalide (erreur de programmation : les
+/// appelants utilisent des noms littéraux, jamais un input joueur).
+fn safe_state_name(name: &str) -> Option<&str> {
     let valid = !name.is_empty()
         && name != "."
         && name != ".."
+        && !name.starts_with('.')
         && !name.contains('/')
         && !name.contains('\\')
         && !name.contains("..")
         && !name.trim().is_empty();
     if valid {
-        name.to_string()
+        Some(name)
     } else {
-        "invalid".to_string()
+        None
     }
 }
 
@@ -160,10 +163,18 @@ impl Ctx {
     }
 
     pub fn state(&self, name: &str) -> PathBuf {
-        PathBuf::from(format!("{}/gsh/{}", self.etc, safe_state_name(name)))
+        match safe_state_name(name) {
+            Some(n) => PathBuf::from(format!("{}/gsh/{}", self.etc, n)),
+            // Nom invalide: chemin inutilisable — l'opération échoue proprement
+            // au lieu de lire/écrire silencieusement un fichier « invalid ».
+            None => PathBuf::new(),
+        }
     }
     pub fn etc_file(&self, name: &str) -> PathBuf {
-        PathBuf::from(format!("{}/{}", self.etc, safe_state_name(name)))
+        match safe_state_name(name) {
+            Some(n) => PathBuf::from(format!("{}/{}", self.etc, n)),
+            None => PathBuf::new(),
+        }
     }
 
     pub fn lines(&self, name: &str) -> Vec<String> {
@@ -704,21 +715,21 @@ pub fn init_system(etc: &str, camp: u8, force: bool) {
 mod tests {
     #[test]
     fn safe_state_name_accepte_noms_simples() {
-        assert_eq!(super::safe_state_name("journal"), "journal");
-        assert_eq!(super::safe_state_name("ufw.rules"), "ufw.rules");
+        assert_eq!(super::safe_state_name("journal"), Some("journal"));
+        assert_eq!(super::safe_state_name("ufw.rules"), Some("ufw.rules"));
         assert_eq!(
             super::safe_state_name("packages.installed"),
-            "packages.installed"
+            Some("packages.installed")
         );
     }
 
     #[test]
     fn safe_state_name_refuse_traversal() {
-        assert_eq!(super::safe_state_name("../etc/passwd"), "invalid");
-        assert_eq!(super::safe_state_name("a/b"), "invalid");
-        assert_eq!(super::safe_state_name(".."), "invalid");
-        assert_eq!(super::safe_state_name(""), "invalid");
-        assert_eq!(super::safe_state_name("a\\b"), "invalid");
+        assert!(super::safe_state_name("../etc/passwd").is_none());
+        assert!(super::safe_state_name("a/b").is_none());
+        assert!(super::safe_state_name("..").is_none());
+        assert!(super::safe_state_name("").is_none());
+        assert!(super::safe_state_name("a\\b").is_none());
     }
 }
 
@@ -780,16 +791,23 @@ mod profile_and_is_sim_tests {
 mod safe_state_name_hardening_tests {
     #[test]
     fn rejette_le_comportement_point_unique() {
-        assert_eq!(super::safe_state_name("."), "invalid");
-        assert_eq!(super::safe_state_name(".."), "invalid");
-        assert_eq!(super::safe_state_name("   "), "invalid");
-        assert_eq!(super::safe_state_name("\t"), "invalid");
+        assert!(super::safe_state_name(".").is_none());
+        assert!(super::safe_state_name("..").is_none());
+        assert!(super::safe_state_name("   ").is_none());
+        assert!(super::safe_state_name("\t").is_none());
         // les noms normaux restent acceptés
-        assert_eq!(super::safe_state_name("journal"), "journal");
-        assert_eq!(super::safe_state_name("a.b"), "a.b");
+        assert_eq!(super::safe_state_name("journal"), Some("journal"));
+        assert_eq!(super::safe_state_name("a.b"), Some("a.b"));
         assert_eq!(
             super::safe_state_name("packages.installed"),
-            "packages.installed"
+            Some("packages.installed")
         );
+    }
+
+    #[test]
+    fn rejette_les_fichiers_caches() {
+        assert!(super::safe_state_name(".cache").is_none());
+        assert!(super::safe_state_name(".gsh_persist").is_none());
+        assert!(super::safe_state_name("./x").is_none());
     }
 }

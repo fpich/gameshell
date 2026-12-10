@@ -54,6 +54,34 @@ jobs:
       - name: Full engine test suite (57 tests)
         run: ./tests/run_tests.sh
 
+  playthrough:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (via rust-toolchain.toml)
+        uses: dtolnay/rust-toolchain@master
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Install bubblewrap (sandbox)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+
+      - name: Full playthrough (100 missions en auto)
+        run: ./tests/playthrough_all.sh
+
   fresh-install:
     runs-on: ubuntu-latest
     steps:

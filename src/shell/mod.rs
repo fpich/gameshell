@@ -286,10 +286,19 @@ fn lexical_normalize(p: &std::path::Path) -> std::path::PathBuf {
     out
 }
 
+/// Payload d'erreur dédié aux substitutions de commande refusées en mode dégradé.
+const SUBS_ERR: &str = "substitution-de-commande-refusee";
+
 /// Garde-fou de chemins (mode dégradé): lève une erreur si un chemin absolu de la ligne
 /// échappe au monde (résolution lexicale après préfixe monde). Les chemins hôtes déjà
 /// dans le monde et les chemins techniques hôte (/dev/null, /bin/, /usr/) passent.
 fn rewrite_for_host(line: &str, world: &str) -> Result<String, String> {
+    // Mode dégradé: le garde-fou est lexical et ne voit pas les chemins construits
+    // DANS une substitution de commande (ex: $(printf '\057etc/passwd')). On refuse
+    // les substitutions $() et backticks — aucune des 300 missions ne les utilise.
+    if line.contains("$(") || line.contains('`') {
+        return Err(SUBS_ERR.to_string());
+    }
     let world = world.trim_end_matches('/');
     let inside_prefix = format!("{}/", world);
     let mut out = String::new();
@@ -474,8 +483,12 @@ pub fn run_line(line: &str, cwd_real: &str, oldpwd_real: &str, o: &RunOpts) -> R
         oldpwd_arg = oldpwd_real.to_string();
         line_arg = match rewrite_for_host(line, &world) {
             Ok(l) => l,
-            Err(_) => {
-                eprintln!("🚫 Ce passage mène hors du vaisseau: accès refusé.");
+            Err(why) => {
+                if why == SUBS_ERR {
+                    eprintln!("🚫 Substitutions de commande ($(...), backticks) indisponibles en mode dégradé (sans bac à sable).");
+                } else {
+                    eprintln!("🚫 Ce passage mène hors du vaisseau: accès refusé.");
+                }
                 return RunResult {
                     code: 1,
                     cwd: None,
@@ -831,6 +844,22 @@ pub fn log_action(campaign: u8, player: &str, event: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn mode_degrade_interdit_substitutions_commande() {
+        let w = "/m";
+        // Construction de chemin via substitution: refusée (le garde-fou lexical
+        // ne pourrait pas la voir).
+        assert_eq!(
+            rewrite_for_host("cat $(printf '\\057etc/passwd')", w).unwrap_err(),
+            SUBS_ERR
+        );
+        assert!(rewrite_for_host("ls `echo /etc`", w).is_err());
+        assert!(rewrite_for_host("echo $(cat /pont/x)", w).is_err());
+        // Les variables simples restent permises (missions: sudo chown $USER fichier)
+        assert!(rewrite_for_host("sudo chown $USER plan.txt", w).is_ok());
+        assert!(rewrite_for_host("ssh $USER@localhost", w).is_ok());
+    }
+
     #[test]
     fn reecriture_mode_degrade() {
         let w = "/m";
