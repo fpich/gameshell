@@ -223,3 +223,15 @@ Chacun des **60 sims** (`sudo su whoami id groups logname hostname uname who w p
 - `gsh reset` en pleine mission 1.3 : monde régénéré (fichier créé absent du `ls` suivant) et mission en cours conservée (toujours 1.3) ✓ (C12).
 
 Aucune correction requise sur ces trois lots.
+
+## 31. Lot 28 — règle C3 vérifiée mécaniquement (300 missions) — résultat : conforme
+
+C3 « 20+ lignes de contexte affichées » est **déjà imposée par le test de conformité** (src/missions/mod.rs:183-188, calcul sur largeur d'affichage réelle, emoji=2) et green (105/105). Recalcul indépendant (textwrap à 62 col) : 291/300 ≥ 20, 9 à 19 par mon approximation qui sous-estime les emoji (le test exact du jeu passe pour les 300). Aucune correction.
+
+## 32. Lot 29 — scan orthographique systématique des 300 missions (title/description/story/goal) — résultat : 0 faute
+
+Patterns forts (formes non accentuées eté/après/déjà…, fautes courantes, espaces avant ponctuation hors convention FR) : **0 hit**. Les 908 hits de style (double espace après « . », espace avant « : ») sont la **typographie française standard appliquée de façon cohérente** (2192 points suivis d'un espace simple dans les sources, paragraphes séparés par \n\n) — pas des fautes. Aucune correction.
+
+## 33. Lot 30 — écran de victoire A19 en live — résultat : conforme
+
+Sauvegarde craftée à 99/100 (completed sans « 20.5 » — un 1er essai incluant 20.5 a montré que la victoire exige current_mission≥100 **et** completed≥100, logique correcte), puis mission 20.5 jouée en live (`sudo auditctl -w /soutes/secrets -p wa -k corbeau` + gsh check + `gsh code OMEGA-9981-DELTA`, code trouvé dans /securite/coffre-fort/codes_acces.txt) : **panneau « 🏆 FÉLICITATIONS! » affiché en live** avec campagne, 100/100 missions, XP 14500, niveau 146, compétences, badges — bordures alignées (68 col), prompt passé à [100/100]. Aucune correction.
