@@ -124,3 +124,31 @@ Les 34 fichiers `docs/suivi/campagneN/chXX.md` concernés par les lots 1–2 ont
 - **review-fast** (diff complet) : verdict **OK** — cohérence commandes/checks/goal, schéma IP (.50 allié, .66 pirate, .254 FAI), chiffres des stories conformes aux générateurs/sims (MaxAuthTries 6→3, /logs 92 %, PID 9999/4242, auth.log shiro, 4×.66+2×.99), C13 (Boz Tark + test to_uppercase), C4 (la valeur « MaxAuthTries 3 » citée est la donnée à injecter, la commande `echo >>` reste à déduire), intégrité des id.
 - **testeur** (vérification mécanique finale) : verdict **SUCCÈS** — build 0 erreur, `cargo test --release` **105/105**, clippy `-D warnings` 0, `cargo fmt --check` OK, `./tests/run_tests.sh` **57/57**, bancs **AUTO/EDGE/TORTURE 300/300, 0 problème**.
 - **Conclusion** : les 300 missions (3 campagnes × 20 chapitres × 5) ont été revues une à une sur le fond, corrigées (37 fichiers de missions/générateurs/sims), rejouées et re-vérifiées ; aucun point restant bloquant. La revue est terminée.
+
+## 17. Lot 14 — audit de vacuité SÉQUENTIELLE des checks (nouveau, résultat : 0 défaut)
+
+Méthode : sonde temporaire `GAMESHELL_VACUITY` (ajoutée puis revertée, arbre propre) rejouant chaque campagne dans l'ordre, in-process ; à l'entrée de chaque mission, évaluation des checks avec la seule commande factice `true` (l'invariant A17 « aucune commande » est contourné par la sonde, pas par le jeu).
+- **0 mission « VACUE »** sur 300 : aucune mission ne se valide avec `true` seul en rejou continu — le garde-fou A17 + les checks de commande tiennent aussi en séquence, pas seulement à l'état initial.
+- **0 check d'état « PRE » satisfait à l'entrée** : aucun file_exists/permission/config_contains/dir_reached/file_not_exists n'est déjà vrai avant la mission (ex: japon 2.5 file_not_exists n'est pas vacue car 2.4 vient de créer le fichier ; espace 18.2 config_contains ×2 sont faux à l'entrée).
+- 14 missions n'ont aucun check command_executed/file_read (3.4×3 dir_reached, 5.3/7.1/15.1/5.1/16.1 permission, 2.1-2.4 file_exists/dir_exists, 2.5 file_not_exists, 18.2/17.3 config_contains) : design « état final » acceptable car l'état est faux à l'entrée (sonde) et faux à l'état initial (test A17 existant).
+
+## 18. Lot 15 — courbe de difficulté structurelle + Bloom par acte (nouveau, résultat : conforme)
+
+Extraction mécanique des 300 missions (cmd/mission, checks/mission, phase 2 code_required, options exactes `expected: Some("-...")`, xp) :
+- Par campagne : espace 1,11 cmd / 1,44 ck / 5 phase2 / 146 xp·miss ; japon 1,15 / 1,82 / 5 / 116 ; reseau 1,12 / 1,86 / 5 / 120. Gradient FACILE < MOYEN ≈ DIFFICILE sur les checks ✓, phase 2 symétrique (ch1 ×2 + ch20 ×3) ✓, options exactes 2 par campagne ✓.
+- **0 mission avec xp_reward = 0** (extraction corrigée après un faux positif awk : borne `Mission {`, pas `},`).
+- Par chapitre : acte 1 tutoriel dense (1,8 cmd, 1,8 ck), actes 2-4 ~1,0-1,2, actes 5 haut (jusqu'à 2,8 ck, phase 2, opt-exact en ch18/20) ✓.
+- Bloom par acte : acte 1 = Se souvenir/Comprendre/Appliquer ; actes 2-4 = Appliquer/Analyser ; acte 5 = Créer (6/campagne) + Évaluer (japon 2, reseau 3) ✓ — progression conforme à la taxonomie.
+- Aucune correction requise.
+
+## 19. Lot 16 — revue transversale des transitions narratives (3 lecteurs parallèles, résultat : conforme)
+
+Lecteurs scan-code-large, un par campagne, focalisés frontières chN.5 → ch(N+1).1, arcs par acte, cohérence PNJ/ton, anachronismes, C4 :
+- **espace : OK** (20 chapitres cohérents) ; **japon : OK** (20 chapitres cohérents, vouvoiement constant, vocabulaire féodal).
+- **reseau : 5 signalements « À CORRIGER », tous vérifiés un à un = FAUX POSITIFS** (hallucinations du lecteur) :
+  1. « .secret jamais généré » → faux : `monde-reseau-gen.sh:51-52` crée `netrunner/.secret` (token NEON-77-KAMI, chmod 600 ligne 197) ; 3.1 le lit (file_read), 19.1 ne parle pas du token (c'est « Rapport complet » rapport_final.txt).
+  2. « 12.1 = état du pare-feu » → faux : 12.1 = « Espace disque » (df) ; le pare-feu est le ch13 (13.1 `ufw status verbose`, 13.4 `ufw enable`) — arc cohérent.
+  3. « pare-feu jamais activé avant 13.1 » → faux : activation dans le même chapitre (13.4).
+  4. « 17.1 = audit du coffre sans règle préalable » → faux : 17.1 = « Config SSH actuelle » (cat sshd_config) ; auditctl introduit en 18.1 (`-w /firewall/coffre -p wa -k reseau`), réutilisé en 20.x.
+  5. « recréer .secret avant 19.1 » → faux (voir 1).
+- Aucune correction appliquée (RÈGLE D'OR : on ne corrige que les anomalies réelles, vérifiées).
