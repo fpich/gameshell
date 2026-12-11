@@ -152,3 +152,25 @@ Lecteurs scan-code-large, un par campagne, focalisés frontières chN.5 → ch(N
   4. « 17.1 = audit du coffre sans règle préalable » → faux : 17.1 = « Config SSH actuelle » (cat sshd_config) ; auditctl introduit en 18.1 (`-w /firewall/coffre -p wa -k reseau`), réutilisé en 20.x.
   5. « recréer .secret avant 19.1 » → faux (voir 1).
 - Aucune correction appliquée (RÈGLE D'OR : on ne corrige que les anomalies réelles, vérifiées).
+
+## 20. Lot 17 — audit adversarial LIVE du moteur de check (pipe réel, 45 missions, résultat : SUCCÈS)
+
+Sondes envoyées en live (pipe cadencé, 15 missions ch1–3 × 3 campagnes) AVANT chaque solution :
+- **45/45 missions validées** en pipe réel (hors banc in-process).
+- **146 `gsh check` en échec** (check à vide, commande hors sujet RC=0, echo-trick `echo pwd`, `ls` seul face à cible `-la`, `cd /` face à dir_reached strict) : **100 % ont répondu UNIQUEMENT le message générique A8** « ❌ Mission non validée. Relisez le contexte et réessayez. » — **0 fuite** (A8 vérifié en live, pas seulement en test).
+- **6 mauvais codes phase 2** (2/campagne) : tous « ❌ Code incorrect... », 0 fuite.
+- L'équivalence d'options A4 (`ls -al` ≡ `ls -la`) valide bien en live ; les mauvaises variantes sont refusées.
+- Note harness : en pipe non cadencé, le tampon stdin du bac à sable peut avaler la suite après une commande bwrap (limite connue du harness, pas un bug jeu) — d'où l'écriture ligne à ligne cadencée.
+
+## 21. Lot 18 — skills / niveaux / badges transversaux (résultat : conforme)
+
+- **A15 vérifié statiquement et indépendamment** (extracteur propre, 300 skills) : 0 violation — le mot de base (ou le symbole | > >>) de chaque skill est bien dans les required_commands de SA mission.
+- 100 skills par campagne (1/mission) ; descriptions cohérentes.
+- Niveaux : formule P1.14 `level * 100` XP (vérifiée dans `levels_up_to`, src/game/mod.rs:60) — cohérente avec l'affichage observé en live (125 XP → Niv 2).
+- Badges par catégorie de commandes (Explorateur, Fouineur, Gardien, Mécanicien, Réseau…) — cohérent.
+
+## 22. Lot 19 — frame UI (B5/B9) + fichiers monde orphelins (1 CORRECTIF appliqué)
+
+- **Défaut trouvé et corrigé** : la bordure haute `┏━ MISSION ... ━┓` du cadre mission mesurait 67 colonnes contre 68 pour `┃`/`┗`/séparateurs (off-by-one : `W.saturating_sub(tw + 4)` au lieu de `tw + 3`, src/game/mod.rs:867). Corrigé ; re-mesuré en live : ┏=┃=┗=┣=**68** ≤ 80, alignés sur les 3 campagnes.
+- Fichiers monde générés mais jamais cités par aucune mission : reste du décor explorable (find/ls), pas un défaut ; l'extraction inverse (chemins cités ⊆ monde généré) avait déjà été auditée à 0 manquant (lot 4). Ex. `services_critiques.txt` est bien cité (reseau 14.1).
+- Aucune autre correction.

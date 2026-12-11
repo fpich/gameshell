@@ -864,7 +864,7 @@ impl Game {
             "  {}{}{}",
             yl("┏━ "),
             title.bright_yellow().bold(),
-            yl(&format!(" {}┓", "━".repeat(W.saturating_sub(tw + 4))))
+            yl(&format!(" {}┓", "━".repeat(W.saturating_sub(tw + 3))))
         );
         // Re-flow: joint les lignes de chaque paragraphe avant le retour à la ligne
         let mut para = String::new();
