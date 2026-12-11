@@ -208,3 +208,18 @@ Union des commandes de base enseignées par campagne (depuis les 300 skills) : 5
 Pty 24×80 : `ec`+Tab → `echo` ; `cat bien`+Tab → `cat bienvenue.txt` (puis exécuté, contenu affiché) ; Tab sans correspondance ne casse rien. 4/4 OK.
 
 Aucune correction requise sur ces trois lots.
+
+## 28. Lot 25 — parcours utilisateur pty complet du chapitre 1 (B1-B8, validation en raw) — résultat : conforme
+
+Pty 24×80, campagne 1 : les **5 missions du chapitre 1 validées en vrai terminal raw** (1.1 pwd+ls -la, 1.2 + code ORION-7-ACCUEIL, 1.3 cd+cat + code ANDROMEDE-7G, 1.4 hostname/whoami/id, 1.5 date), compteur passé à `[5/100]`. Robustesse raw : séquences ANSI inconnues (`\x1b[999;999H`, `\x1b[?25l`) + octets binaires (`\xff\xfe\x00`) ignorés sans polluer la ligne (A11), ligne de 5000 caractères sans panic (A13), jeu vivant ensuite. Note harness : le Ctrl+D final n'a pas été vu par le pilote s'il est envoyé avant que le jeu n'entre en lecture raw — artefact connu du harness, A13/Ctrl+D déjà prouvé rc=0 ailleurs (lot 20).
+
+## 29. Lot 26 — câblage des 60 simulateurs en live (A23) — résultat : conforme
+
+Chacun des **60 sims** (`sudo su whoami id groups logname hostname uname who w ps pgrep pkill killall kill top systemctl service journalctl ufw iptables fail2ban-client auditctl apt apt-get dpkg cowsay snort chroot mount df findmnt useradd adduser userdel groupadd groupdel usermod gpasswd passwd chown chgrp ping ip ifconfig ss netstat traceroute nmap dig host nslookup curl wget ssh ls find nano zip unzip`) exécuté seul en live dans sa propre session : **60/60 répondent** (prompt revenu, aucune « commande introuvable »).
+
+## 30. Lot 27 — A18 multi-joueurs + C12 gsh reset en live — résultat : conforme
+
+- alice valide 1.1+1.2 → save `save_campagne1_alice.json` ; **bob démarre à MISSION 1.1 [0/100]** (aucune save bob tant qu'il n'a rien validé — A18 sauvegarde à chaque mission validée) ; **alice reprend à MISSION 1.3 [2/100]**. Saves par joueur distinctes ✓.
+- `gsh reset` en pleine mission 1.3 : monde régénéré (fichier créé absent du `ls` suivant) et mission en cours conservée (toujours 1.3) ✓ (C12).
+
+Aucune correction requise sur ces trois lots.
