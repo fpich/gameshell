@@ -174,3 +174,22 @@ Sondes envoyées en live (pipe cadencé, 15 missions ch1–3 × 3 campagnes) AVA
 - **Défaut trouvé et corrigé** : la bordure haute `┏━ MISSION ... ━┓` du cadre mission mesurait 67 colonnes contre 68 pour `┃`/`┗`/séparateurs (off-by-one : `W.saturating_sub(tw + 4)` au lieu de `tw + 3`, src/game/mod.rs:867). Corrigé ; re-mesuré en live : ┏=┃=┗=┣=**68** ≤ 80, alignés sur les 3 campagnes.
 - Fichiers monde générés mais jamais cités par aucune mission : reste du décor explorable (find/ls), pas un défaut ; l'extraction inverse (chemins cités ⊆ monde généré) avait déjà été auditée à 0 manquant (lot 4). Ex. `services_critiques.txt` est bien cité (reseau 14.1).
 - Aucune autre correction.
+
+## 23. Lot 20 — audit LIVE en vrai pty (A11 édition de ligne, A24 signaux, A1 isolation, A13 EOF) — résultat : conforme
+
+Pilote pty 24×80 (termios raw côté jeu), campagne 1 :
+- **A11 OK** : backspace efface au curseur (`ecX<BS>ho` → `echo`), ←×3 + insertion au curseur (`echo abc` → `echo Xabc`), Ctrl+A/Ctrl+E (ligne intacte), Ctrl+U (ligne effacée), Ctrl+W (mot effacé), ↑↑ rappelle l'historique (`echo first`).
+- **A1 OK** : `$USER`=capitaine, `hostname`=orion7, `cat /../../etc/passwd` = passwd du JEU (5 lignes : root/daemon/sshd/capitaine/nobody — aucune ligne spécifique à l'hôte), `ls /` masque bin/usr/etc/proc/dev/lib*, `cd /..` reste dans le monde (pwd=/).
+- **A24 OK** : Ctrl+C annule la ligne en cours sans tuer le jeu ; pendant `sleep 5`, Ctrl+C rend le prompt en **0,0 s** (commande tuée, jeu vivant ensuite).
+- **A13 OK** : Ctrl+D sur ligne vide → « 👋 Déconnexion (EOF). » + rc=0. (Note harness : il faut laisser le jeu entrer dans sa lecture raw avant d'envoyer \x04, sinon l'EDT canonique mange le byte — artefact du pilote, pas du jeu.)
+
+## 24. Lot 21 — cycle de vie gsh en live (A3/A18/A20/A21/A22) — résultat : conforme
+
+Sessions pipe enchaînées sur un même GAMESHELL_HOME (campagne 1, joueur probe) :
+- 1.1 + 1.2 validées en live ; `gsh skills` liste man+pwd+ls+cat ; `gsh goal` réaffiche le cadre MISSION 1.3 (C11) ; `gsh export` produit JSON+CSV.
+- **A18** : `state/save_campagne1_probe.json` = {current_mission: 2, xp: 125, skills…} ; **reprise confirmée** : la session suivante démarre à MISSION 1.3 (prompt `[2/100]`, compteur 0-based).
+- **A20** : export JSON parse en `json.load` (clés campagne/joueur/date/missions/missions_reussies/xp_total/niveau/competences) ; CSV = 101 lignes (header + 100 missions), séparateur `;` (convention FR), champs entre guillemets (`"1.1";"Premier contact";"réussie";50;0`).
+- **A21** : `gsh restart` → retour MISSION 1.1, sauvegarde supprimée (fichier absent après restart) ✓.
+- **A22** : `state/history_campagne1_probe.log` horodaté (`[2026-12-11 01:41:43] SESSION début…`, `CMD pwd`, `MISSION 1.1 réussie (+50 XP)`…).
+- **A3** : phase 2 → `gsh cancel` annule → `gsh check` à nouveau → `gsh code ORION-7-ACCUEIL` valide (2 missions réussies).
+- Aucune correction requise.
