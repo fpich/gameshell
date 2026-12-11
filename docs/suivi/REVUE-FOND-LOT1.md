@@ -117,3 +117,10 @@ Les 34 fichiers `docs/suivi/campagneN/chXX.md` concernés par les lots 1–2 ont
 - Les 3 générateurs (vaisseau 52 fichiers, monde_japon 35, monde_reseau 28) produisent un contenu **identique** à chaque exécution et sont **idempotents** (ils commencent par `rm -rf --one-file-system "$V"`, vaisseau-gen.sh:25) — test : double exécution dans le même dossier == exécution simple.
 - Garde-fou A25 vérifié en live : `vaisseau-gen.sh` sans args → usage + exit ; destination `/etc` ou nom de dossier incorrect → « ❌ Destination refusée » + exit 1 (seuls $GAMESHELL_HOME et les dossiers temporaires sont acceptés).
 - Aucune correction requise.
+
+## 16. Lot 13 — revue formelle finale du diff complet (résultat : conforme, revue terminée)
+
+- **Surface du diff** `ed6dfac..HEAD` vérifiée mécaniquement : 39 fichiers, +125/−117 ; seules lignes de logique modifiées = 19.2 (PermitRootLogin no → MaxAuthTries 3), 20.4 + japon 18.x (unban 10.0.0.99 → 10.0.0.50), 5 `echo` accentués dans `required_commands` (ch3/ch4 espace, japon ch3/ch4, reseau ch4) ; **aucun id, skill, bloom_level, xp_reward, code_required touché**.
+- **review-fast** (diff complet) : verdict **OK** — cohérence commandes/checks/goal, schéma IP (.50 allié, .66 pirate, .254 FAI), chiffres des stories conformes aux générateurs/sims (MaxAuthTries 6→3, /logs 92 %, PID 9999/4242, auth.log shiro, 4×.66+2×.99), C13 (Boz Tark + test to_uppercase), C4 (la valeur « MaxAuthTries 3 » citée est la donnée à injecter, la commande `echo >>` reste à déduire), intégrité des id.
+- **testeur** (vérification mécanique finale) : verdict **SUCCÈS** — build 0 erreur, `cargo test --release` **105/105**, clippy `-D warnings` 0, `cargo fmt --check` OK, `./tests/run_tests.sh` **57/57**, bancs **AUTO/EDGE/TORTURE 300/300, 0 problème**.
+- **Conclusion** : les 300 missions (3 campagnes × 20 chapitres × 5) ont été revues une à une sur le fond, corrigées (37 fichiers de missions/générateurs/sims), rejouées et re-vérifiées ; aucun point restant bloquant. La revue est terminée.
