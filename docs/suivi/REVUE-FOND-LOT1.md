@@ -193,3 +193,18 @@ Sessions pipe enchaînées sur un même GAMESHELL_HOME (campagne 1, joueur probe
 - **A22** : `state/history_campagne1_probe.log` horodaté (`[2026-12-11 01:41:43] SESSION début…`, `CMD pwd`, `MISSION 1.1 réussie (+50 XP)`…).
 - **A3** : phase 2 → `gsh cancel` annule → `gsh check` à nouveau → `gsh code ORION-7-ACCUEIL` valide (2 missions réussies).
 - Aucune correction requise.
+
+## 25. Lot 22 — couverture des manuels `man` en live (C7) — résultat : conforme
+
+Union des commandes de base enseignées par campagne (depuis les 300 skills) : 52 (espace) + 47 (japon) + 52 (reseau) = **151 `man <cmd>` exécutés en live** : **151/151** affichent la double définition 🚀 roleplay puis 💻 technique. `man` sans argument demande la page ; `man zzzbidon` retombe proprement sur le fallback générique (🚀/💻 présents).
+
+## 26. Lot 23 — A23 (sims, hôte intact) + E2 (100 % offline) en live, preuve par syscalls — résultat : conforme
+
+- **A23** : md5 de /etc/passwd, /etc/group, /etc/hosts **identiques avant/après** 8 commandes admin exécutées en live (`sudo useradd`, `groupadd`, `ufw enable/deny`, `fail2ban-client ban`, `apt install`, `systemctl restart`, `passwd`) ; les effets sont enregistrés UNIQUEMENT dans l'état du jeu (`systeme/espace/etc/...` : pirate2 dans le passwd jeu, events.log trace les 8 commandes).
+- **E2** : banc AUTO complet (3×100/100) sous `strace -f -e trace=%network` : 7255 syscalls réseau, **0 `socket(AF_INET)`**, 0 `connect()` externe (tous AF_UNIX locaux) → **aucun accès réseau externe** pendant les 300 missions.
+
+## 27. Lot 24 — complétion Tab en vrai pty (A11) — résultat : conforme
+
+Pty 24×80 : `ec`+Tab → `echo` ; `cat bien`+Tab → `cat bienvenue.txt` (puis exécuté, contenu affiché) ; Tab sans correspondance ne casse rien. 4/4 OK.
+
+Aucune correction requise sur ces trois lots.
