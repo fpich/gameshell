@@ -235,3 +235,13 @@ Patterns forts (formes non accentuées eté/après/déjà…, fautes courantes, 
 ## 33. Lot 30 — écran de victoire A19 en live — résultat : conforme
 
 Sauvegarde craftée à 99/100 (completed sans « 20.5 » — un 1er essai incluant 20.5 a montré que la victoire exige current_mission≥100 **et** completed≥100, logique correcte), puis mission 20.5 jouée en live (`sudo auditctl -w /soutes/secrets -p wa -k corbeau` + gsh check + `gsh code OMEGA-9981-DELTA`, code trouvé dans /securite/coffre-fort/codes_acces.txt) : **panneau « 🏆 FÉLICITATIONS! » affiché en live** avec campagne, 100/100 missions, XP 14500, niveau 146, compétences, badges — bordures alignées (68 col), prompt passé à [100/100]. Aucune correction.
+
+## 34. Lot 31 — REJOUAGE LIVE COMPLET des 3 campagnes (100 missions chacune, sims interactifs inclus) — résultat : 3×100/100 + victoire
+
+Pilote pipe cadencé (écriture ligne à ligne + réponses scriptées détectées sur les prompts : « mot de passe » FR/EN, session ssh « Last login » → exit, Y/n), rejouant chaque campagne du début à la fin avec les seules required_commands + gsh check (+ gsh code) :
+- **campagne 1 (espace) : 100/100 validées en live**, panneau « 🏆 FÉLICITATIONS! » + prompt [100/100] ✓
+- **campagne 2 (Japon) : 100/100 validées en live**, victoire ✓
+- **campagne 3 (Nexus) : 100/100 validées en live**, victoire ✓
+- Les commandes interactives passent en live : `ssh $USER@localhost` (session ouverte puis « exit » ferme proprement), `sudo passwd <user>` (prompts « Nouveau mot de passe »/« Retapez »), `su - <user> -c whoami`, `sudo chroot …`.
+- Les seuls échecs rencontrés étaient des artefacts du pilote (envoi de « exit » sur une commande contenant « ssh » en argument — `ps aux | grep ssh` — corrigé ; détection du prompt FR « Mot de passe » — corrigé), jamais du jeu : le même contenu est validé 300/300 par les bancs in-process (AUTO/EDGE/TORTURE).
+- Aucune correction requise. C'est la preuve de rejouabilité « débutant » complète en conditions réelles.
