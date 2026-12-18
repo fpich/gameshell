@@ -142,3 +142,37 @@
 | 10.2, 10.3 | Rapport | 🔧 | config_contains à ajouter (lot 2) |
 | 19.1 | Rapport final | 🔧 | config_contains à ajouter (lot 2) |
 | autres | | ✅ | |
+
+---
+
+## 🔁 PASSE 2 — Rejeu étudiant exhaustif (goal-06522552ec949173)
+
+> Méthode : extracteur "vue étudiant" fidèle au code Rust (effective() retourne TOUS les
+> préfixes sudo/nice/etc., pas seulement la commande finale). Pour chaque mission :
+> story + goal + commandes affichées (règle B4) → déduction étudiante → comparaison
+> avec required_commands. 300/300 missions analysées.
+
+### Résultat : 300/300 déductibles, 1 bug corrigé
+
+| Campagne | Missions | Déductibles | Bugs |
+|----------|----------|-------------|------|
+| C1 — Espace | 100 | 100 | 1 (16.5, corrigé a282524) |
+| C2 — Japon | 100 | 100 | 0 |
+| C3 — Réseau | 100 | 100 | 0 |
+
+### Bug corrigé en passe 2
+- **C1 16.5** (`sudo -l`) : check `command_executed:sudo` seul → n'importe quel `sudo`
+  validait. Ajout de `command_executed:-l` (alignement sur C2 14.3 et C3 16.5 qui
+  avaient déjà le double check). Commit a282524.
+
+### Points de conception validés (non des bugs)
+- Options non vérifiées sur cibles multi-mots : intentionnel per règle A4
+  (ex: `wc` matche `wc -l`, `du` matche `du -sh`). Les state checks
+  (dir_exists, process_absent, config_contains, user_in_group) attrapent
+  les mauvaises utilisations quand c'est possible.
+- `ip addr` / `ip route` / `ip link` / `ip neigh` partagent le check `ip` :
+  limitation A4 assumée, le goal guide vers la bonne sous-commande.
+- `ss -tn state established` (C3 6.2) : syntaxe avancée non forcée par le check,
+  le goal guide. Acceptable per A4.
+- Codes phase 2 : tous découvrables dans les fichiers lus par le joueur
+  (vérifié en passe 1, re-vérifié en passe 2).
