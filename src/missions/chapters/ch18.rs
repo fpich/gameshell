@@ -163,9 +163,9 @@ verra plus que ce qu'on lui donne à voir. »
 Il ouvre la trappe de la soute.
 
 « La cellule d'isolement est prête dans /soutes/chroot. Lisez d'abord le
-guide qui s'y trouve : il explique comment fonctionne la cellule et vous
-donnera le code d'accès. Ensuite, lancez le processus à l'intérieur de la
-cellule pour qu'il soit définitivement contenu. »
+guide README.txt qui s'y trouve : il explique comment fonctionne la cellule
+et vous donnera le code d'accès. Ensuite, lancez le processus à l'intérieur
+de la cellule pour qu'il soit définitivement contenu. »
 
 Il s'écarte.
 
@@ -180,8 +180,8 @@ procédure.
             goal: "Dernière barrière: enfermez un processus dans une cellule d'isolement.".into(),
             bloom_level: "Créer".into(),
             bloom_question: "Isoler un processus?".into(),
-            required_commands: vec!["sudo chroot /soutes/chroot /bin/bash".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: "chroot".into(), expected: None }, MissionCheck { check_type: "sim_event".into(), target: "chroot /soutes/chroot".into(), expected: None }],
+            required_commands: vec!["cat /soutes/chroot/README.txt".into(), "sudo chroot /soutes/chroot /bin/bash".into()],
+            checks: vec![MissionCheck { check_type: "file_read".into(), target: "README.txt".into(), expected: None }, MissionCheck { check_type: "command_executed".into(), target: "chroot".into(), expected: None }, MissionCheck { check_type: "sim_event".into(), target: "chroot /soutes/chroot".into(), expected: None }],
             xp_reward: 400,
             code_required: Some("FORTRESS".into()),
             skill: Some(Skill { command: "chroot".into(), name: "chroot".into(), description: "chroot — exécute une commande dans un environnement racine isolé".into() }),

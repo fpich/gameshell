@@ -68,7 +68,7 @@ pub fn missions() -> Vec<Mission> {
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment écrire un texte directement dans un fichier?".into(),
             required_commands: vec!["echo 'Vérifier les boucliers' > rappel.txt".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">".into(), expected: None }, MissionCheck { check_type: "file_exists".into(), target: "~/rappel.txt".into(), expected: None }],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">".into(), expected: None }, MissionCheck { check_type: "file_exists".into(), target: "~/rappel.txt".into(), expected: None }, MissionCheck { check_type: "config_contains".into(), target: "~/rappel.txt".into(), expected: Some("Vérifier les boucliers".into()) }],
             xp_reward: 100,
             code_required: None,
             skill: Some(Skill { command: "echo ... > fichier".into(), name: ">".into(), description: "COMMANDE > fichier — redirige la sortie vers un fichier (écrase)".into() }),

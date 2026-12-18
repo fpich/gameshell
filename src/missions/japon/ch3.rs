@@ -259,6 +259,11 @@ tombée\". C'est noté, Seigneur. Vos ordres seront exécutés. »"
                     target: "~/ordre.txt".into(),
                     expected: None,
                 },
+                MissionCheck {
+                    check_type: "config_contains".into(),
+                    target: "~/ordre.txt".into(),
+                    expected: Some("Fermer le portail".into()),
+                },
             ],
             xp_reward: 100,
             code_required: None,
