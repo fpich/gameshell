@@ -15,9 +15,9 @@
 
 | Campagne | Relues | OK | Corrigées | Fausses alertes | Bugs ouverts |
 |----------|--------|-----|-----------|-----------------|--------------|
-| 1 — Pirates de l'Espace | 100/100 | 95 | 4 | 1 | 0 |
-| 2 — Japon Féodal | 100/100 | 92 | 5 | 3 | 0 |
-| 3 — Nexus Réseau | 100/100 | 96 | 4 | 2 | 0 |
+| 1 — Pirates de l'Espace | 100/100 | 94 | 5 | 1 | 0 |
+| 2 — Japon Féodal | 100/100 | 91 | 6 | 3 | 0 |
+| 3 — Nexus Réseau | 100/100 | 95 | 5 | 2 | 0 |
 
 ## Journal des lots
 
@@ -61,6 +61,22 @@
 - ✅ A17: mauvais contenu `echo 'fake' > rappel.txt` échoue bien sur C1 3.5
 - ✅ Bon contenu `echo 'Vérifier les boucliers' > rappel.txt` passe (15/15 missions)
 - ✅ Playtest C2/C3 chapitre 1 : 5/5 missions + 2/2 codes chacune, 0 échec
+
+### Lot 5 — Fixes 4.2 (C1+C2+C3) +deep review (77bfa80)
+- **4.2 (3 campagnes)** : check `>>` sans config_contains → double config_contains
+  (contenu initial préservé + nouveau contenu). Playtesté : `>` échoue, `>>` passe (17/17).
+- **Deep review par 4 sous-agents** (patterns spécifiques) :
+  - deep-c1/c2 : faux positifs (ne comprennent pas le design C4/B4 — les commandes
+    sont volontairement montrées comme indices, la déduction est l'objectif pédagogique)
+  - deep-c3 : "confirmation précoce" = style narratif établi dans les 3 campagnes
+    (la story décrit l'arc complet). Pas un bug.
+  - deep-sim : faux positifs (architecture bwrap incomprise — tout est izolé
+    dans le bac à sable ou redirigé vers le monde du jeu)
+- **Patterns scannés sans bug trouvé** :
+  - mkdir sans dir_exists : 2 cas, mais file_exists sur destination suffit (faux positifs)
+  - command_executed unique sur commande générique : missions tutorielles intentionnelles
+  - chown sans file_owner : limitation de conception (nom joueur dynamique,
+    pas de substitution $USER dans les checks) — pas corrigeable sans nouvelle fonctionnalité
 
 ## Fausses alertes des sous-agents (vérifiées par le parent)
 
