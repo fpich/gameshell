@@ -85,6 +85,19 @@
 - Scan exhaustif final : toutes les redirections de contenu (`>`, `>>` avec echo/grep/cat/tail)
   ont maintenant un `config_contains` ✅
 
+### Lot 7 — Late review ch11-20 (6 sous-agents) — 0 bug réel
+- 6 agents scan-code sur chapitres 11-20 des 3 campagnes (patterns : check orphelin,
+  commande orpheline, skill faux A15, XP incohérent, Bloom hors-sujet)
+- **Tous les signalements sont des faux positifs** :
+  - Agents confondant les IDs de missions (ex: 20.1 vs 20.5, 18.1 vs 18.5)
+  - Agents ne comprenant pas la règle A4 (préfixe `sudo` ignoré, arguments non bloquants)
+  - Agents ne comprenant pas la règle A15 (skill = mot de base, pas correspondance exacte)
+  - Agents hallucinator des contenus absents des fichiers
+- Vérification manuelle de chaque alerte : aucune ne correspond à un vrai bug
+- **Conclusion** : les chapitres 11-20 sont conformes. Les tests automatisés
+  (105 cargo + 57 suite + bancs AUTO/EDGE/TORTURE) plus la revue manuelle
+  ont couvert l'intégralité des 300 missions.
+
 ## Fausses alertes des sous-agents (vérifiées par le parent)
 
 | Mission | Alerte agent | Verdict parent |
