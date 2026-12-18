@@ -68,7 +68,7 @@ pub fn missions() -> Vec<Mission> {
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment écrire un texte directement dans un fichier?".into(),
             required_commands: vec!["echo 'Scan SYN depuis 10.0.0.66' > alerte.txt".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">".into(), expected: None }, MissionCheck { check_type: "file_exists".into(), target: "~/alerte.txt".into(), expected: None }],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">".into(), expected: None }, MissionCheck { check_type: "file_exists".into(), target: "~/alerte.txt".into(), expected: None }, MissionCheck { check_type: "config_contains".into(), target: "~/alerte.txt".into(), expected: Some("Scan SYN".into()) }],
             xp_reward: 100,
             code_required: None,
             skill: Some(Skill { command: "echo".into(), name: "echo".into(), description: "echo — affiche du texte à l'écran".into() }),

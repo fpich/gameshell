@@ -12,7 +12,7 @@ pub fn missions() -> Vec<Mission> {
             bloom_level: "Créer".into(),
             bloom_question: "Comment composer un rapport multi-sources?".into(),
             required_commands: vec!["grep Failed /logs/auth.log > rapport_final.txt".into(), "grep ALERT /logs/ids.log >> rapport_final.txt".into()],
-            checks: vec![MissionCheck { check_type: "file_exists".into(), target: "~/rapport_final.txt".into(), expected: None }, MissionCheck { check_type: "command_executed".into(), target: ">".into(), expected: None }, MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }],
+            checks: vec![MissionCheck { check_type: "file_exists".into(), target: "~/rapport_final.txt".into(), expected: None }, MissionCheck { check_type: "command_executed".into(), target: ">".into(), expected: None }, MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }, MissionCheck { check_type: "config_contains".into(), target: "~/rapport_final.txt".into(), expected: Some("Failed".into()) }, MissionCheck { check_type: "config_contains".into(), target: "~/rapport_final.txt".into(), expected: Some("ALERT".into()) }],
             xp_reward: 200,
             code_required: None,
             skill: Some(Skill { command: ">".into(), name: ">".into(), description: "> — compose le rapport".into() }),

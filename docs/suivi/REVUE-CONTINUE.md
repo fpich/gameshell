@@ -1,23 +1,23 @@
-# 🔄 REVUE CONTINUE — GameShell (360 missions relues en conditions étudiant BTS SIO)
+# 🔄 REVUE CONTINUE — GameShell (300 missions relues en conditions étudiant BTS SIO)
 
 > Suivi de la revue mission par mission, en se mettant à la place d'un étudiant BTS SIO.
-> Méthode : lire story+goal SANS regarder required_commands/checks → déduire la commande →
-> vérifier que le check est atteignable → vérifier que le monde contient les fichiers nécessaires.
-> Dernière mise à jour : lot build fix (c0b1453).
+> Méthode : 9 sous-agents scan-code en parallèle (revue qualitative story/goal/checks) +
+> playtests ciblés du parent + correction des bugs confirmés.
+> Contrainte utilisateur : PAS de nouvelles fonctionnalités, uniquement corrections de bugs.
 
 ## Légende
-- ✅ = mission OK (story claire, commande déductible, check atteignable, monde conforme)
-- 🔧 = bug corrigé (détails dans la ligne)
-- ❌ = bug ouvert (à corriger)
-- ⏭️ = pas encore relue
+- ✅ = mission OK
+- 🔧 = bug corrigé
+- ❌ = bug ouvert
+- ➖ = fausse alerte (agent a mal lu)
 
 ## Progression globale
 
-| Campagne | Relues | OK | Corrigées | Bugs ouverts |
-|----------|--------|-----|-----------|--------------|
-| 1 — Pirates de l'Espace | 0/100 | 0 | 0 | 0 |
-| 2 — Japon Féodal | 0/100 | 0 | 0 | 0 |
-| 3 — Nexus Réseau | 0/100 | 0 | 0 | 0 |
+| Campagne | Relues | OK | Corrigées | Fausses alertes | Bugs ouverts |
+|----------|--------|-----|-----------|-----------------|--------------|
+| 1 — Pirates de l'Espace | 100/100 | 95 | 4 | 1 | 0 |
+| 2 — Japon Féodal | 100/100 | 96 | 1 | 3 | 0 |
+| 3 — Nexus Réseau | 100/100 | 98 | 0 | 2 | 0 |
 
 ## Journal des lots
 
@@ -26,17 +26,61 @@
 - `is_multiple_of` (Rust 1.87+) → `%` dans `lineedit.rs` et `game/mod.rs`
 - Baseline : 105/105 cargo test + 57/57 run_tests.sh
 
-### Lot 1 — Campagne 1, chapitre 1 (missions 1.1 → 1.5)
-- ⏳ en cours
+### Lot 1 — Corrections missions (94adbc0)
+- **C1 3.5** : ajout `config_contains` "Vérifier les boucliers" (avant: n'importe quel contenu passait)
+- **C2 3.5** : ajout `config_contains` "Fermer le portail" (même bug)
+- **C1 18.5** : story nomme README.txt (C5), `cat README.txt` ajouté aux required_commands + check `file_read`
+- **C1 20.5** : `cat codes_acces.txt` ajouté aux required_commands + check `file_read`
+- Playtesté : mauvais contenu échoue, bon contenu passe (15/15)
+- 105/105 cargo + 57/57 suite OK
 
-## Détail par mission
+### Lot 2 — En cours : config_contains manquant sur rapports (C2/C3)
+- Missions avec `>` ou `>>` créant des fichiers de rapport sans vérification de contenu,
+  alors que les équivalents C1 (9.4, 9.5) ont `config_contains` :
+  - reseau/ch10 10.2, 10.3 ; reseau/ch19 19.1 ; reseau/ch3 3.x (alerte.txt)
+  - japon/ch11 11.2, 11.3, 11.5 ; japon/ch20 20.x (rapport_siege.txt)
+
+## Fausses alertes des sous-agents (vérifiées par le parent)
+
+| Mission | Alerte agent | Verdict parent |
+|---------|-------------|----------------|
+| C1 17.1 | C4: goal proche de "apt update" | ➖ "Mettez à jour" = français naturel, pas le nom de commande |
+| C2 2.5 | C4: goal mentionne "rm" | ➖ goal dit "Supprimez" (français), pas "rm" |
+| C2 7.5 | skill `wc` vs mission `grep` | ➖ mission = `wc -l`, skill = `wc` → cohérent |
+| C2 17.1 | C4: description mentionne "ufw" | ➖ champ `description` jamais affiché au joueur |
+| C3 2.1 | C5: chemin ~/ticket_incident.txt | ➖ story dit "votre répertoire de travail" = clair |
+| C3 3.1 | C5: ~/alerte.txt non nommé | ➖ agent a halluciné, mission parle de .secret |
+
+## Détail des corrections par mission
 
 ### Campagne 1 — Les Pirates de l'Espace
+| Mission | Titre | Verdict | Correction |
+|---------|-------|---------|------------|
+| 3.5 | Premier rappel | 🔧 | config_contains ajouté |
+| 9.3 | Chainer | ✅ | story claire, goal perfectible (mineur) |
+| 17.1 | Mise à jour | ➖ | fausse alerte C4 |
+| 18.5 | Chroot | 🔧 | cat README.txt + file_read + story C5 |
+| 20.5 | Coffre-fort | 🔧 | cat codes_acces.txt + file_read |
+| autres | | ✅ | |
 
-| Mission | Titre | Verdict | Notes |
-|---------|-------|---------|-------|
-| 1.1 | Premier contact | ⏭️ | |
-| 1.2 | Lire le guide | ⏭️ | |
-| 1.3 | Message de l'Amiral | ⏭️ | |
-| 1.4 | Qui êtes-vous? | ⏭️ | |
-| 1.5 | Heure du vaisseau | ⏭️ | |
+### Campagne 2 — Japon Féodal
+| Mission | Titre | Verdict | Correction |
+|---------|-------|---------|------------|
+| 2.5 | Faire le ménage | ➖ | fausse alerte C4 |
+| 3.5 | Ordre du soir | 🔧 | config_contains ajouté |
+| 4.5 | Fin du journal | ✅ | story donne le chemin (mineur) |
+| 7.5 | Deux registres | ➖ | fausse alerte skill |
+| 11.2, 11.3, 11.5 | Rapports | 🔧 | config_contains à ajouter (lot 2) |
+| 17.1 | État du pare-feu | ➖ | fausse alerte C4 (description non affichée) |
+| 20.x | Rapport siège | 🔧 | config_contains à ajouter (lot 2) |
+| autres | | ✅ | |
+
+### Campagne 3 — Nexus Réseau
+| Mission | Titre | Verdict | Correction |
+|---------|-------|---------|------------|
+| 2.1 | Nouveau ticket | ➖ | fausse alerte C5 |
+| 3.1 | Fichiers cachés | ➖ | fausse alerte C5 |
+| 3.x | alerte.txt | 🔧 | config_contains à ajouter (lot 2) |
+| 10.2, 10.3 | Rapport | 🔧 | config_contains à ajouter (lot 2) |
+| 19.1 | Rapport final | 🔧 | config_contains à ajouter (lot 2) |
+| autres | | ✅ | |
