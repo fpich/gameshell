@@ -171,7 +171,7 @@ fn redraw(scr: &mut Screen, prompt: &str, buf: &[u8], cur: usize) {
     out.push_str(prompt);
     out.push_str(&text);
     // terminal en « retour à la ligne différé »: force le passage à la ligne suivante
-    if total > 0 && total.is_multiple_of(cols) {
+    if total > 0 && cols > 0 && total % cols == 0 {
         out.push_str("\r\n");
     }
     let end_row = total / cols;

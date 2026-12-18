@@ -569,9 +569,9 @@ pub fn run_line(line: &str, cwd_real: &str, oldpwd_real: &str, o: &RunOpts) -> R
     }
 
     // Descripteur 3: dossier courant final
-    let (mut reader, writer) = match std::io::pipe() {
-        Ok(p) => p,
-        Err(_) => {
+    let (mut reader, writer) = match crate::sys::os_pipe() {
+        Some(p) => p,
+        None => {
             return RunResult {
                 code: -1,
                 cwd: None,

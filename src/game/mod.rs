@@ -538,7 +538,7 @@ impl Game {
             *self.attempts.entry(mid.clone()).or_insert(0) += 1;
             self.log(&format!("CHECK mission {} -> échec", mid));
             println!("\n  ❌ Mission non validée. Relisez le contexte et réessayez.");
-            if self.check_fails.is_multiple_of(3) {
+            if self.check_fails % 3 == 0 {
                 // Règle A8: message générique, JAMAIS la commande/fichier manquant (P1.7)
                 println!(
                     "  🧭 Relisez le dialogue du PNJ: il vous dit exactement quoi faire et où."

@@ -41,6 +41,7 @@ extern "C" {
     fn ioctl(fd: c_int, req: c_ulong, ...) -> c_int;
     fn dup2(old: c_int, new: c_int) -> c_int;
     fn getuid() -> u32;
+    fn pipe(fds: *mut c_int) -> c_int;
 }
 
 // Drapeaux termios (Linux)
@@ -164,6 +165,23 @@ pub fn term_cols() -> usize {
 
 pub fn dup_fd(old: i32, new: i32) -> bool {
     unsafe { dup2(old, new) >= 0 }
+}
+
+/// Crée un pipe anonyme. Renvoie (lecture, écriture) ou None en cas d'erreur.
+/// Remplace `std::io::pipe()` (stabilisé en Rust 1.87, indisponible sur la toolchain système).
+pub fn os_pipe() -> Option<(std::fs::File, std::fs::File)> {
+    use std::os::unix::io::FromRawFd;
+    let mut fds: [c_int; 2] = [-1; 2];
+    if unsafe { pipe(fds.as_mut_ptr()) } == 0 {
+        unsafe {
+            Some((
+                std::fs::File::from_raw_fd(fds[0]),
+                std::fs::File::from_raw_fd(fds[1]),
+            ))
+        }
+    } else {
+        None
+    }
 }
 
 pub fn uid() -> u32 {
