@@ -34,11 +34,25 @@
 - Playtesté : mauvais contenu échoue, bon contenu passe (15/15)
 - 105/105 cargo + 57/57 suite OK
 
-### Lot 2 — En cours : config_contains manquant sur rapports (C2/C3)
-- Missions avec `>` ou `>>` créant des fichiers de rapport sans vérification de contenu,
-  alors que les équivalents C1 (9.4, 9.5) ont `config_contains` :
-  - reseau/ch10 10.2, 10.3 ; reseau/ch19 19.1 ; reseau/ch3 3.x (alerte.txt)
-  - japon/ch11 11.2, 11.3, 11.5 ; japon/ch20 20.x (rapport_siege.txt)
+### Lot 2 — config_contains manquant sur rapports (C2/C3) (fd5db64)
+- 8 missions corrigées : reseau/ch10 10.2+10.3, reseau/ch19 19.1, reseau/ch3 alerte.txt,
+  japon/ch11 11.2+11.3+11.5, japon/ch20 rapport_siege
+- Alignement sur le pattern C1 (9.4/9.5 avaient déjà config_contains)
+- 105/105 cargo + 57/57 suite OK
+
+### Lot 3 — Fix toolchain + vérifications systématiques (eff0606)
+- rust-toolchain.toml : 1.100.0 (inexistante) → 1.85.1
+- Vérifications automatisées :
+  - ✅ 15/15 code_required découvrables dans les générateurs de monde
+  - ✅ Tous les fichiers cibles de checks existent dans les générateurs
+  - ✅ Permissions initiales : tous les checks permission non vrais au départ (A17)
+  - ✅ Formats sim_event correspondent aux événements loggés par les simulateurs
+  - ✅ Playtest C1/C2/C3 chapitre 1 : 5/5 missions chacune, 0 échec
+  - ✅ Pas de unwrap() dangereux dans le code de production
+- Dette technique identifiée (non corrigée, hors scope "bug fix") :
+  - `output_contains` : type de check défini mais jamais utilisé (code mort)
+  - `description` : champ écrit sur 300 missions mais jamais affiché au joueur
+    (utilisé uniquement dans les tests de conformité)
 
 ## Fausses alertes des sous-agents (vérifiées par le parent)
 
