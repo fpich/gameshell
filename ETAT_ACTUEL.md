@@ -6,10 +6,11 @@
 
 ## En bref
 
-> **Lot 1 revue du fond (a0fa62c)** : 300 missions relues une à une + corrections
-> cohérence monde/sim/histoires (IP alliée 10.0.0.50, fail2ban aligné, anachronismes,
-> rétros fausses, 21 titres accentués, ~15 fautes) + audit adversarial (A8, A17, codes).
-> Bilan : `docs/suivi/REVUE-FOND-LOT1.md`.
+> **Revue continue (c0b1453..fd5db64)** : fix build Rust 1.85 (pipe FFI, is_multiple_of) +
+> revue des 300 missions par 9 sous-agents + playtests parent. 12 bugs corrigés :
+> contenu de fichiers rapport non vérifié (config_contains ajouté sur 10 missions C1/C2/C3),
+> codes phase 2 non découvrables (18.5, 20.5 : lecture fichier obligatoire ajoutée).
+> Suivi détaillé : `docs/suivi/REVUE-CONTINUE.md`.
 
 | Indicateur | Valeur |
 |------------|--------|
@@ -19,7 +20,7 @@
 | Suite moteur | **57/57** (`./tests/run_tests.sh`) |
 | Clippy | propre (`cargo clippy --release --all-targets -- -D warnings`) |
 | Formatage | `cargo fmt --check` (CI en échec sinon) |
-| Chaîne Rust | épinglée `rust-toolchain.toml` (1.100.0, clippy + rustfmt) |
+| Chaîne Rust | épinglée `rust-toolchain.toml` (1.85.1, clippy + rustfmt) |
 | Process de release | tag `v*` → CI : archive + GitHub release (voir `docs/release.md`) |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
 | Licence | propriétaire — tous droits réservés (voir `COPYRIGHT.md`) |
