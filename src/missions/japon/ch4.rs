@@ -42,7 +42,7 @@ Dame Kaguya relit le carnet: « Réparer le rempart est est bien consigné, apr�
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment ajouter à la fin d'un fichier?".into(),
             required_commands: vec!["echo 'Réparer le rempart est' >> notes.txt".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }, MissionCheck { check_type: "config_contains".into(), target: "~/notes.txt".into(), expected: Some("NOTES DU SEIGNEUR".into()) }, MissionCheck { check_type: "config_contains".into(), target: "~/notes.txt".into(), expected: Some("Réparer le rempart".into()) }],
             xp_reward: 75,
             code_required: None,
             skill: Some(Skill { command: ">>".into(), name: ">>".into(), description: "COMMANDE >> fichier — ajoute à la fin".into() }),

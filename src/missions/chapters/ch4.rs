@@ -26,7 +26,7 @@ pub fn missions() -> Vec<Mission> {
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment ajouter du texte à la fin d'un fichier sans l'écraser?".into(),
             required_commands: vec!["echo 'Vérifier les boucliers avant attaque' >> notes.txt".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }, MissionCheck { check_type: "config_contains".into(), target: "~/notes.txt".into(), expected: Some("NOTES PERSONNELLES".into()) }, MissionCheck { check_type: "config_contains".into(), target: "~/notes.txt".into(), expected: Some("Vérifier les boucliers".into()) }],
             xp_reward: 75,
             code_required: None,
             skill: Some(Skill { command: "echo".into(), name: "echo".into(), description: "echo — affiche du texte à l'écran".into() }),

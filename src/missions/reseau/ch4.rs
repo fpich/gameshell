@@ -26,7 +26,7 @@ pub fn missions() -> Vec<Mission> {
             bloom_level: "Appliquer".into(),
             bloom_question: "Comment ajouter à la fin d'un fichier?".into(),
             required_commands: vec!["echo 'Vérifier ids.log à 14h' >> notes.txt".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: ">>".into(), expected: None }, MissionCheck { check_type: "config_contains".into(), target: "~/notes.txt".into(), expected: Some("NOTES DU NETRUNNER".into()) }, MissionCheck { check_type: "config_contains".into(), target: "~/notes.txt".into(), expected: Some("Vérifier ids.log".into()) }],
             xp_reward: 75,
             code_required: None,
             skill: Some(Skill { command: ">>".into(), name: ">>".into(), description: "COMMANDE >> fichier — ajoute à la fin".into() }),
