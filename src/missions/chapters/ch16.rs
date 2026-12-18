@@ -133,7 +133,7 @@ l'audit.
             bloom_level: "Analyser".into(),
             bloom_question: "Comment lister ses propres droits sudo?".into(),
             required_commands: vec!["sudo -l".into()],
-            checks: vec![MissionCheck { check_type: "command_executed".into(), target: "sudo".into(), expected: None }],
+            checks: vec![MissionCheck { check_type: "command_executed".into(), target: "sudo".into(), expected: None }, MissionCheck { check_type: "command_executed".into(), target: "-l".into(), expected: None }],
             xp_reward: 100,
             code_required: None,
             skill: Some(Skill { command: "sudo".into(), name: "sudo".into(), description: "sudo — exécute une commande en tant que root (clé maître du capitaine)".into() }),
