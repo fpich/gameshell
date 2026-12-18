@@ -16,8 +16,8 @@
 | Campagne | Relues | OK | Corrigées | Fausses alertes | Bugs ouverts |
 |----------|--------|-----|-----------|-----------------|--------------|
 | 1 — Pirates de l'Espace | 100/100 | 95 | 4 | 1 | 0 |
-| 2 — Japon Féodal | 100/100 | 96 | 1 | 3 | 0 |
-| 3 — Nexus Réseau | 100/100 | 98 | 0 | 2 | 0 |
+| 2 — Japon Féodal | 100/100 | 92 | 5 | 3 | 0 |
+| 3 — Nexus Réseau | 100/100 | 96 | 4 | 2 | 0 |
 
 ## Journal des lots
 
@@ -53,6 +53,14 @@
   - `output_contains` : type de check défini mais jamais utilisé (code mort)
   - `description` : champ écrit sur 300 missions mais jamais affiché au joueur
     (utilisé uniquement dans les tests de conformité)
+  - `bloom_question` : champ écrit sur 300 missions, jamais lu nulle part (code mort total)
+
+### Lot 4 — Spot-checks A8/A17 + vérifications finales
+- ✅ A8: message d'échec `gsh check` ne révèle rien (message générique uniquement)
+- ✅ A17: `touch rappel.txt` (sans redirection) échoue bien sur C1 3.5
+- ✅ A17: mauvais contenu `echo 'fake' > rappel.txt` échoue bien sur C1 3.5
+- ✅ Bon contenu `echo 'Vérifier les boucliers' > rappel.txt` passe (15/15 missions)
+- ✅ Playtest C2/C3 chapitre 1 : 5/5 missions + 2/2 codes chacune, 0 échec
 
 ## Fausses alertes des sous-agents (vérifiées par le parent)
 
