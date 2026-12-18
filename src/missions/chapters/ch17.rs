@@ -38,7 +38,6 @@ dernier lot.
                     .into(),
             goal: "Mettez à jour la liste des pièces détachées disponibles.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Rafraichir les paquets?".into(),
             required_commands: vec!["sudo apt update".into()],
             checks: vec![
                 MissionCheck {
@@ -88,7 +87,6 @@ Capitaine. »"
                 .into(),
             goal: "Installez un outil pour tester les annonces de la station.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Installer un logiciel?".into(),
             required_commands: vec!["sudo apt install -y cowsay".into(), "dpkg -s cowsay".into()],
             checks: vec![
                 MissionCheck {
@@ -146,7 +144,6 @@ réglages.
                 .into(),
             goal: "La config SSH a changé, il faut recharger le service.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Redemarrer un service?".into(),
             required_commands: vec!["sudo systemctl restart ssh".into()],
             checks: vec![
                 MissionCheck {
@@ -201,7 +198,6 @@ réactions des défenses s'enchaînent.
             goal: "Qu'est-ce qui s'est passé récemment sur la station? Consultez le journal."
                 .into(),
             bloom_level: "Analyser".into(),
-            bloom_question: "Voir les logs systemd?".into(),
             required_commands: vec!["sudo journalctl -n 20".into()],
             checks: vec![MissionCheck {
                 check_type: "command_executed".into(),
@@ -248,7 +244,6 @@ Le stock est purgé : les vieilleries ont disparu et l'espace est libéré.
                 .into(),
             goal: "Les soutes sont pleines de vieilleries. Nettoyez le système.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Nettoyer le systeme?".into(),
             required_commands: vec!["sudo apt autoremove -y".into(), "sudo apt clean".into()],
             checks: vec![
                 MissionCheck {

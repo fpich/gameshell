@@ -33,7 +33,6 @@ cette autre IP, 10.0.0.99. Nous avons de la lecture, Seigneur. »"
                 .into(),
             goal: "Affichez les lignes 'Failed' de /scribes/logs/auth.log.".into(),
             bloom_level: "Analyser".into(),
-            bloom_question: "Comment chercher un mot dans un fichier?".into(),
             required_commands: vec!["grep Failed /scribes/logs/auth.log".into()],
             checks: vec![MissionCheck {
                 check_type: "command_executed".into(),
@@ -76,7 +75,6 @@ doit le savoir avant le coucher du soleil. »"
                 .into(),
             goal: "Comptez les lignes 'Failed' de auth.log.".into(),
             bloom_level: "Analyser".into(),
-            bloom_question: "Comment compter les résultats d'une recherche?".into(),
             required_commands: vec!["grep -c Failed /scribes/logs/auth.log".into()],
             checks: vec![MissionCheck {
                 check_type: "command_executed".into(),
@@ -120,7 +118,6 @@ Le procès-verbal sera solide: le château saura qui chercher. »"
                 .into(),
             goal: "Affichez les lignes de 10.0.0.66 avec leur numéro.".into(),
             bloom_level: "Analyser".into(),
-            bloom_question: "Comment afficher les numéros de ligne?".into(),
             required_commands: vec!["grep -n 10.0.0.66 /scribes/logs/auth.log".into()],
             checks: vec![MissionCheck {
                 check_type: "command_executed".into(),
@@ -167,7 +164,6 @@ Rien ne nous échappe, Seigneur. »"
                 .into(),
             goal: "Cherchez 'ronin' dans auth.log insensible à la casse.".into(),
             bloom_level: "Analyser".into(),
-            bloom_question: "Comment chercher sans tenir compte des majuscules?".into(),
             required_commands: vec!["grep -i ronin /scribes/logs/auth.log".into()],
             checks: vec![MissionCheck {
                 check_type: "command_executed".into(),
@@ -212,7 +208,6 @@ Seigneur: vos registres sont dignes de confiance. »"
                 .into(),
             goal: "Comptez les lignes des deux fichiers de logs.".into(),
             bloom_level: "Analyser".into(),
-            bloom_question: "Comment donner deux fichiers à une commande?".into(),
             required_commands: vec!["wc -l /scribes/logs/auth.log /scribes/logs/syslog".into()],
             checks: vec![
                 MissionCheck {

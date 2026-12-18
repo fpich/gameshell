@@ -1077,21 +1077,6 @@ impl Game {
                 "sim_not_contains" => exp
                     .map(|e| !sim_line_match(&sim.lines(&check.target), e))
                     .unwrap_or(false),
-                "output_contains" => match exp {
-                    Some(e) if !e.trim().is_empty() => shell::run_line(
-                        &check.target,
-                        &self.current_dir,
-                        &self.previous_dir,
-                        &shell::RunOpts {
-                            capture: true,
-                            quiet: false,
-                            stdin: Some(Vec::new()),
-                        },
-                    )
-                    .out
-                    .contains(e),
-                    _ => false, // A17: expected vide/absent jamais valide
-                },
                 _ => false, // type inconnu: jamais validé (A17)
             };
             if !ok {

@@ -26,7 +26,6 @@ pub struct Mission {
     pub story: String,
     pub goal: String, // Objectif en langage naturel (affiché au joueur)
     pub bloom_level: String,
-    pub bloom_question: String,
     pub required_commands: Vec<String>, // Caché, utilisé pour la vérification interne
     pub checks: Vec<MissionCheck>,
     pub xp_reward: u64,

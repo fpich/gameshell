@@ -35,7 +35,6 @@ Seigneur. Le domaine vous est transparent. »"
                 .into(),
             goal: "Listez tous vos quartiers (fichiers cachés compris) et lisez .secret.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment voir aussi les fichiers cachés?".into(),
             required_commands: vec!["ls -la".into(), "cat .secret".into()],
             checks: vec![
                 MissionCheck {
@@ -90,7 +89,6 @@ Seigneur. Grâce à vous, le domaine ne perd plus rien. »"
                 .into(),
             goal: "Trouvez le chemin complet de registre_riz.txt.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment chercher un fichier par nom partout?".into(),
             required_commands: vec!["find / -name registre_riz.txt".into()],
             checks: vec![
                 MissionCheck {
@@ -146,7 +144,6 @@ Nous pourrons négocier le riz en connaissance de cause. »"
                 .into(),
             goal: "Donnez la taille totale du bâtiment /greniers.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment connaître la taille totale d'un dossier?".into(),
             required_commands: vec!["du -sh /greniers".into()],
             checks: vec![
                 MissionCheck {
@@ -199,7 +196,6 @@ nous sommes prêts. »"
                 .into(),
             goal: "Rejoignez le donjon (/donjon).".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment aller au donjon en chemin absolu?".into(),
             required_commands: vec!["cd /donjon".into()],
             checks: vec![MissionCheck {
                 check_type: "dir_reached".into(),
@@ -246,7 +242,6 @@ tombée\". C'est noté, Seigneur. Vos ordres seront exécutés. »"
                 .into(),
             goal: "Créez ordre.txt dans vos quartiers avec le texte demandé.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment écrire un texte directement dans un fichier?".into(),
             required_commands: vec!["echo 'Fermer le portail à la nuit tombée' > ordre.txt".into()],
             checks: vec![
                 MissionCheck {

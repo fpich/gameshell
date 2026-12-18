@@ -35,7 +35,6 @@ commence. Chaque ordre sera consigné. »"
                 .into(),
             goal: "Créez le fichier sceau_du_soir.txt dans vos quartiers.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment créer un fichier vide?".into(),
             required_commands: vec!["touch sceau_du_soir.txt".into(), "ls -la".into()],
             checks: vec![
                 MissionCheck {
@@ -88,7 +87,6 @@ strict, c'est un domaine bien tenu. »"
                 .into(),
             goal: "Créez l'arborescence archives/2024/lettres dans vos quartiers.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment créer une arborescence complète en une commande?".into(),
             required_commands: vec!["mkdir -p archives/2024/lettres".into()],
             checks: vec![
                 MissionCheck {
@@ -140,7 +138,6 @@ Seigneur. Rien ne se perdra. »"
                 .into(),
             goal: "Copiez lettre_clan_hattori.txt vers /archives/2024/lettres/.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment copier un fichier vers un autre dossier?".into(),
             required_commands: vec![
                 "mkdir -p /archives/2024/lettres".into(),
                 "cp /archives/lettres/lettre_clan_hattori.txt /archives/2024/lettres/".into(),
@@ -193,7 +190,6 @@ sont bien tenus. »"
                 .into(),
             goal: "Renommez sceau_du_soir.txt en ordre_du_soir.txt.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment renommer un fichier?".into(),
             required_commands: vec!["mv sceau_du_soir.txt ordre_du_soir.txt".into()],
             checks: vec![
                 MissionCheck {
@@ -250,7 +246,6 @@ rangé est un seigneur qui voit clair. »"
                 .into(),
             goal: "Supprimez les fichiers brouillon de vos quartiers.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment supprimer un fichier?".into(),
             required_commands: vec!["rm brouillon1.txt brouillon2.txt".into()],
             checks: vec![
                 MissionCheck {

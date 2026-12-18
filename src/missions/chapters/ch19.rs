@@ -30,7 +30,6 @@ enregistré : nous savons maintenant ce qui doit être fermé. »"
             goal: "Lisez le contenu du fichier de configuration /securite/config/sshd_config."
                 .into(),
             bloom_level: "Comprendre".into(),
-            bloom_question: "Comment lire un fichier de configuration?".into(),
             required_commands: vec!["cat /securite/config/sshd_config".into()],
             checks: vec![MissionCheck {
                 check_type: "file_read".into(),
@@ -70,8 +69,6 @@ seront trois fois plus courtes.
                 .into(),
             goal: "Ajoutez la ligne 'MaxAuthTries 3' à la fin du fichier sshd_config.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment ajouter une ligne de configuration à la fin d'un fichier?"
-                .into(),
             required_commands: vec!["echo 'MaxAuthTries 3' >> /securite/config/sshd_config".into()],
             checks: vec![
                 MissionCheck {
@@ -118,7 +115,6 @@ suite en toute sécurité. »"
                 .into(),
             goal: "Affichez l'état actuel du service ssh.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment voir l'état d'un service systemd?".into(),
             required_commands: vec!["systemctl status ssh".into()],
             checks: vec![MissionCheck {
                 check_type: "command_executed".into(),
@@ -158,7 +154,6 @@ réglages durcis.
                 .into(),
             goal: "Redémarrez le service ssh pour appliquer la nouvelle configuration.".into(),
             bloom_level: "Appliquer".into(),
-            bloom_question: "Comment redémarrer un service après modification de sa config?".into(),
             required_commands: vec!["sudo systemctl restart ssh".into()],
             checks: vec![
                 MissionCheck {
@@ -206,7 +201,6 @@ est durcie et surveillée. »"
                 .into(),
             goal: "Affichez les 10 dernières lignes du journal du service ssh.".into(),
             bloom_level: "Analyser".into(),
-            bloom_question: "Comment consulter les logs d'un service précis?".into(),
             required_commands: vec!["journalctl -u ssh -n 10".into()],
             checks: vec![MissionCheck {
                 check_type: "command_executed".into(),
