@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "2.1".into(), chapter: 2, chapter_title: "Organisation de la cabine".into(), act: 1,
             title: "Créer un rapport".into(),
-            description: "Vex Korshun a besoin d'un fichier vierge.".into(),
             story: "Vex Korshun, le commandant de la station, passe la tête par l'embrasure de la porte de votre cabine.
 « Capitaine, on démarre l'enquête sur les attaques. J'ai besoin d'un rapport vierge
 pour consigner toutes nos observations. »
@@ -33,7 +32,6 @@ Vous devez créer ce fichier vide pour commencer le rapport officiel.".into(),
         Mission {
             id: "2.2".into(), chapter: 2, chapter_title: "Organisation de la cabine".into(), act: 1,
             title: "Classer les rapports".into(),
-            description: "Créez une arborescence mensuelle.".into(),
             story: "Zyra-7, depuis la salle des machines, vous fait remarquer que votre cabine ressemble
 à un champ de ruines après un abordage.
 « Capitaine, on ne retrouve plus rien dans vos affaires!
@@ -60,7 +58,6 @@ Elle insiste sur l'option -p qui crée toute l'arborescence d'un coup,
         Mission {
             id: "2.3".into(), chapter: 2, chapter_title: "Organisation de la cabine".into(), act: 1,
             title: "Sauvegarder dans les soutes".into(),
-            description: "Copiez le rapport dans les soutes.".into(),
             story: "Vex Korshun revient, plus sérieux cette fois: « Capitaine, avant qu'on fasse quoi que ce soit
 de plus, il faut sauvegarder ce rapport, incident_15jan.txt, dans les soutes sécurisées.
 Les pirates ont déjà tenté de modifier nos fichiers une fois. »
@@ -87,7 +84,6 @@ vers le répertoire /soutes/ du vaisseau.
         Mission {
             id: "2.4".into(), chapter: 2, chapter_title: "Organisation de la cabine".into(), act: 1,
             title: "Classer definitivement".into(),
-            description: "Deplacez le rapport dans son dossier final.".into(),
             story: "Zyra-7 secoue la tête en voyant votre bureau: « Capitaine, ce fichier incident_15jan.txt
 traîne encore à la racine de votre cabine! Il doit être dans rapports/2024/janvier/! »
 
@@ -113,7 +109,6 @@ et le ranger dans la bonne étagère avec la bonne étiquette, en un seul geste.
         Mission {
             id: "2.5".into(), chapter: 2, chapter_title: "Organisation de la cabine".into(), act: 1,
             title: "Nettoyer".into(),
-            description: "Virez les fichiers temporaires.".into(),
             story: "Tael Rhen, le mécanicien, passe par votre cabine en courant:
 « Capitaine! J'ai laissé traîner des fichiers temporaires partout!
 temp1.txt, temp2.txt, temp3.txt... Il faut nettoyer avant l'inspection de l'Amiral! »

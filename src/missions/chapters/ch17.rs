@@ -9,7 +9,6 @@ pub fn missions() -> Vec<Mission> {
             chapter_title: "Maintenance".into(),
             act: 5,
             title: "Mise à jour".into(),
-            description: "Mettez a jour les paquets.".into(),
             story:
                 "Tael Rhen vous attend à la console du dépôt, un bordereau d'inventaire à la main.
 
@@ -65,7 +64,6 @@ dernier lot.
             chapter_title: "Maintenance".into(),
             act: 5,
             title: "Installer".into(),
-            description: "Installez cowsay.".into(),
             story: "Nira Okoro, aux communications, teste les haut-parleurs de la passerelle quand
 vous entrez.
 
@@ -119,7 +117,6 @@ Capitaine. »"
             chapter_title: "Maintenance".into(),
             act: 5,
             title: "Redémarrer SSH".into(),
-            description: "Relancer le service SSH proprement.".into(),
             story: "Draz M'kal, chef de la sécurité, vous arrête devant la salle des machines.
 
 « Les tentatives d'accès à distance de la nuit dernière ne me plaisent pas,
@@ -171,7 +168,6 @@ réglages.
             chapter_title: "Maintenance".into(),
             act: 5,
             title: "Journal".into(),
-            description: "Historique recent.".into(),
             story: "Draz M'kal vous appelle depuis la sécurité, l'air préoccupé.
 
 « Cette nuit, le vaisseau a repoussé des tentatives d'intrusion, Capitaine.
@@ -218,7 +214,6 @@ réactions des défenses s'enchaînent.
             chapter_title: "Maintenance".into(),
             act: 5,
             title: "Nettoyer les paquets".into(),
-            description: "Liberez de l'espace.".into(),
             story: "Tael Rhen descend de l'échelle de la soute, un sac de maintenance à l'épaule.
 
 « Capitaine, le stock de modules de la station est encombré. Il reste des

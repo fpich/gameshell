@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "1.1".into(), chapter: 1, chapter_title: "Arrivee au chateau".into(), act: 1,
             title: "Premier contact avec Shiro".into(),
-            description: "Vous arrivez au château Shiro. Dame Kaguya confirme votre position.".into(),
             story: "Le portail du château Shiro se referme derrière vous avec un
 grincement. Vous êtes le nouveau seigneur du domaine, tout juste
 installé dans vos quartiers, indiqués par le symbole ~ dans le
@@ -41,7 +40,6 @@ au château Shiro. »".into(),
         Mission {
             id: "1.2".into(), chapter: 1, chapter_title: "Arrivee au chateau".into(), act: 1,
             title: "Le kaisho des quartiers".into(),
-            description: "Lisez le kaisho (guide) posé dans vos quartiers.".into(),
             story: "Dame Kaguya poursuit, depuis le couloir:
 « Seigneur, avant toute chose, prenez le temps de lire le kaisho
 de vos quartiers. C'est le guide du domaine, rédigé jadis par les
@@ -75,7 +73,6 @@ Kaguya.".into(),
         Mission {
             id: "1.3".into(), chapter: 1, chapter_title: "Arrivee au chateau".into(), act: 1,
             title: "Lettre du clan Hattori".into(),
-            description: "Le clan Hattori a déposé une lettre dans les archives.".into(),
             story: "Le marchand Genji se présente à la porte de vos quartiers, un peu
 essoufflé:
 « Seigneur! Un messager du clan Hattori vient de traverser les
@@ -109,7 +106,6 @@ réponse scellera la défense du domaine. »".into(),
         Mission {
             id: "1.4".into(), chapter: 1, chapter_title: "Arrivee au chateau".into(), act: 1,
             title: "Qui êtes-vous, Seigneur?".into(),
-            description: "Le garde en chef vérifie votre identité.".into(),
             story: "Le garde en chef vous attend au portail, la main sur la hampe de
 sa lance:
 « Seigneur, je ne peux pas vous laisser entrer dans le donjon
@@ -145,7 +141,6 @@ Bienvenue dans votre domaine. »".into(),
         Mission {
             id: "1.5".into(), chapter: 1, chapter_title: "Arrivee au chateau".into(), act: 1,
             title: "L'heure du château".into(),
-            description: "Synchronisez l'horloge du beffroi pour les registres.".into(),
             story: "Dame Kaguya vous rejoint dans la cour, une dernière vérification
 en tête:
 « Seigneur, tout est presque en ordre. Il reste l'horloge du

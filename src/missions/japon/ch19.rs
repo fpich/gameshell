@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "19.1".into(), chapter: 19, chapter_title: "Durcissement final".into(), act: 5,
             title: "Config SSH du château".into(),
-            description: "Lisez la configuration SSH des scribes.".into(),
             story: "Le capitaine des gardes: « Seigneur, avant de durcir les
 portes, il faut connaître les réglages qui les gardent
 aujourd'hui. Les scribes tiennent un registre de la
@@ -38,7 +37,6 @@ saura quels verrous renforcer en premier.".into(),
         Mission {
             id: "19.2".into(), chapter: 19, chapter_title: "Durcissement final".into(), act: 5,
             title: "Interdire root en SSH".into(),
-            description: "Ajoutez 'PermitRootLogin no' à sshd_config.".into(),
             story: "Le capitaine des gardes, la lecture finie: « Le registre
 montre une faille grave, Seigneur: le compte du maître
 peut encore se connecter directement depuis l'extérieur,
@@ -70,7 +68,6 @@ franchira la porte sous le nom du maître.".into(),
         Mission {
             id: "19.3".into(), chapter: 19, chapter_title: "Durcissement final".into(), act: 5,
             title: "Caméra sur le coffre".into(),
-            description: "Surveillez les accès au coffre-fort.".into(),
             story: "Le capitaine des gardes: « Seigneur, quelqu'un a touché
 aux sceaux du donjon cette nuit. Je veux une caméra
 d'audit sur les sceaux: qu'elle consigne chaque écriture
@@ -103,7 +100,6 @@ trace écrite.".into(),
         Mission {
             id: "19.4".into(), chapter: 19, chapter_title: "Durcissement final".into(), act: 5,
             title: "Isoler un prisonnier".into(),
-            description: "Enfermez un processus dans une cellule (chroot).".into(),
             story: "Le capitaine des gardes: « Seigneur, le prisonnier du
 donjon a encore tenté de gagner la tour par la nuit:
 c'est un homme dangereux, mais surtout un homme qui
@@ -136,7 +132,6 @@ ses regards ne dépasseront plus les murs.".into(),
         Mission {
             id: "19.5".into(), chapter: 19, chapter_title: "Durcissement final".into(), act: 5,
             title: "Mise à jour du domaine".into(),
-            description: "Mettez à jour les paquets du château (apt update).".into(),
             story: "Dame Kaguya: « Seigneur, le siège approche et le château
 se bat avec des outils d'hier. Avant la bataille,
 rafraîchissez avec les droits d'administrateur la liste

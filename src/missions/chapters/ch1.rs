@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "1.1".into(), chapter: 1, chapter_title: "Arrivee a bord".into(), act: 1,
             title: "Premier contact".into(),
-            description: "Vous amarrez a Orion-7. Vous êtes dans VOTRE cabine, indiquée par le symbole (~). Zyra-7 a l'intercom: Confirmez votre position!".into(),
             story: "Le sas d'amarrage de votre navette se referme avec un grondement métallique.
 Vous êtes seul dans votre cabine à bord de la station Orion-7, un vaisseau de classe éclaireur
 posté dans le secteur 7G pour surveiller les mouvements de la flotte pirate des Corbeaux Noirs.
@@ -31,7 +30,6 @@ Sans cette information, elle ne peut pas vous donner accès aux systèmes de dé
         Mission {
             id: "1.2".into(), chapter: 1, chapter_title: "Arrivee a bord".into(), act: 1,
             title: "Lire le guide".into(),
-            description: "Zyra-7: Lisez bienvenue.txt dans votre cabine.".into(),
             story: "Zyra-7 poursuit à l'intercom: « Bien reçu pour la position, Capitaine.
 Maintenant, prenez le temps de lire le guide de survie de la cabine.
 Il explique le fonctionnement de base de la station. »
@@ -57,7 +55,6 @@ Vous ouvrez le fichier pour en lire le contenu.".into(),
         Mission {
             id: "1.3".into(), chapter: 1, chapter_title: "Arrivee a bord".into(), act: 1,
             title: "Message de l'Amiral".into(),
-            description: "Nira Okoro: L'Amiral a envoye un message dans /communications/messages/!".into(),
             story: "Nira Okoro, l'officier des communications, coupe la parole sur l'intercom:
 « Capitaine! Urgence! L'Amiral Xylia Vorn du vaisseau-mère Andromède vient de nous envoyer
 un message prioritaire! »
@@ -83,7 +80,6 @@ sous-compartiment messages, fichier dernier_message.txt.
         Mission {
             id: "1.4".into(), chapter: 1, chapter_title: "Arrivee a bord".into(), act: 1,
             title: "Qui êtes-vous?".into(),
-            description: "Vex Korshun verifie votre identite.".into(),
             story: "Vex Korshun, le commandant de la station, vous interpelle depuis le poste de garde:
 « Capitaine? Ici Vex Korshun. Avant que je vous ouvre les accès sécurisés du pont,
 je dois vérifier votre identité sur le système. »
@@ -110,7 +106,6 @@ confirme Vex Korshun. Et avec les pirates qui approchent, on n'a pas de temps à
         Mission {
             id: "1.5".into(), chapter: 1, chapter_title: "Arrivee a bord".into(), act: 1,
             title: "Heure du vaisseau".into(),
-            description: "Verifiez l'heure pour correler les logs.".into(),
             story: "Zyra-7 revient à l'intercom: « Capitaine, une dernière vérification avant l'alerte.
 Pour corréler les événements dans les journaux de bord, l'horloge de la station doit être exacte.
 Vérifiez qu'elle est bien synchronisée. »

@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "5.1".into(), chapter: 5, chapter_title: "Securiser les acces".into(), act: 2,
             title: "Comprendre les permissions".into(),
-            description: "Vex Korshun explique: ls -l montre rwx.".into(),
             story: "Vex Korshun, le commandant de la station, s'arrête devant votre cabine :\n« Capitaine, avant toute défense, il faut comprendre comment la\nstation protège ses fichiers. Chaque fichier du vaisseau porte des\npermissions : qui peut le lire, qui peut l'écrire, qui peut\nl'exécuter. »\n\nIl sort sa tablette et affiche une ligne de permissions :\n« Regardez. Ces trois lettres rwx et leurs tirets disent tout. Sans\ncette lecture, vous ne pourrez jamais protéger un document. »\n\n« Montrez-moi les permissions des fichiers de votre cabine, avec le\ndétail. J'ai besoin de voir qui peut toucher à quoi. »\n\nAprès votre commande, la liste détaillée s'affiche : propriétaire,\ngroupe, droits, taille, date. Vex Korshun l'examine d'un œil expert.\n\n« Bien, Capitaine. Comprendre ces droits, c'est la base de toute\nsécurité. Quand vous saurez les lire, vous saurez les corriger. »".into(),
             goal: "Vex Korshun vous explique que chaque fichier a des permissions. Regardez celles de votre cabine.".into(),
             bloom_level: "Comprendre".into(),
@@ -19,7 +18,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "5.2".into(), chapter: 5, chapter_title: "Securiser les acces".into(), act: 2,
             title: "Proteger le code secret".into(),
-            description: "Vex Korshun: vos notes sont lisibles par tous. Protegez notes.txt.".into(),
             story: "Vex Korshun revient, soucieux :\n« Capitaine, votre carnet notes.txt est lisible par tout l'équipage.\nIl contient vos notes personnelles : adresses des attaquants, état du\npare-feu, et des indices qui mèneraient droit à votre code personnel.\nSi un pirate le lit, il saura tout de vos faiblesses. »\n\nIl vous explique que pour qu'un fichier ne soit lisible que par vous,\nil faut lui donner les droits 600 : lecture et écriture pour vous\nseul, et rien pour les autres.\n\n« Rendez vos notes.txt illisibles pour les autres, Capitaine. Un\nsecret doit rester secret. »\n\nAprès votre commande, le carnet ne montre plus que vos propres droits\ndans la liste : les autres n'y ont plus accès.\n\nVex Korshun vérifie et approuve : « Parfait. Vos notes sont\nprotégées. Les pirates ne pourront plus les lire. »".into(),
             goal: "Votre code personnel ne doit être lisible que par vous. Protégez ce fichier.".into(),
             bloom_level: "Appliquer".into(),
@@ -32,7 +30,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "5.3".into(), chapter: 5, chapter_title: "Securiser les acces".into(), act: 2,
             title: "Rendre exécutable".into(),
-            description: "Le plan de defense doit s'executer.".into(),
             story: "Vex Korshun vous montre le plan de défense de la station :\n« Capitaine, ce script plan_defense.sh est prêt : il active les\nboucliers, les logs et le pare-feu. Mais il ne peut pas s'exécuter :\nil lui manque le droit d'exécution. »\n\nIl précise que lire un fichier et l'exécuter sont deux choses\ndifférentes : ici, il faut ajouter le droit +x pour que le plan\npuisse se lancer.\n\n« Lancez ce dont il a besoin, Capitaine. Le plan de défense doit\npouvoir s'exécuter avant l'attaque. »\n\nAprès votre commande, le script passe en vert dans la liste des\npermissions : il est maintenant exécutable.\n\nVex Korshun hoche la tête : « Bien joué. Un plan inutilisable ne\nsert à rien. Dès que l'attaque commence, vous pourrez l'activer. »".into(),
             goal: "Le plan de défense ne peut pas se lancer. Il lui manque quelque chose. Corrigez.".into(),
             bloom_level: "Appliquer".into(),
@@ -45,7 +42,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "5.4".into(), chapter: 5, chapter_title: "Securiser les acces".into(), act: 2,
             title: "Changer le proprio".into(),
-            description: "Transferez le fichier equipage.".into(),
             story: "Draz M'kal, chef de la sécurité, vous fait signe dans la coursive :\n« Capitaine, le rapport d'équipage /securite/rapports/equipage.txt\nest resté au nom de l'ancien administrateur. Tant qu'il ne vous\nappartient pas, vous ne pouvez pas le modifier ni l'approuver, et\nl'audit ne sait pas qui en est responsable. »\n\nIl vous explique que pour prendre la responsabilité d'un fichier, il\nfaut en changer le propriétaire, avec les droits d'administrateur du\nvaisseau.\n\n« Transférez ce rapport à votre nom, Capitaine. La propriété doit\nrefléter les responsabilités réelles. »\n\nAprès votre commande, le rapport d'équipage affiche votre nom comme\npropriétaire.\n\nDraz M'kal vérifie : « C'est corrigé. Désormais, c'est vous qui\nrépondez de ce fichier. »".into(),
             goal: "Un fichier appartient encore à l'ancien admin. Transférez-le à votre nom.".into(),
             bloom_level: "Appliquer".into(),
@@ -58,7 +54,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "5.5".into(), chapter: 5, chapter_title: "Securiser les acces".into(), act: 2,
             title: "Métadonnées".into(),
-            description: "Tael Rhen veut la fiche detaillee de plan_defense.sh.".into(),
             story: "Tael Rhen, ingénieur-chef des machines, vous rejoint au poste de\ntravail :\n« Capitaine, une intrusion ne laisse pas toujours de traces visibles.\nMais chaque fichier garde son histoire : la date de sa dernière\nmodification, sa taille, ses permissions. Ces métadonnées ne mentent\npas. »\n\nIl pointe votre plan de défense plan_defense.sh :\n« Si quelqu'un l'a touché à votre insu, la date le trahira. Montrez-moi\ntoutes les informations du fichier, en détail — pas seulement la liste\nrapide. Je veux voir sa date exacte de modification. »\n\nAprès votre commande, le détail complet s'affiche : permissions,\ntaille, dates de modification et d'accès, numéro d'inode.\n\nTael Rhen étudie la date : « Une date suspecte peut révéler une\nintrusion, Capitaine. Ces métadonnées racontent l'histoire du\nfichier. »".into(),
             goal: "Montrez à Tael Rhen toutes les informations du fichier plan_defense.sh, en détail, pour vérifier sa date de modification.".into(),
             bloom_level: "Analyser".into(),

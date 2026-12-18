@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "20.1".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
             title: "État des boucliers".into(),
-            description: "Vex Korshun vérifie l'état du pare-feu du vaisseau.".into(),
             story: "Vex Korshun, le commandant de la station, vous accueille d'un geste brusque sur la passerelle. « Capitaine, les Corbeaux Noirs sont massés dans le secteur 7G. Avant de réagir, je veux un état précis de nos boucliers déflecteurs, le pare-feu du vaisseau. »
 
 Il se penche sur votre console: « J'ai besoin de la version détaillée: état général, politique par défaut, journalisation, règles en vigueur. Pas une simple ligne: le rapport complet. »
@@ -29,7 +28,6 @@ La réponse s'affiche: statut, politique par défaut, journalisation. Vex Korshu
         Mission {
             id: "20.2".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
             title: "Bloquer le pirate 10.0.0.66".into(),
-            description: "Bloquez toutes les connexions venant de l'IP pirate.".into(),
             story: "Draz M'kal surgit sur le pont, le visage fermé. « Capitaine, cette nuit, les journaux de la station ont enregistré des tentatives d'intrusion répétées sur le port SSH. J'ai retrouvé la source: l'adresse 10.0.0.66. »
 
 Il affiche les traces: « Que des échecs de connexion, en rafales, toujours depuis la même adresse. Ce n'est pas un curieux: c'est une sonde des Corbeaux Noirs qui teste nos défenses. »
@@ -52,7 +50,6 @@ La règle est enregistrée: le pare-feu refuse désormais tout trafic en provena
         Mission {
             id: "20.3".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
             title: "Règles du noyau".into(),
-            description: "Vérifiez les règles de filtrage au niveau noyau (iptables).".into(),
             story: "Draz M'kal vous retrouve dans la salle des machines, devant les coffrets du réseau. « Le pare-feu est verrouillé, Capitaine, mais ce n'est pas la seule barrière: sous lui, le noyau du vaisseau filtre chaque paquet qui entre et sort. »
 
 Il désigne un voyant: « Je veux voir ces règles de filtrage telles qu'elles sont réellement actives. Avec les adresses et les ports en clair, sans traduction de noms: j'ai besoin de lire les chaînes exactes qui s'appliquent. »
@@ -73,7 +70,6 @@ La liste s'affiche: chaînes, politiques par défaut, exceptions. Draz M'kal par
         Mission {
             id: "20.4".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
             title: "Revoquer un bannissement".into(),
-            description: "L'Andromède (10.0.0.50) a été banni par erreur: débannissez-le.".into(),
             story: "Nira Okoro coupe la liaison avant même d'avoir salué. « Capitaine, problème grave: le videur automatique, notre surveillance des connexions, vient de bannir l'Andromède. L'adresse 10.0.0.50. »
 
 Elle se reprend: « C'est le vaisseau-mère, celui de l'Amiral Xylia Vorn! Le système a confondu une synchronisation de routine avec une tentative d'intrusion. »
@@ -96,7 +92,6 @@ Le bannissement est levé: l'adresse de l'Andromède peut à nouveau dialoguer a
         Mission {
             id: "20.5".into(), chapter: 20, chapter_title: "Boucliers et reaction".into(), act: 5,
             title: "Surveiller le coffre-fort + code final".into(),
-            description: "Dernière barrière: surveillez les accès au coffre-fort, puis entrez le protocole d'autodestruction.".into(),
             story: "Amiral Xylia Vorn apparaît sur l'écran de la passerelle, l'image légèrement brouillée par la distance. « Capitaine, dernière barrière avant la contre-attaque: les Corbeaux Noirs visent nos secrets. Nous devons savoir qui touche au coffre. »
 
 Elle précise: « Installez une surveillance sur /soutes/secrets, le compartiment où sont entreposées les données classifiées. Chaque accès en écriture doit être tracé, et chaque événement étiqueté “corbeau” pour que nos analystes puissent le retrouver dans les journaux. »

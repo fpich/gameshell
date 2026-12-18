@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "4.1".into(), chapter: 4, chapter_title: "Journal de bord".into(), act: 1,
             title: "Lire vos notes personnelles".into(),
-            description: "Vos propres notes de cabine: notes.txt.".into(),
             story: "Sur votre bureau, à côté de bienvenue.txt, se trouve votre carnet\npersonnel : notes.txt.\n\nZyra-7 vous conseille de le relire : le précédent capitaine y a laissé\ndes indications précieuses sur la station — les adresses des attaquants,\nl'état du pare-feu, la position du coffre-fort.\n\n« Lisez vos notes, Capitaine. Elles vous disent ce qui cloche à bord\navant même que les alarmes ne sonnent. »\n\nAprès votre commande, le contenu de notes.txt s'affiche : les ordres\nde l'Amiral, les adresses des pirates, les réglages à corriger.\n\n« Gardez ce carnet précieusement », murmure Zyra-7. « C'est votre\nmémoire, Capitaine. Elle vous servira à chaque étape de votre mission. »".into(),
             goal: "Lisez le contenu de votre fichier notes.txt dans votre cabine.".into(),
             bloom_level: "Comprendre".into(),
@@ -19,7 +18,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "4.2".into(), chapter: 4, chapter_title: "Journal de bord".into(), act: 1,
             title: "Ajouter une ligne au journal".into(),
-            description: "Ajoutez une entrée à la fin de notes.txt sans l'écraser.".into(),
             story: "Zyra-7 reprend l'intercom :\n« Capitaine, ajoutez une nouvelle entrée à la fin de votre carnet\nnotes.txt, sans effacer le reste : 'Vérifier les boucliers avant\nattaque'. »\n\nElle vous prévient : une simple redirection vers le fichier l'écraserait\net ferait disparaître toutes vos notes. Il faut une redirection qui\nAJOUTE à la fin du fichier existant.\n\n« Ne perdez pas vos notes précédentes, Capitaine. L'historique complet\nvaut plus que la dernière ligne. »\n\nAprès votre commande, la nouvelle consigne s'ajoute au bas de notes.txt,\net les lignes déjà écrites restent intactes.\n\nZyra-7 approuve : « Bien. Chaque ajout enrichit votre mémoire sans\njamais détruire l'existant. »".into(),
             goal: "Ajoutez la ligne demandée à la fin de notes.txt sans effacer le contenu existant.".into(),
             bloom_level: "Appliquer".into(),
@@ -32,7 +30,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "4.3".into(), chapter: 4, chapter_title: "Journal de bord".into(), act: 1,
             title: "Compter les lignes du guide".into(),
-            description: "Combien de lignes fait bienvenue.txt?".into(),
             story: "Nira Okoro, officier communications, passe par votre cabine :\n« Capitaine, pour calibrer l'affichage des écrans du pont, j'ai besoin\nde savoir combien de lignes fait le guide de survie bienvenue.txt. »\n\nElle précise qu'elle veut uniquement le nombre de lignes, sans afficher\ntout le contenu à l'écran.\n\n« Juste le nombre, Capitaine. Une mesure, pas une lecture. »\n\nAprès votre commande, le décompte s'affiche et Nira Okoro le note sur\nsa tablette :\n\n« Merci, Capitaine. Je saurai maintenant si le guide est complet ou s'il\nmanque des sections à l'équipage. »".into(),
             goal: "Donnez à Nira Okoro le nombre de lignes du fichier bienvenue.txt.".into(),
             bloom_level: "Appliquer".into(),
@@ -45,7 +42,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "4.4".into(), chapter: 4, chapter_title: "Journal de bord".into(), act: 1,
             title: "Début de l'historique du pont".into(),
-            description: "Les premières lignes du journal de bord du pont.".into(),
             story: "Au pont de commandement, l'Amiral Xylia Vorn consulte le grand\njournal de bord de la station : historique.txt, dans\n/pont/journaux-de-bord/.\n\n« Capitaine, montrez-moi le début de l'historique : les 5 premières\nentrées seulement. Le fichier est long, inutile de tout défiler à\nl'écran. »\n\nVous vous exécutez et n'affichez que le début du journal.\n\nLes premières entrées de la station s'alignent à l'écran : la mise en\nservice, les premiers scans du secteur, la détection de la flotte\npirate.\n\n« Le début d'un journal raconte souvent l'essentiel », commente\nZyra-7. « C'est là que se cachent les premières anomalies. »".into(),
             goal: "Affichez uniquement les premières lignes du journal de bord du pont.".into(),
             bloom_level: "Appliquer".into(),
@@ -58,7 +54,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "4.5".into(), chapter: 4, chapter_title: "Journal de bord".into(), act: 1,
             title: "Fin des logs d'authentification".into(),
-            description: "Les dernières tentatives de connexion pirates dans auth.log.".into(),
             story: "Draz M'kal, chef de la sécurité, vous montre le fichier des\nauthentifications : /securite/logs/auth.log.\n\n« Capitaine, les dernières entrées de ce fichier sont les tentatives\nde connexion des pirates cette nuit. Montrez-moi seulement la fin du\nfichier : les 3 dernières lignes. Le reste ne nous intéresse pas. »\n\nVous n'affichez que la fin du journal de sécurité.\n\nLes dernières lignes défilent : des connexions refusées venant de\n10.0.0.99 et 10.0.0.66, des comptes inconnus, des échecs sur root.\n\nDraz M'kal fronce les sourcils : « La fin du journal, c'est ce qui\ns'est passé en dernier. C'est là qu'on voit les intrusions en cours. »".into(),
             goal: "Affichez uniquement les dernières lignes du fichier auth.log de la sécurité.".into(),
             bloom_level: "Appliquer".into(),

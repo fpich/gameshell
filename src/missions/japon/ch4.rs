@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "4.1".into(), chapter: 4, chapter_title: "Registres du domaine".into(), act: 1,
             title: "Lire vos notes".into(),
-            description: "Relisez notes.txt.".into(),
             story: "Dame Kaguya pousse la porte de vos quartiers, un plateau de thé à la main: « Seigneur, avant de recevoir les rapports de la journée, vous devriez relire vos notes. »
 
 Elle désigne le bureau: « Le carnet notes.txt est resté ouvert toute la nuit. Vous y avez consigné les affaires en cours: le riz des greniers, les lettres du clan Hattori, le code du coffre. Un détail oublié peut coûter cher. »
@@ -27,7 +26,6 @@ Dame Kaguya observe, puis hoche la tête: « Voilà, Seigneur. Tout est en tête
         Mission {
             id: "4.2".into(), chapter: 4, chapter_title: "Registres du domaine".into(), act: 1,
             title: "Ajouter au registre".into(),
-            description: "Ajoutez une ligne à la fin de notes.txt.".into(),
             story: "Dame Kaguya revient de la cour, un rouleau froissé à la main: « Seigneur, un messager du rempart est vient de déposer ceci: le mur de l'est s'affaisse par endroits. Il faut le réparer avant l'hiver. »
 
 Elle fait glisser vos notes sur le bureau: « Ajoutez cette tâche à la fin de notes.txt, sans effacer ce qui est déjà écrit. La consigne exacte des charpentiers est: Réparer le rempart est. »
@@ -48,7 +46,6 @@ Dame Kaguya relit le carnet: « Réparer le rempart est est bien consigné, apr�
         Mission {
             id: "4.3".into(), chapter: 4, chapter_title: "Registres du domaine".into(), act: 1,
             title: "Compter les lignes du kaisho".into(),
-            description: "Combien de lignes fait kaisho.txt?".into(),
             story: "Le scribe en chef vous attend au pupitre des registres, un pinceau levé: « Seigneur, j'établis le registre des visiteurs du château. J'ai besoin du compte exact des lignes du kaisho. »
 
 Il désigne le registre d'accueil: « Le fichier kaisho.txt, dans vos quartiers, accueille chaque invité et chaque ordre du jour. Pour le relier, il me faut sa longueur: combien de lignes le composent? Juste le nombre. »
@@ -69,7 +66,6 @@ Le scribe note le chiffre sur sa tablette: « Voilà la longueur du kaisho, Seig
         Mission {
             id: "4.4".into(), chapter: 4, chapter_title: "Registres du domaine".into(), act: 1,
             title: "Début du journal des gardes".into(),
-            description: "Les 5 premières lignes du journal des gardes.".into(),
             story: "Le capitaine des gardes vous accueille en haut des marches du donjon, un livre épais sous le bras: « Seigneur, je dois rendre compte de la nuit à Hattori. Montrez-moi ce que dit le registre des rondes. »
 
 Il ouvre le registre des rondes: « Le journal des gardes, journal_gardes.txt, rangé dans /donjon/gardes, consigne chaque tour de veille depuis minuit. Les cinq premières lignes suffisent pour le rapport du matin: les rondes du nord, le bruit du portail est, la relève. »
@@ -90,7 +86,6 @@ Le capitaine lit par-dessus votre épaule: « Les premières rondes sont consign
         Mission {
             id: "4.5".into(), chapter: 4, chapter_title: "Registres du domaine".into(), act: 1,
             title: "Fin du journal système".into(),
-            description: "Les 3 dernières lignes du syslog.".into(),
             story: "Le moine Tetsuo vous croise dans la cour de la pagode, un parchemin roulé sous le bras: « Seigneur, les scribes tiennent le journal des événements du château, le syslog, rangé dans /scribes/logs. Les dernières heures y sont consignées minute par minute. »
 
 Il le déroule à demi: « Montrez-moi les trois dernières consignes. Ce sont les plus récentes nouvelles du domaine: la ronde de l'est, la cuisine, les dernières entrées. »

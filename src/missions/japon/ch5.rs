@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "5.1".into(), chapter: 5, chapter_title: "Permissions et sceaux".into(), act: 2,
             title: "Verrouiller le plan de défense".into(),
-            description: "plan_defense.sh ne doit être lisible que par vous: 700.".into(),
             story: "Le capitaine des gardes entre dans vos quartiers, de la poussière sur l'épaule: « Seigneur, les ordres de bataille! »
 
 Il pose vos notes sur le bureau: « Le plan de défense, plan_defense.sh, contient la marche à suivre en cas d'attaque: fermer le portail, sonner le gong, placer les archers. Si un espion le lit, il connaîtra nos faiblesses avant la bataille. »
@@ -29,7 +28,6 @@ Le capitaine vérifie d'un geste: « plan_defense.sh est verrouillé, Seigneur. 
         Mission {
             id: "5.2".into(), chapter: 5, chapter_title: "Permissions et sceaux".into(), act: 2,
             title: "Rendre le plan exécutable".into(),
-            description: "Le plan de défense doit être lançable: +x.".into(),
             story: "Le capitaine des gardes revient, plus pressé que la veille: « Seigneur, bonnes nouvelles: les archers sont prêts, les remparts sont solides. Il ne manque qu'un détail au plan de défense. »
 
 Il montre plan_defense.sh: « Pour lancer le plan en pleine alerte, il doit pouvoir être exécuté. Donnez-lui le droit d'exécution, pour qu'on puisse le déclencher d'un geste quand le gong sonnera. »
@@ -50,7 +48,6 @@ Le capitaine hoche la tête: « Le plan de défense est exécutable, Seigneur. E
         Mission {
             id: "5.3".into(), chapter: 5, chapter_title: "Permissions et sceaux".into(), act: 2,
             title: "Fiche du plan de défense".into(),
-            description: "Métadonnées complètes de plan_defense.sh.".into(),
             story: "Dame Kaguya vous attend au pupitre des archives, un registre ouvert: « Seigneur, l'audit du domaine commence demain. Pour chaque document sensible, je dois consigner sa fiche technique: la taille, les permissions, les dates de modification. »
 
 Elle désigne vos quartiers: « Commencez par le plan de défense, plan_defense.sh. Montrez-moi la fiche complète de ce fichier: toutes ses métadonnées, sans rien omettre. »
@@ -71,7 +68,6 @@ Dame Kaguya consulte la fiche: « Taille, permissions, dates... tout y est, Seig
         Mission {
             id: "5.4".into(), chapter: 5, chapter_title: "Permissions et sceaux".into(), act: 2,
             title: "Transférer le sceau".into(),
-            description: "Le plan appartient officiellement au seigneur.".into(),
             story: "Un messager du donjon apporte un rouleau scellé: l'audit du domaine.
 
 Dame Kaguya le déroule et fronce les sourcils: « Seigneur, d'après l'auditeur, un document de bataille doit appartenir au seigneur lui-même : faites porter officiellement votre nom sur plan_defense.sh. »
@@ -94,7 +90,6 @@ Dame Kaguya relit le rapport et sourit: « plan_defense.sh vous appartient offic
         Mission {
             id: "5.5".into(), chapter: 5, chapter_title: "Permissions et sceaux".into(), act: 2,
             title: "Détail des quartiers".into(),
-            description: "Liste détaillée avec permissions.".into(),
             story: "Dame Kaguya se tient sur le seuil de vos quartiers, une tablette à la main: « Seigneur, pour clore l'audit, je dois vérifier l'état de vos quartiers: qui possède chaque document, qui peut le lire, sa taille, sa date. »
 
 Elle parcourt la pièce du regard: « Montrez-moi le contenu de vos quartiers en détail: pour chaque fichier, les permissions, le propriétaire, la taille et la date. Une liste complète, pas un simple aperçu. »

@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "18.1".into(), chapter: 18, chapter_title: "Services du chateau".into(), act: 5,
             title: "État du service SSH".into(),
-            description: "Le service SSH tourne-t-il?".into(),
             story: "Le capitaine des gardes: « Seigneur, les messagers du
 clan Hattori passeront par le canal chiffré, mais un
 canal ne vaut que si le service qui le garde fonctionne.
@@ -39,7 +38,6 @@ du service, il saura si les messagers peuvent entrer.".into(),
         Mission {
             id: "18.2".into(), chapter: 18, chapter_title: "Services du chateau".into(), act: 5,
             title: "Redémarrer SSH".into(),
-            description: "Redémarrez SSH après les réglages.".into(),
             story: "Le capitaine des gardes: « Seigneur, le service du canal
 chiffré fonctionne, mais ses réglages viennent d'être
 modifiés: ordres de veille, écoutes à rejeter. Tant que
@@ -71,7 +69,6 @@ et venues sans crainte.".into(),
         Mission {
             id: "18.3".into(), chapter: 18, chapter_title: "Services du chateau".into(), act: 5,
             title: "Logs du service SSH".into(),
-            description: "Les 10 dernières lignes du journal de ssh.".into(),
             story: "Le capitaine des gardes: « Seigneur, le service a repris,
 mais je ne me fie pas à une simple lecture de veille: je
 veux voir ce que le service a écrit lui-même. Consultez
@@ -103,7 +100,6 @@ décidera si le canal peut être rouvert.".into(),
         Mission {
             id: "18.4".into(), chapter: 18, chapter_title: "Services du chateau".into(), act: 5,
             title: "Bannissements fail2ban".into(),
-            description: "Quels espions sont bannis?".into(),
             story: "Le capitaine des gardes: « Seigneur, le videur
 automatique veille jour et nuit derrière le passage
 chiffré: il repère les assauts répétés et bannit les
@@ -135,7 +131,6 @@ si le domaine a été bien défendu.".into(),
         Mission {
             id: "18.5".into(), chapter: 18, chapter_title: "Services du chateau".into(), act: 5,
             title: "Débannir l'allié".into(),
-            description: "Le clan Hattori (10.0.0.50) a été banni par erreur.".into(),
             story: "Le capitaine des gardes, alarmé: « Seigneur, le videur
 automatique a commis une méprise: il a banni le messager
 du clan Hattori, 10.0.0.50, en pleine négociation! Ce

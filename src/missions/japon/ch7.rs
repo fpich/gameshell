@@ -9,7 +9,6 @@ pub fn missions() -> Vec<Mission> {
             chapter_title: "Lire les registres".into(),
             act: 2,
             title: "Échecs de connexion".into(),
-            description: "Quelles tentatives ont échoué dans auth.log?".into(),
             story: "Le capitaine des gardes pousse la porte des scribes, un rouleau
 de registre à la main: « Seigneur, le scribe a consigné toutes
 les tentatives de connexion de la nuit. Un inconnu a frappé au
@@ -53,7 +52,6 @@ cette autre IP, 10.0.0.99. Nous avons de la lecture, Seigneur. »"
             chapter_title: "Lire les registres".into(),
             act: 2,
             title: "Combien d'attaques?".into(),
-            description: "Comptez les 'Failed' dans auth.log.".into(),
             story: "Le capitaine revient, une liasse de contrats sous le bras: «
 Seigneur, votre liste des refusés m'aide, mais elle est longue
 à compter. Je dois annoncer au seigneur Hattori le NOMBRE exact
@@ -95,7 +93,6 @@ doit le savoir avant le coucher du soleil. »"
             chapter_title: "Lire les registres".into(),
             act: 2,
             title: "L'espion avec numéros de ligne".into(),
-            description: "Lignes de 10.0.0.66 avec numéros.".into(),
             story: "Hanzō arrive sans bruit, un rouleau de preuves à la main: «
 Seigneur, une IP revient sans cesse dans vos registres:
 10.0.0.66. Son propriétaire frappe, se retire, revient. Je
@@ -138,7 +135,6 @@ Le procès-verbal sera solide: le château saura qui chercher. »"
             chapter_title: "Lire les registres".into(),
             act: 2,
             title: "Chercher 'ronin' sans la casse".into(),
-            description: "Trouvez 'ronin' quelle que soit la casse.".into(),
             story: "Le capitaine des gardes tend un rapport griffonné: « Le
 scribe de quart écrit vite, et son écriture change selon
 l'heure: on trouve 'ronin' en minuscules, mais parfois il lui
@@ -184,7 +180,6 @@ Rien ne nous échappe, Seigneur. »"
             chapter_title: "Lire les registres".into(),
             act: 2,
             title: "Deux registres en une commande".into(),
-            description: "Comptez les lignes de auth.log ET syslog.".into(),
             story: "Dame Kaguya consulte les rouleaux de la journée: « Le scribe a
 compté séparément les registres, et sûrement faux quelque part.
 Combien de lignes font auth.log et syslog? Faites-moi le compte

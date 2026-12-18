@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "2.1".into(), chapter: 2, chapter_title: "Organisation du poste".into(), act: 1,
             title: "Nouveau ticket".into(),
-            description: "Créez un ticket d'incident vierge.".into(),
             story: "Rosa vous appelle sur le canal netops:\n« Netrunner, la journée commence. Créez un ticket d'incident vide à votre\nposte: ticket_incident.txt. Il servira de registre pour consigner les\nalertes que nous allons traiter. »\n\n« Le fichier doit apparaître dans votre répertoire de travail, celui où\nvous étiez tout à l'heure. Créez-le, puis faites-moi voir le contenu du\nposte en détail: je dois vérifier que le ticket est bien là, avec toutes\nles informations des fichiers. »\n\nVous créez le ticket, puis vous listez le contenu de votre poste avec\nles détails complets (tailles, permissions, dates).\n\nRosa valide: « Le ticket est créé, netrunner. Chaque alerte y sera\nconsignée. Le registre du jour commence. »".into(),
             goal: "Créez ticket_incident.txt à votre poste.".into(),
             bloom_level: "Appliquer".into(),
@@ -19,7 +18,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "2.2".into(), chapter: 2, chapter_title: "Organisation du poste".into(), act: 1,
             title: "Classer les rapports".into(),
-            description: "Créez archives/2024/incidents.".into(),
             story: "Rosa poursuit: « Maintenant, il faut ranger ce poste. Je veux un\nclassement clair: un dossier archives, puis une année 2024, puis un\ndossier par type d'incident. Créez archives/2024/incidents en une seule\ncommande, directement dans votre répertoire de travail. »\n\n« Plus le classement est strict, plus on retrouve vite un rapport quand\nun incident remonte. Les tickets de 2024 iront là-dedans. »\n\nVous créez l'arborescence complète d'un seul coup: le dossier\narchives, son sous-dossier 2024, et le dossier incidents au fond.\n\nRosa vérifie l'arborescence: « archives/2024/incidents est en place,\nnetrunner. Un classement strict, c'est un NOC bien tenu. »".into(),
             goal: "Créez l'arborescence archives/2024/incidents.".into(),
             bloom_level: "Appliquer".into(),
@@ -32,7 +30,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "2.3".into(), chapter: 2, chapter_title: "Organisation du poste".into(), act: 1,
             title: "Backup de la config".into(),
-            description: "Copiez sshd_config vers vos archives.".into(),
             story: "Rosa vous rappelle: « Avant de toucher à la configuration SSH, on\ngarde une trace de l'état actuel. Prenez /configs/sshd/sshd_config et\nplacez une copie dans les archives centrales: /archives/2024/incidents/. »\n\n« Le dossier d'archives centrales existe déjà à la racine du datacenter;\nsi besoin, complétez l'arborescence avant de copier. La copie doit\nporter le même nom, sshd_config. »\n\nVous dupliquez la configuration dans les archives de l'année, prête à\nêtre comparée après durcissement.\n\nRosa confirme: « La config SSH est en sûreté dans les archives,\nnetrunner. Rien ne se perdra avant modification. »".into(),
             goal: "Copiez sshd_config vers /archives/2024/incidents/.".into(),
             bloom_level: "Appliquer".into(),
@@ -45,7 +42,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "2.4".into(), chapter: 2, chapter_title: "Organisation du poste".into(), act: 1,
             title: "Renommer un ticket".into(),
-            description: "Renommez ticket_incident.txt en ticket_urgent.txt.".into(),
             story: "Rosa revient vers vous, pressée:\n« Netrunner, un incident critique vient d'être signalé sur le firewall.\nCe ticket passe en priorité maximale. Renommez-le: ticket_incident.txt\ndoit devenir ticket_urgent.txt à votre poste. »\n\n« Le fichier est dans votre répertoire de travail. Changez son nom pour\nque toute l'équipe voie immédiatement qu'il faut le traiter en premier. »\n\nVous renommez le ticket à votre poste. L'ancien nom disparaît, le\nnouveau apparaît.\n\nRosa approuve: « ticket_urgent.txt, c'est plus clair, netrunner.\nL'équipe saura quoi traiter en premier. »".into(),
             goal: "Renommez ticket_incident.txt en ticket_urgent.txt.".into(),
             bloom_level: "Appliquer".into(),
@@ -58,7 +54,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "2.5".into(), chapter: 2, chapter_title: "Organisation du poste".into(), act: 1,
             title: "Ménage".into(),
-            description: "Supprimez les vieilles captures de test.".into(),
             story: "Rosa termine la revue de votre poste:\n« Il reste deux vieilles captures de test qui traînent: test1.pcap et\ntest2.pcap. Elles datent de la mise en service du poste et n'ont plus\naucune valeur. Supprimez-les. »\n\n« Les deux captures sont dans votre répertoire de travail, à votre\nposte, comme le ticket que vous avez créé ce matin. »\n\n« Un poste propre, c'est un poste fiable: moins de fichiers inutiles,\nmoins de risques de confondre une vraie capture avec un test. »\n\nVous supprimez les deux captures de test de votre répertoire de travail.\n\nRosa sourit: « Les captures de test sont supprimées, netrunner. Votre\nposte est enfin propre. »".into(),
             goal: "Supprimez les fichiers de test de votre poste.".into(),
             bloom_level: "Appliquer".into(),

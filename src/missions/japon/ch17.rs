@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "17.1".into(), chapter: 17, chapter_title: "Pare-feu du chateau".into(), act: 5,
             title: "État du pare-feu".into(),
-            description: "État du pare-feu (ufw) en détaillé.".into(),
             story: "Le capitaine des gardes: « Seigneur, avant d'engager la
 chasse aux espions, je veux savoir où en est le pare-feu
 du château: est-il en service? Quelle conduite tient-il
@@ -40,7 +39,6 @@ règles en connaissance de cause.".into(),
         Mission {
             id: "17.2".into(), chapter: 17, chapter_title: "Pare-feu du chateau".into(), act: 5,
             title: "Bloquer l'IP espion".into(),
-            description: "Bloquez 10.0.0.66 au pare-feu.".into(),
             story: "Le capitaine des gardes: « Seigneur, une adresse hostile,
 10.0.0.66, martèle notre porte sans relâche. Tant qu'elle
 peut frapper, notre canal d'échange est en danger.
@@ -72,7 +70,6 @@ pourra dire aux gardes que la porte est enfin close.".into(),
         Mission {
             id: "17.3".into(), chapter: 17, chapter_title: "Pare-feu du chateau".into(), act: 5,
             title: "Règles du noyau".into(),
-            description: "Listez les règles iptables.".into(),
             story: "Le capitaine des gardes: « Seigneur, le pare-feu n'est
 pas seul en jeu: sous lui, le noyau du système filtre
 chaque trame qui entre ou sort. Montrez-moi ces règles
@@ -105,7 +102,6 @@ mise en défense du domaine.".into(),
         Mission {
             id: "17.4".into(), chapter: 17, chapter_title: "Pare-feu du chateau".into(), act: 5,
             title: "Autoriser le SSH".into(),
-            description: "Autorisez le port 22 au pare-feu.".into(),
             story: "Dame Kaguya: « Seigneur, le pare-feu repousse
 l'espion, mais un allié doit pouvoir nous joindre: le
 clan Hattori envoie ses messagers par le passage chiffré.
@@ -140,7 +136,6 @@ pourront approcher le château sans risque.".into(),
         Mission {
             id: "17.5".into(), chapter: 17, chapter_title: "Pare-feu du chateau".into(), act: 5,
             title: "Activer le pare-feu".into(),
-            description: "Activez le pare-feu du château.".into(),
             story: "Le capitaine des gardes: « Seigneur, toutes les règles
 sont posées: l'espion repoussé, la porte des alliés
 ouverte. Mais tant que le pare-feu n'est pas mis en

@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "6.1".into(), chapter: 6, chapter_title: "Surveiller le chateau".into(), act: 2,
             title: "Tous les processus".into(),
-            description: "Quels systèmes tournent dans le château?".into(),
             story: "Le forgeron arrive des salles des machines, la suie au visage. Il essuie ses
 mains sur son tablier et s'incline devant vous.
 
@@ -34,7 +33,6 @@ On saura quoi surveiller. »".into(),
         Mission {
             id: "6.2".into(), chapter: 6, chapter_title: "Surveiller le chateau".into(), act: 2,
             title: "Filtrer les gardes".into(),
-            description: "Quels processus concernent les gardes?".into(),
             story: "Le capitaine des gardes pousse la porte, son armure cliquetant à chaque pas.
 Il déroule votre précédent rapport et le tapote du doigt.
 
@@ -61,7 +59,6 @@ plus. »".into(),
         Mission {
             id: "6.3".into(), chapter: 6, chapter_title: "Surveiller le chateau".into(), act: 2,
             title: "Processus par nom".into(),
-            description: "Y a-t-il des processus 'espion'?".into(),
             story: "Hanzō, le maître des ombres, surgit sans un bruit derrière vous. Sa voix ne
 porte pas plus haut qu'un murmure, mais chacun de ses mots pèse.
 
@@ -89,7 +86,6 @@ Il ne nous échappera plus. »".into(),
         Mission {
             id: "6.4".into(), chapter: 6, chapter_title: "Surveiller le chateau".into(), act: 2,
             title: "Jauges du château".into(),
-            description: "Aperçu instantané des ressources.".into(),
             story: "Le forgeron revient deux heures plus tard, les bras chargés de feuillets. Il
 les dépose devant vous, visiblement épuisé.
 
@@ -116,7 +112,6 @@ qui avale nos forces apparaît noir sur blanc. »".into(),
         Mission {
             id: "6.5".into(), chapter: 6, chapter_title: "Surveiller le chateau".into(), act: 2,
             title: "Éliminer l'intrus".into(),
-            description: "Le processus espion PID 6666 tourne encore.".into(),
             story: "Hanzō surgit à nouveau, mais cette fois son calme a disparu. Son poignard est
 déjà tiré, et sa voix porte.
 

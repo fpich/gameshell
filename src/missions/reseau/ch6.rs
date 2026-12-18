@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "6.1".into(), chapter: 6, chapter_title: "Ports et connexions".into(), act: 2,
             title: "Ports en écoute".into(),
-            description: "Quels ports Nexus écoute?".into(),
             story: "Karl: « Cette nuit, une machine du secteur a tenté de forcer notre serveur SSH. Pour savoir ce qu'elle pouvait viser, il faut d'abord connaître la surface d'attaque du NOC: tous les services qui acceptent une connexion de l'extérieur.
 
 Un port en écoute, c'est une porte ouverte sur cette machine. Chaque porte ouverte est une cible possible. Sans cette liste, nous travaillons à l'aveugle.
@@ -27,7 +26,6 @@ Nous avons besoin de savoir si l'attaquant a déjà pu atteindre l'un de ces ser
         Mission {
             id: "6.2".into(), chapter: 6, chapter_title: "Ports et connexions".into(), act: 2,
             title: "Connexions établies".into(),
-            description: "Qui est connecté au NOC en ce moment?".into(),
             story: "Karl: « La liste des ports est précisée: rien n'écoute hors de nos services connus. Reste la question immédiate: qui tient actuellement une session ouverte sur le NOC?
 
 Les connexions établies sont des canaux actifs, en cours. Une session ouverte vers une machine que nous ne connaissons pas est la signature typique d'une intrusion en cours: l'attaquant garde un accès pendant que ses outils tournent.
@@ -48,7 +46,6 @@ Affichez uniquement les connexions TCP établies sur le NOC, en affichage numér
         Mission {
             id: "6.3".into(), chapter: 6, chapter_title: "Ports et connexions".into(), act: 2,
             title: "Ancien outil netstat".into(),
-            description: "Vérifiez avec netstat aussi.".into(),
             story: "Rosa: « Les procédures de réponse rédigées l'an dernier utilisent toutes l'ancien outil netstat. Les serveurs de secours ne sont pas encore migrés: seul netstat y est disponible.
 
 Une même liste de ports doit pouvoir être vérifiée par les deux outils, sinon les équipes de nuit ne sauront pas quoi contrôler sur les machines qu'ils n'ont pas mises à jour.
@@ -67,7 +64,6 @@ Affichez les ports en écoute du poste via netstat, avec les processus concerné
         Mission {
             id: "6.4".into(), chapter: 6, chapter_title: "Ports et connexions".into(), act: 2,
             title: "Scan d'un port précis".into(),
-            description: "Le port 3306 (mysql) est-il ouvert sur l'attaquant?".into(),
             story: "Karl: « La machine 10.0.0.66 est revenue taper sur notre SSH pendant des heures. Nos sondes passives la montrent comme un serveur ancien: je parie qu'elle expose des services obsolètes, d'une autre époque.
 
 Un service vieillissant, c'est une porte ouverte pour nous: base de données sans correctif, protocole désuet... Si elle abrite une base de données accessible, nous tenons peut-être de quoi comprendre ce qu'elle prépare contre le cluster.
@@ -88,7 +84,6 @@ Rapportez-moi l'état de ce port: ouvert, fermé, et le service annoncé. »".in
         Mission {
             id: "6.5".into(), chapter: 6, chapter_title: "Ports et connexions".into(), act: 2,
             title: "Chemin vers la cible".into(),
-            description: "Par quels sauts passent les paquets vers 10.0.0.66?".into(),
             story: "Rosa: « Le port 3306 est ouvert sur 10.0.0.66, avec un vieux serveur de bases de données qui n'a rien à faire exposé. Voilà une piste.
 
 Pour préparer notre réponse, il faut connaître le chemin que prennent nos paquets pour la rejoindre: quels routeurs sont traversés entre le NOC et cette machine. Chaque routeur entre nous et elle est un point où nous pourrons la couper, ou un point qu'elle peut utiliser contre nous.

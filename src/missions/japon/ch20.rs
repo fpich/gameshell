@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "20.1".into(), chapter: 20, chapter_title: "Le siege final".into(), act: 5,
             title: "Sceau du seigneur".into(),
-            description: "Prouvez que vous connaissez le sceau secret (fichier caché .secret).".into(),
             story: "Seigneur Hattori paraît dans l'encadrement de la porte
 de vos quartiers, une corde de messager autour du cou: «
 Seigneur, le clan Hattori consent à envoyer vingt
@@ -43,7 +42,6 @@ Shiro. Le siège peut commencer. »".into(),
         Mission {
             id: "20.2".into(), chapter: 20, chapter_title: "Le siege final".into(), act: 5,
             title: "Code du donjon".into(),
-            description: "Validez avec le code du coffre-fort.".into(),
             story: "Le capitaine des gardes se tient devant la porte du
 donjon, tandis que les sentinelles tendent l'oreille
 vers les collines: « Seigneur, la salle de guerre est
@@ -76,7 +74,6 @@ conseil peut siéger. »".into(),
         Mission {
             id: "20.3".into(), chapter: 20, chapter_title: "Le siege final".into(), act: 5,
             title: "Rapport de siège".into(),
-            description: "Rédigez le rapport de siège complet.".into(),
             story: "Dame Kaguya traverse la cour, un rouleau de consignes à
 la main, les yeux fatigués par les alertes de la nuit: «
 Seigneur, les scribes ont consigné chaque tentative
@@ -109,7 +106,6 @@ Seigneur. »".into(),
         Mission {
             id: "20.4".into(), chapter: 20, chapter_title: "Le siege final".into(), act: 5,
             title: "Archiver les preuves".into(),
-            description: "Archivez tous les logs dans les archives.".into(),
             story: "Dame Kaguya vous attend sous la galerie des archives,
 une lampe à la main, les registres ouverts autour
 d'elle: « Le procès des espions s'ouvre à l'aube, et les
@@ -141,7 +137,6 @@ pour le procès. »".into(),
         Mission {
             id: "20.5".into(), chapter: 20, chapter_title: "Le siege final".into(), act: 5,
             title: "Protocole de siège final".into(),
-            description: "Dernière épreuve: validez avec le protocole de siège du coffre-fort.".into(),
             story: "Seigneur Hattori monte les marches du donjon, entouré de
 ses officiers, et s'arrête devant la porte de la salle
 de guerre: « Seigneur, voici la dernière épreuve. Le

@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "9.1".into(), chapter: 9, chapter_title: "Enquete: les espions".into(), act: 3,
             title: "Lire l'alerte".into(),
-            description: "Une alerte ronin a été levée.".into(),
             story: "Le capitaine des gardes vous attend au seuil du donjon, la mâchoire serrée: « Seigneur, un courrier urgent est déjà rédigé aux scribes. Les hommes ont repéré une silhouette rôdant autour du rempart est, trois nuits de suite. Avant de donner le moindre ordre, je veux que vous lisiez l'alerte et que vous sachiez ce que nous avons rapporté: le fichier alerte_ronin.txt se trouve dans le dossier /scribes/alertes. »
 
 Vous sentez le poids de la nuit sur vos épaules. Chaque nuage qui glisse devant la lune change les ombres entre les créneaux, et le capitaine attend votre parole.
@@ -27,7 +26,6 @@ Vous hochez la tête: il est temps de lire ce que les scribes ont consigné.".in
         Mission {
             id: "9.2".into(), chapter: 9, chapter_title: "Enquete: les espions".into(), act: 3,
             title: "Tous les registres".into(),
-            description: "Listez tous les fichiers 'registre*' du château.".into(),
             story: "Dame Kaguya déroule un plan du château sur la table, le doigt courant d'un bâtiment à l'autre: « Seigneur, les registres sont la mémoire du domaine: impôts, rizières, prison, forge... Je dois m'assurer que TOUS les registres sont bien rangés et qu'aucun ne manque à l'appel. »
 
 Elle pousse le plan vers vous: « Le problème, c'est qu'ils sont éparpillés dans tout le château, chacun dans son bâtiment. Je ne connais que leur nom: ils commencent tous par 'registre'. »
@@ -50,7 +48,6 @@ Il faut parcourir le château en entier, bâtiment par bâtiment, et montrer à 
         Mission {
             id: "9.3".into(), chapter: 9, chapter_title: "Enquete: les espions".into(), act: 3,
             title: "Journal des gardes complet".into(),
-            description: "Lisez tout le journal des gardes.".into(),
             story: "Au donjon, le capitaine des gardes vous tend son propre journal: « Seigneur, avant que vous ne jugiez, lisez ce que nous avons réellement consigné. Tout y est: chaque ronde, chaque bruit, chaque relève. Je n'ai rien fait effacer, rien fait réécrire. »
 
 Il pose le rouleau sur la table: « Le moindre détail peut compter dans la nuit où quelqu'un a forcé le portail est. C'est le fichier /donjon/gardes/journal_gardes.txt, et je vous demande de le lire en entier, depuis la première ligne jusqu'à la dernière. »
@@ -73,7 +70,6 @@ Vous vous penchez sur le journal: pas une ligne ne doit vous échapper.".into(),
         Mission {
             id: "9.4".into(), chapter: 9, chapter_title: "Enquete: les espions".into(), act: 3,
             title: "Registre des visiteurs".into(),
-            description: "Qui est entré au château aujourd'hui?".into(),
             story: "Un garde du portail accourt: « Seigneur! L'ordre de Dame Kaguya est formel: avant la tombée de la nuit, il faut savoir qui a franchi le portail aujourd'hui. »
 
 Il désigne la guérite: « Tous les passages sont notés dans le registre, sans exception. Marchands, moines, visiteurs... chacun laisse une trace à l'entrée. Le fichier /portail/registre_visiteurs.txt vous dira tout. »
@@ -96,7 +92,6 @@ Le garde ouvre la guérite et vous tend le rouleau: la réponse est écrite dans
         Mission {
             id: "9.5".into(), chapter: 9, chapter_title: "Enquete: les espions".into(), act: 3,
             title: "Taille du journal".into(),
-            description: "Combien de lignes dans auth.log au total?".into(),
             story: "Dame Kaguya vous attend dans le bureau des scribes, un épais journal de connexions sous le bras: « Seigneur, nos scribes notent chaque tentative d'entrée par la voie électronique, et ce journal, auth.log, est censé contenir tout l'historique: réussites comme échecs. »
 
 Elle pose le journal sur le pupitre: « Or pendant la nuit, deux pages ont disparu. Si le journal est complet, le total des lignes doit être exact. Comptez toutes les lignes d'auth.log, sans en oublier une: le fichier est /scribes/logs/auth.log. »

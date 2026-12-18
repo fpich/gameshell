@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "11.1".into(), chapter: 11, chapter_title: "Combiner les commandes".into(), act: 3,
             title: "Attaques filtrées".into(),
-            description: "Combien de 'Failed' venant de 10.0.0.66?".into(),
             story: "Hanzō pousse la porte de la salle des rapports, un rouleau noir à la main. Il le déroule devant vous: « Le château tient un journal de chaque tentative d'entrée, Seigneur. On y lit 'Failed' quand un inconnu a frappé à une porte sans présenter le bon sceau. »
 
 Il pose un doigt sur une ligne: « Hier soir, cette machine étrangère, 10.0.0.66, a frappé plusieurs fois. Je veux savoir combien de fois exactement. Ne me rapportez pas toute la liste: dans /scribes/logs/auth.log, ne gardez d'abord que les échecs, puis seulement les lignes de 10.0.0.66, puis donnez-m'en le compte. Trois gestes enchaînés, un seul verdict. »
@@ -29,7 +28,6 @@ Hanzō attend, pinceau levé. Combien d'échecs viennent de 10.0.0.66?
         Mission {
             id: "11.2".into(), chapter: 11, chapter_title: "Combiner les commandes".into(), act: 3,
             title: "Rapport d'attaques".into(),
-            description: "Écrivez les attaques dans rapport.txt.".into(),
             story: "Dame Kaguya vous rejoint dans vos quartiers, un plateau de thé à la main. Elle le dépose, puis sort un rouleau vide: « Le conseil veut garder une trace écrite des attaques de la nuit, Seigneur. Un rapport que l'on pourra relire dans un an, quand tout sera apaisé. »
 
 Elle désigne la porte des scribes: « Les échecs inscrits dans /scribes/logs/auth.log doivent être consignés dans un nouveau parchemin, rapport.txt, posé sur votre bureau. Toutes les lignes 'Failed', sans en omettre une seule. »
@@ -54,7 +52,6 @@ Kaguya s'installe pour attendre. Le parchemin rapport.txt doit voir le jour.
         Mission {
             id: "11.3".into(), chapter: 11, chapter_title: "Combiner les commandes".into(), act: 3,
             title: "Ajouter au rapport".into(),
-            description: "Ajoutez la fin du syslog au rapport.".into(),
             story: "Dame Kaguya revient, un second rouleau dans les mains. Elle le déroule: « Voici le syslog du château, Seigneur: la mémoire des services et des rondes. Le conseil veut sa conclusion dans le rapport de la journée. »
 
 « Prenez les trois dernières lignes de /scribes/logs/syslog, rien de plus, rien de moins, et ajoutez-les tout à la fin de rapport.txt. »
@@ -79,7 +76,6 @@ Kaguya attend près de la porte. Les trois dernières lignes doivent rejoindre l
         Mission {
             id: "11.4".into(), chapter: 11, chapter_title: "Combiner les commandes".into(), act: 3,
             title: "Compter les processus filtrés".into(),
-            description: "Combien de processus 'garde'?".into(),
             story: "Le capitaine des gardes entre, la lance plantée dans le sol. « Seigneur, chaque ronde du château laisse une trace dans la liste des tâches en cours: garde_ronde, garde_veilleur, et d'autres. Je voudrais savoir combien de ses sentinelles veillent en ce moment. »
 
 Il croise les bras: « Je ne veux pas déchiffrer toute la liste, Seigneur. Tenez-la complète, ne gardez que les lignes qui parlent de la garde, puis donnez-m'en le compte. Trois gestes, un nombre, une réponse claire. »
@@ -102,7 +98,6 @@ Le capitaine impose le silence. Combien de tâches de garde tournent dans le ch�
         Mission {
             id: "11.5".into(), chapter: 11, chapter_title: "Combiner les commandes".into(), act: 3,
             title: "Rapport complet".into(),
-            description: "Rapport final: attaques + visiteurs.".into(),
             story: "Dame Kaguya rassemble les rouleaux de la journée sur la table du conseil. « Tout est prêt, Seigneur, mais il manque la pièce maîtresse: le rapport final que le conseil lira ce soir. »
 
 Elle range deux parchemins devant vous: « Dans un nouveau parchemin, rapport_final.txt, je veux d'abord les attaques de la nuit, les échecs 'Failed' de /scribes/logs/auth.log, puis, tout à la suite, le registre des visiteurs du jour, /portail/registre_visiteurs.txt. »

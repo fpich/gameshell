@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "10.1".into(), chapter: 10, chapter_title: "Analyse avancée des logs".into(), act: 3,
             title: "Attaques d'une IP, comptées".into(),
-            description: "Combien d'attaques depuis 10.0.0.66?".into(),
             story: "Karl: « L'adresse 10.0.0.66 est la suspecte principale: c'est d'elle que partent les scans SYN. Pour le rapport à l'amiral, il me faut le nombre exact de tentatives d'authentification échouées venues de cette machine. »\n\n« Trois étapes, dans l'ordre: d'abord ne garder que les échecs dans le journal des authentifications, puis ne garder que les lignes qui mentionnent 10.0.0.66, et enfin compter ce qui reste. »\n\n« Trois traitements successifs sur le même flux de données: tu sais les relier entre eux pour que le premier alimente le deuxième, et le deuxième le troisième. »\n\n« Le résultat final est un nombre, pas une liste: un chiffre qui mesure l'ampleur de l'attaque de cette machine. »\n\n« Enchaîne ces trois filtres, netrunner, et donne-moi le compte: combien d'échecs venus de 10.0.0.66. »\n\nKarl consulte le résultat:\n« Le compte des attaques de 10.0.0.66 est là, netrunner. L'ampleur est mesurée: le rapport aura son chiffre. »".into(),
             goal: "Comptez les lignes 'Failed' venant de 10.0.0.66 dans /logs/auth.log, en enchaînant trois filtres: les échecs, puis cette IP, puis le décompte des lignes.".into(),
             bloom_level: "Analyser".into(),
@@ -19,7 +18,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "10.2".into(), chapter: 10, chapter_title: "Analyse avancée des logs".into(), act: 3,
             title: "Rapport d'attaques".into(),
-            description: "Enregistrez les attaques dans rapport.txt.".into(),
             story: "Rosa: « Le diagnostic est clair, mais un écran ne suffit pas: il me faut une trace écrite. Les échecs d'authentification doivent être conservés dans un fichier que je pourrai joindre au rapport et conserver comme preuve. »\n\n« Le NOC classe ses preuves dans des fichiers texte: chaque pièce d'un dossier d'incident doit être sauvegardée, datée, lisible. Un résultat affiché disparaît, un résultat conservé devient une preuve. »\n\n« Crée donc ce fichier: il s'appellera rapport.txt et se trouvera dans ton répertoire personnel, là où sont rangées tes documents de travail. »\n\n« Le fichier doit contenir toutes les tentatives échouées du journal des authentifications, et rien d'autre. La commande qui affiche ces lignes peut, au lieu de les montrer, les écrire dans le fichier. »\n\n« Enregistre les échecs d'authentification dans rapport.txt, netrunner. La preuve sera conservée. »\n\nRosa vérifie le fichier:\n« rapport.txt contient les échecs, netrunner. La preuve est conservée, datée et prête à être jointe au dossier. »".into(),
             goal: "Enregistrez les lignes 'Failed' de /logs/auth.log dans un nouveau fichier rapport.txt.".into(),
             bloom_level: "Appliquer".into(),
@@ -32,7 +30,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "10.3".into(), chapter: 10, chapter_title: "Analyse avancée des logs".into(), act: 3,
             title: "Ajouter les alertes IDS".into(),
-            description: "Ajoutez les ALERT de ids.log au rapport.".into(),
             story: "Rosa: « Le dossier d'incident prend forme: rapport.txt contient déjà la liste des échecs d'authentification. Mais une preuve ne suffit pas: l'IDS a lui aussi consigné l'attaque, et ces alertes doivent rejoindre le même dossier. »\n\n« Je veux que les alertes du système de détection soient ajoutées à la fin de rapport.txt, pour que le dossier raconte toute l'histoire: les tentatives, puis les détections. »\n\n« Attention: rapport.txt existe déjà et contient des preuves précieuses. Si tu l'écrases en réenregistrant dessus, tu perds les échecs. Il faut ajouter, pas remplacer. »\n\n« Il existe deux manières d'écrire dans un fichier: l'une remplace tout le contenu, l'autre ajoute à la suite. C'est la seconde qu'il te faut. »\n\n« Ajoute donc les alertes du système de détection à la fin de rapport.txt, netrunner, sans toucher à ce qu'il contient déjà. »\n\nRosa relit le dossier:\n« Les alertes sont ajoutées à la fin de rapport.txt, netrunner, et les échecs sont toujours là. Le dossier est complet. »".into(),
             goal: "Ajoutez les alertes 'ALERT' de /logs/ids.log à la fin de rapport.txt, sans effacer son contenu.".into(),
             bloom_level: "Appliquer".into(),
@@ -45,7 +42,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "10.4".into(), chapter: 10, chapter_title: "Analyse avancée des logs".into(), act: 3,
             title: "Bannissements fail2ban".into(),
-            description: "Quelles IP ont été bannies?".into(),
             story: "Karl: « Le pare-feu a repoussé les paquets, mais il y a plus radical: notre gardien automatique surveille les tentatives répétées et bannit les adresses qui insistent. Quand une machine est bannie, elle ne peut plus nous contacter du tout. »\n\n« Le gardien consigne ses décisions dans son propre journal. Je veux voir les bannissements: les adresses qu'il a exclues, et pour quel service. »\n\n« Ce journal contient aussi d'autres nouvelles, comme les levées de bannissement lorsqu'une adresse se rachète après un délai. Je ne veux que les décisions de bannissement, marquées d'un mot précis dans chaque entrée. »\n\n« Tu connais la démarche: trier un journal pour n'en garder que les lignes qui portent la marque qu'on cherche. »\n\n« Montre-moi les bannissements décidés par notre gardien, netrunner. Nous saurons quelles machines il a exclues du réseau. »\n\nKarl parcourt la sortie:\n« Les bannissements sont listés, netrunner: les machines hostiles ont été exclues du réseau après leurs tentatives. Le gardien tient ses promesses. »".into(),
             goal: "Montrez à Karl les bannissements: les lignes de /logs/fail2ban.log qui contiennent le mot 'BAN'.".into(),
             bloom_level: "Analyser".into(),
@@ -58,7 +54,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "10.5".into(), chapter: 10, chapter_title: "Analyse avancée des logs".into(), act: 3,
             title: "Journal d'un service".into(),
-            description: "Les 10 dernières lignes du journal de ssh.".into(),
             story: "Karl: « Les bannissements confirment la menace, mais je veux maintenant la version du service lui-même: le service SSH tient son propre journal, distinct des fichiers que nous avons lus jusqu'ici. »\n\n« Chaque service du NOC consigne ses événements dans le journal système: connexions acceptées, refusées, sessions ouvertes ou fermées. C'est la parole du service sur ce qui lui est arrivé. »\n\n« Je veux lire les dernières nouvelles du service SSH: ses dix dernières entrées, pas davantage. Les dix dernières lignes suffisent à voir si le service fonctionne normalement ou s'il témoigne d'un problème. »\n\n« L'outil qui lit ce journal sait se limiter à un service précis, et sait ne montrer que le nombre de lignes demandé à la fin. Deux réglages, un seul outil. »\n\n« Consulte donc le journal du service SSH et montre-moi ses dix dernières entrées. Nous verrons ce que le service lui-même a à dire. »\n\nKarl lit le journal:\n« Les dix dernières entrées du service SSH sont claires, netrunner. Le service est sain: les connexions sont légitimes. »".into(),
             goal: "Consultez dans le journal système les messages de l'unité SSH, en vous limitant aux 10 dernières lignes.".into(),
             bloom_level: "Analyser".into(),

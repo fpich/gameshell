@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "18.1".into(), chapter: 18, chapter_title: "Durcissement".into(), act: 5,
             title: "fail2ban".into(),
-            description: "Bannissez automatiquement!".into(),
             story: "Draz M'kal vous fait signe d'approcher de la console de sécurité.
 
 « Les pirates ont frappé toute la nuit, Capitaine : des dizaines de
@@ -41,7 +40,6 @@ services attendus.
         Mission {
             id: "18.2".into(), chapter: 18, chapter_title: "Durcissement".into(), act: 5,
             title: "Durcir SSH".into(),
-            description: "Interdisez root et MDP!".into(),
             story: "Draz M'kal vous reçoit dans la salle de sécurité, une copie de config à la main.
 
 « Nos pare-feu repoussent les attaques, Capitaine, mais le service d'accès à
@@ -78,7 +76,6 @@ passe sont désactivés.
         Mission {
             id: "18.3".into(), chapter: 18, chapter_title: "Durcissement".into(), act: 5,
             title: "iptables".into(),
-            description: "Limitez SSH a 3 conn/min.".into(),
             story: "Draz M'kal vous attend devant la baie réseau, un câble à la main.
 
 « Les pirates entrent par les connexions, Capitaine. UFW filtre déjà les
@@ -113,7 +110,6 @@ chiffres.
         Mission {
             id: "18.4".into(), chapter: 18, chapter_title: "Durcissement".into(), act: 5,
             title: "Audit".into(),
-            description: "Surveillez passwd et shadow.".into(),
             story: "Draz M'kal ferme la porte de la sécurité avant de parler.
 
 « Un pirate entré une fois essaiera de rester, Capitaine. S'il parvenait à
@@ -148,7 +144,6 @@ La surveillance est posée : chaque écriture ou changement d'attribut sur
         Mission {
             id: "18.5".into(), chapter: 18, chapter_title: "Durcissement".into(), act: 5,
             title: "Chroot".into(),
-            description: "Isolez un processus!".into(),
             story: "Draz M'kal vous conduit jusqu'à une soute condamnée, au bout du couloir.
 
 « Nous avons capturé un processus pirate, Capitaine. Il rôdait dans la

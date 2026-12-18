@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "10.1".into(), chapter: 10, chapter_title: "Reseau du domaine".into(), act: 3,
             title: "Coordonnées du château".into(),
-            description: "Configuration réseau complète de Shiro.".into(),
             story: "Hanzō vous attend au quartier des renseignements, le visage fermé: « Seigneur, le château échange des messages avec d'autres machines par un réseau invisible. Pour savoir qui est connecté et comment, il me faut les coordonnées complètes du château: toutes les interfaces réseau et toutes les adresses qui y sont rattachées. »
 
 Il déroule un parchemin vierge: « Le conseil veut un état précis avant la nuit. Montrez-moi rien que la configuration réseau de Shiro, dans son intégralité. »
@@ -27,7 +26,6 @@ Hanzō pose son pinceau. Il attend votre rapport: quelles interfaces le château
         Mission {
             id: "10.2".into(), chapter: 10, chapter_title: "Reseau du domaine".into(), act: 3,
             title: "Routes du domaine".into(),
-            description: "Par où passe le trafic vers le clan Hattori?".into(),
             story: "Hanzō revient vers vous, un message du clan Hattori à la main: « Seigneur, nos alliés nous ont écrit. Le rouleau a voyagé à travers plusieurs machines avant d'arriver. Pour comprendre par où passent nos messages, je dois voir la table de routage du château. »
 
 Il trace une carte sommaire: « Il y a le domaine local, et au-delà la passerelle qui mène vers les autres clans. Montrez-moi comment Shiro choisit ses routes: vers quoi part le trafic, et par quelle voie. »
@@ -48,7 +46,6 @@ Hanzō aligne ses pinceaux. Il veut voir, d'un coup d'œil, toutes les routes qu
         Mission {
             id: "10.3".into(), chapter: 10, chapter_title: "Reseau du domaine".into(), act: 3,
             title: "Ports ouverts".into(),
-            description: "Quels ports du château sont en écoute?".into(),
             story: "Le capitaine des gardes entre dans la salle du conseil, les sourcils froncés: « Seigneur, le château a des portes que personne n'a ordonné d'ouvrir: des services qui écoutent en permanence, prêts à recevoir des visiteurs. »
 
 Il pose la pointe de sa lance au sol: « Avant de verrouiller quoi que ce soit, il faut savoir lesquelles sont ouvertes. Dressez-moi la liste des services du château qui écoutent, avec un affichage numérique pour que je puisse compter, et le nom de la sentinelle qui monte la garde sur chacun. »
@@ -69,7 +66,6 @@ Le capitaine attend, sa lance prête. Il faut lui montrer les portes ouvertes du
         Mission {
             id: "10.4".into(), chapter: 10, chapter_title: "Reseau du domaine".into(), act: 3,
             title: "L'IP espion répond-il?".into(),
-            description: "Pingez l'IP 10.0.0.66.".into(),
             story: "Hanzō surgit dans vos quartiers, un parchemin déchiré à la main: « Seigneur! Les scribes ont relevé des messages venant de l'adresse 10.0.0.66, et cette machine n'est jamais annoncée dans aucun registre du domaine. »
 
 Il le déplie devant vous: « C'est une adresse étrangère, peut-être une machine espionne postée près de nos remparts électroniques. Avant de lancer quoi que ce soit contre elle, il faut savoir si elle est vivante, si elle écoute, si elle répond. »
@@ -90,7 +86,6 @@ Hanzō vous tend un rouleau: « Interrogez-la, mais avec mesure: envoyez-lui qua
         Mission {
             id: "10.5".into(), chapter: 10, chapter_title: "Reseau du domaine".into(), act: 3,
             title: "Offrandes de la pagode".into(),
-            description: "Lisez le fichier de la pagode.".into(),
             story: "Le moine Tetsuo vous accueille au seuil de la pagode, les mains jointes: « Seigneur, le conseil prépare le rapport de la journée, et la pagode doit y figurer. Les offrandes déposées ce matin sur l'autel sont consignées dans le fichier /pagode/autel/offrandes.txt. »
 
 Il incline la tête: « Pendant que la lune monte, je voudrais que vous lisiez ce qui y est écrit, pour que personne ne prétende que la pagode a été oubliée dans le rapport. »

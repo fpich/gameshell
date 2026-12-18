@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "16.1".into(), chapter: 16, chapter_title: "Gestion de l'equipage".into(), act: 4,
             title: "Vos equipes".into(),
-            description: "Vex Korshun veut savoir à quelles équipes appartient le capitaine.".into(),
             story: "Vex Korshun, l'officier de sécurité, contrôle les accès du pont :
 « Capitaine, avant d'ouvrir les coursives au nouvel arrivant, je dois
 vérifier à quelles équipes de bord votre badge est rattaché. »
@@ -31,7 +30,6 @@ quelles équipes vous appartenez, c'est connaître votre place à bord. »".into
         Mission {
             id: "16.2".into(), chapter: 16, chapter_title: "Gestion de l'equipage".into(), act: 4,
             title: "Fiche du matelot".into(),
-            description: "Vérifiez le badge complet du nouveau matelot.".into(),
             story: "Vex Korshun consulte la liste des nouveaux arrivants :
 « Capitaine, le compte du matelot a été créé. Avant de lui confier un
 badge d'accès, vérifions sa fiche complète : son numéro d'identification
@@ -57,7 +55,6 @@ s'y trouvent, prêts à être contrôlés par l'officier.
         Mission {
             id: "16.3".into(), chapter: 16, chapter_title: "Gestion de l'equipage".into(), act: 4,
             title: "Ajouter le matelot a l'equipe".into(),
-            description: "Le matelot rejoint l'équipe 'equipage' du vaisseau.".into(),
             story: "Vex Korshun vous montre un plan des coursives communes :
 « Capitaine, le matelot est inscrit à bord, mais il n'appartient encore
 à aucune équipe. Sans équipe, il n'aura pas accès aux coursives et au
@@ -83,7 +80,6 @@ ressources de son équipe. »".into(),
         Mission {
             id: "16.4".into(), chapter: 16, chapter_title: "Gestion de l'equipage".into(), act: 4,
             title: "Prendre le fauteuil du matelot".into(),
-            description: "Vérifiez que le compte matelot fonctionne en prenant sa session.".into(),
             story: "Vex Korshun revient vers vous, un badge de test à la main :
 « Capitaine, le compte du matelot est en ordre sur le papier. Il reste à
 prouver qu'il fonctionne vraiment : qu'une session peut s'ouvrir avec
@@ -109,7 +105,6 @@ vérifier que tout est en ordre. »".into(),
         Mission {
             id: "16.5".into(), chapter: 16, chapter_title: "Gestion de l'equipage".into(), act: 4,
             title: "Vos pouvoirs de capitaine".into(),
-            description: "Quelles commandes sudo le capitaine peut-il lancer?".into(),
             story: "Vex Korshun ferme la porte du poste de sécurité derrière lui :
 « Capitaine, nous faisons l'audit des pouvoirs à bord. Votre badge de
 capitaine donne accès à la clé maîtresse (sudo) : je dois savoir

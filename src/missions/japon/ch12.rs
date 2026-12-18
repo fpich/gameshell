@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "12.1".into(), chapter: 12, chapter_title: "Archives du domaine".into(), act: 3,
             title: "Archiver les registres".into(),
-            description: "Archive compressée des logs vers les archives.".into(),
             story: "Dame Kaguya: « Seigneur, le convoi vers la capitale part
 avant l'aube. Avant de sceller les caisses, mettez tous
 les logs des scribes en sûreté dans une seule caisse
@@ -40,7 +39,6 @@ avec le premier convoi.
         Mission {
             id: "12.2".into(), chapter: 12, chapter_title: "Archives du domaine".into(), act: 3,
             title: "Vérifier l'archive".into(),
-            description: "Contenu de l'archive sans l'extraire.".into(),
             story: "Dame Kaguya: « La caisse part au lever du soleil. Avant
 qu'elle ne quitte le château, montrez-moi ce qu'elle
 contient, en détail, sans l'ouvrir. »
@@ -72,7 +70,6 @@ par fichier. Les pages sont toutes là.
         Mission {
             id: "12.3".into(), chapter: 12, chapter_title: "Archives du domaine".into(), act: 3,
             title: "Extraire l'archive".into(),
-            description: "Extrayez l'archive dans /tmp.".into(),
             story: "Le scribe en chef: « Seigneur, la caisse est arrivée
 saine et sauve sur les étagères. Dame Kaguya veut
 contrôler les pages une à une avant de clore l'inventaire
@@ -106,7 +103,6 @@ doit manquer d'ici la fin de la corvée de nuit.
         Mission {
             id: "12.4".into(), chapter: 12, chapter_title: "Archives du domaine".into(), act: 3,
             title: "Archiver en ZIP".into(),
-            description: "Le clan Hattori préfère le ZIP.".into(),
             story: "Genji le marchand: « Seigneur, le clan Hattori de la
 capitale utilise des colis au format ZIP pour ses
 registres. Ils ont demandé celui des impôts de la salle
@@ -141,7 +137,6 @@ confiance dans notre parole.
         Mission {
             id: "12.5".into(), chapter: 12, chapter_title: "Archives du domaine".into(), act: 3,
             title: "Lire le ZIP".into(),
-            description: "Contenu de registres.zip.".into(),
             story: "Genji se présente à l'aube, le sac de cuir à l'épaule:
 « Seigneur, je n'embarque pas un colis dont je ne
 connais pas le contenu. Montrez-moi la liste des

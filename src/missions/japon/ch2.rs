@@ -9,7 +9,6 @@ pub fn missions() -> Vec<Mission> {
             chapter_title: "Organisation des quartiers".into(),
             act: 1,
             title: "Nouveau sceau".into(),
-            description: "Créez un fichier vierge pour un nouveau sceau.".into(),
             story: "Dame Kaguya entre dans vos quartiers, un rouleau d'ordres à la
 main:
 « Seigneur, les consignes de ce soir doivent être consignées par
@@ -62,7 +61,6 @@ commence. Chaque ordre sera consigné. »"
             chapter_title: "Organisation des quartiers".into(),
             act: 1,
             title: "Classer les archives".into(),
-            description: "Créez l'arborescence archives/2024/lettres.".into(),
             story: "Dame Kaguya déroule un plan sur votre bureau:
 « Seigneur, les archives du domaine suivent un classement
 strict: d'abord l'année, puis le type de document. Aujourd'hui
@@ -114,7 +112,6 @@ strict, c'est un domaine bien tenu. »"
             chapter_title: "Organisation des quartiers".into(),
             act: 1,
             title: "Copier la lettre aux archives".into(),
-            description: "Gardez une copie de la lettre Hattori dans les archives.".into(),
             story: "Dame Kaguya vous croise dans le couloir des archives:
 « Seigneur, la lettre du clan Hattori est trop précieuse pour
 rester dans le seul dossier des lettres entrantes. Les archives
@@ -168,7 +165,6 @@ Seigneur. Rien ne se perdra. »"
             chapter_title: "Organisation des quartiers".into(),
             act: 1,
             title: "Renommer un document".into(),
-            description: "Renommez sceau_du_soir.txt en ordre_du_soir.txt.".into(),
             story: "Dame Kaguya revient vers vous, un sceau à la main:
 « Seigneur, réflexion faite, le fichier sceau_du_soir.txt porte
 un nom trompeur. Il consigne des ordres, pas un sceau. »
@@ -222,7 +218,6 @@ sont bien tenus. »"
             chapter_title: "Organisation des quartiers".into(),
             act: 1,
             title: "Faire le ménage".into(),
-            description: "Supprimez les brouillons inutiles.".into(),
             story: "Dame Kaguya contemple vos quartiers d'un œil sévère:
 « Seigneur, ces brouillons qui traînent sur votre bureau
 prêtent à confusion. Un serviteur pourrait les prendre pour des

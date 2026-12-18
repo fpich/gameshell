@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "13.1".into(), chapter: 13, chapter_title: "Recrutement".into(), act: 4,
             title: "Recruter un samouraï".into(),
-            description: "Créez le compte du nouveau samouraï 'samourai2'.".into(),
             story: "Le seigneur Hattori: « Seigneur, un samouraï renfort arrive
 du clan allié: samourai2. Donnez-lui un compte qui existe
 vraiment, avec ses propres quartiers, pour qu'il ne dorme
@@ -40,7 +39,6 @@ partir accueillir le renfort à la porte.
         Mission {
             id: "13.2".into(), chapter: 13, chapter_title: "Recrutement".into(), act: 4,
             title: "Créer une garnison".into(),
-            description: "Créez le groupe 'garnison'.".into(),
             story: "Le capitaine des gardes: « Seigneur, les recrues du
 clan allié arrivent par petits groupes. Rassemblez-les
 sous un même drapeau: créez le groupe garnison, pour
@@ -73,7 +71,6 @@ d'un seul regard dans les registres du château.
         Mission {
             id: "13.3".into(), chapter: 13, chapter_title: "Recrutement".into(), act: 4,
             title: "Affecter le samouraï".into(),
-            description: "Ajoutez samourai2 au groupe garnison.".into(),
             story: "Le capitaine des gardes: « Seigneur, samourai2 doit
 rejoindre la garnison. Ajoutez-le au groupe garnison
 sans lui retirer ses autres affectations: il reste du
@@ -106,7 +103,6 @@ ne s'efface pas quand il prête serment ailleurs.
         Mission {
             id: "13.4".into(), chapter: 13, chapter_title: "Recrutement".into(), act: 4,
             title: "Vos groupes".into(),
-            description: "À quels groupes appartenez-vous?".into(),
             story: "Dame Kaguya: « Seigneur, le donjon est verrouillé selon
 les groupes d'accès. Avant de vous en remettre les
 clés, montrez-moi la liste des groupes auxquels votre
@@ -138,7 +134,6 @@ sceau: les clés du donjon suivront.
         Mission {
             id: "13.5".into(), chapter: 13, chapter_title: "Recrutement".into(), act: 4,
             title: "Fiche du samouraï".into(),
-            description: "Identité complète de samourai2.".into(),
             story: "Le capitaine des gardes: « Seigneur, je dois inscrire
 samourai2 au registre des tours de garde, et il me
 faut sa fiche complète: son numéro d'identité, son

@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "14.1".into(), chapter: 14, chapter_title: "Comptes et acces".into(), act: 4,
             title: "Mot de passe du samouraï".into(),
-            description: "Changez le mot de passe de samourai2.".into(),
             story: "Le capitaine des gardes: « Seigneur, le compte de samourai2
 n'a encore aucun mot de passe. N'importe qui peut se faire
 passer pour lui devant mes portes. Donnez-lui un mot de
@@ -46,7 +45,6 @@ et le compte restera ouvert à tous les vents.
         Mission {
             id: "14.2".into(), chapter: 14, chapter_title: "Comptes et acces".into(), act: 4,
             title: "Session du samouraï".into(),
-            description: "Testez le compte samourai2.".into(),
             story: "Le capitaine des gardes: « Seigneur, le compte est protégé,
 dites-vous. Prouvez-le: entrez dans la session de samourai2
 comme s'il allait s'y asseoir, puis montrez-moi le nom sous
@@ -84,7 +82,6 @@ celle que le domaine connaît déjà.
         Mission {
             id: "14.3".into(), chapter: 14, chapter_title: "Comptes et acces".into(), act: 4,
             title: "Vos pouvoirs".into(),
-            description: "Quelles commandes sudo pouvez-vous lancer?".into(),
             story: "Dame Kaguya: « Seigneur, l'audit du domaine commence par
 vos propres pouvoirs. Montrez-moi la liste des commandes
 que le château vous autorise à lancer en administrateur,
@@ -122,7 +119,6 @@ change rien: il se contente de répondre.
         Mission {
             id: "14.4".into(), chapter: 14, chapter_title: "Comptes et acces".into(), act: 4,
             title: "Clé maître".into(),
-            description: "Prouvez que sudo vous reconnaît comme seigneur.".into(),
             story: "Le capitaine des gardes: « Seigneur, on murmure au château
 que vos clés d'administration seraient brisées. Prouvez-moi
 le contraire: prenez vos pleins pouvoirs et faites dire au
@@ -161,7 +157,6 @@ nette qu'elle portera la marque des pleins pouvoirs.
         Mission {
             id: "14.5".into(), chapter: 14, chapter_title: "Comptes et acces".into(), act: 4,
             title: "Transférer un registre".into(),
-            description: "Le registre des impôts appartient au seigneur.".into(),
             story: "Dame Kaguya: « Seigneur, pour l'audit de la cour, le registre
 des impôts doit porter votre nom: transférez-lui la propriété de
 /salle-du-trone/registres/registre_impots.txt. »

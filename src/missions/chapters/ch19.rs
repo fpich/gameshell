@@ -9,7 +9,6 @@ pub fn missions() -> Vec<Mission> {
             chapter_title: "Durcissement SSH".into(),
             act: 5,
             title: "Lire la config SSH".into(),
-            description: "Vex Korshun audite la configuration SSH de la station.".into(),
             story: "Zyra-7, l'IA de bord, s'illumine dans la passerelle. « Capitaine, le
 durcissement de la liaison sécurisée est en cours. Avant d'aller plus loin,
 j'ai besoin que vous me montriez l'état actuel de la configuration :
@@ -50,7 +49,6 @@ enregistré : nous savons maintenant ce qui doit être fermé. »"
             chapter_title: "Durcissement SSH".into(),
             act: 5,
             title: "Limiter les tentatives".into(),
-            description: "Ramenez MaxAuthTries à 3 dans la config SSH.".into(),
             story: "Draz M'kal, de la sécurité, pointe l'écran de la console. « Capitaine, regardez
 la configuration que vous venez de lire : le nombre de tentatives autorisées
 par connexion est encore réglé sur 6. Un pirate peut essayer six mots de passe
@@ -96,7 +94,6 @@ seront trois fois plus courtes.
             chapter_title: "Durcissement SSH".into(),
             act: 5,
             title: "État du service SSH".into(),
-            description: "Le service SSH tourne-t-il encore sur la station?".into(),
             story: "Tael Rhen, depuis la salle des machines, vous appelle sur l'intercom. « Le
 fichier est modifié, Capitaine. Avant de redémarrer quoi que ce soit, vérifions
 que le service de la liaison sécurisée tourne encore. »
@@ -135,7 +132,6 @@ suite en toute sécurité. »"
             chapter_title: "Durcissement SSH".into(),
             act: 5,
             title: "Appliquer la config SSH".into(),
-            description: "Appliquez la nouvelle configuration en redémarrant SSH.".into(),
             story: "Tael Rhen revient sur l'intercom, la voix pressée. « Le durcissement est en
 place : la ligne d'interdiction est dans le fichier, et le service tourne
 toujours. Il ne reste qu'une étape : redémarrer la liaison sécurisée pour
@@ -182,7 +178,6 @@ réglages durcis.
             chapter_title: "Durcissement SSH".into(),
             act: 5,
             title: "Logs du service SSH".into(),
-            description: "Consultez les 10 dernières lignes du journal du service SSH.".into(),
             story: "Draz M'kal vous fait signe près de la console de sécurité. « Le service a
 redémarré, Capitaine. Maintenant, vérifions que tout s'est bien passé — le
 journal du service raconte ce qui se passe à l'intérieur. »

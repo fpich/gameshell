@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "15.1".into(), chapter: 15, chapter_title: "Archives et sauvegardes".into(), act: 4,
             title: "Archiver les rapports".into(),
-            description: "Tael Rhen veut une archive compressée des rapports dans les soutes.".into(),
             story: "Tael Rhen vous rejoint sur le pont, un casier de transport à la main :
 « Capitaine, l'Andromède veut une copie de nos rapports avant la prochaine
 relève. Ne partons pas avec seulement les originaux dans la cabine. »
@@ -34,7 +33,6 @@ originaux se perdent, la copie nous sauve. »".into(),
         Mission {
             id: "15.2".into(), chapter: 15, chapter_title: "Archives et sauvegardes".into(), act: 4,
             title: "Vérifier le contenu de l'archive".into(),
-            description: "Qu'y a-t-il dans backup_rapports.tar.gz?".into(),
             story: "Tael Rhen examine la caisse qui vient d'arriver dans les soutes :
 « Capitaine, avant d'envoyer cette archive à l'Andromède, vérifions ce
 qu'elle contient réellement. Une caisse envoyée à vide, ce serait une
@@ -61,7 +59,6 @@ note Tael Rhen. « Un coup d'œil suffit. »".into(),
         Mission {
             id: "15.3".into(), chapter: 15, chapter_title: "Archives et sauvegardes".into(), act: 4,
             title: "Extraire l'archive".into(),
-            description: "Extrayez l'archive dans le compartiment temporaire /tmp.".into(),
             story: "Tael Rhen déplie un plan du compartiment temporaire sur la table :
 « Capitaine, la caisse backup_rapports.tar.gz est dans les soutes, mais
 nous allons devoir examiner ses fichiers de près. N'ouvrez pas la caisse
@@ -89,7 +86,6 @@ Tael Rhen. « On ne touche pas aux originaux. »".into(),
         Mission {
             id: "15.4".into(), chapter: 15, chapter_title: "Archives et sauvegardes".into(), act: 4,
             title: "Lire une archive ZIP".into(),
-            description: "L'Andromède préfère le ZIP: listez rapports.zip.".into(),
             story: "Nira Okoro, la responsable des communications, vous appelle depuis la
 salle des messages, un écran à la main :
 « Capitaine, l'Andromède préfère recevoir nos échanges au format ZIP.
@@ -115,7 +111,6 @@ commun des vaisseaux. »".into(),
         Mission {
             id: "15.5".into(), chapter: 15, chapter_title: "Archives et sauvegardes".into(), act: 4,
             title: "État des réservoirs".into(),
-            description: "Tael Rhen veut la jauge des réservoirs de données du vaisseau.".into(),
             story: "Tael Rhen vous rejoint à la passerelle, un bloc-notes à la main :
 « Capitaine, avant de charger de nouvelles données, il faut savoir où
 nous en sommes. Chaque compartiment de stockage a sa jauge : total,

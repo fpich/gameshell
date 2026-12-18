@@ -180,9 +180,10 @@ mod conformity_tests {
                 m.id,
                 m.bloom_level
             );
-            // Règle C3: 20+ lignes de contexte AFFICHÉES
+            // Règle C3: 20+ lignes de contexte AFFICHÉES (story + goal, les deux textes
+            // réellement montrés au joueur — l'ancien champ `description` n'était pas affiché)
             let disp = m.story.lines().map(wrap60).sum::<usize>()
-                + m.description.lines().map(wrap60).sum::<usize>();
+                + m.goal.lines().map(wrap60).sum::<usize>();
             chk!(
                 disp >= 20,
                 "{} {}: contexte trop court ({} lignes affichées, règle C3: 20+)",
@@ -190,7 +191,7 @@ mod conformity_tests {
                 m.id,
                 disp
             );
-            let all_text = format!("{} {} {} {}", m.title, m.description, m.story, m.goal);
+            let all_text = format!("{} {} {}", m.title, m.story, m.goal);
             for bad in PNJ_BLACKLIST {
                 chk!(
                     !all_text.split_whitespace().any(|w| w
@@ -523,9 +524,8 @@ mod conformity_tests {
         const MOJIBAKE_MARKERS: &[&str] = &["Ã", "Â", "â€", "Ã§", "Ã©", "ï¿½"];
         for (camp, ms) in all_campaigns() {
             for m in &ms {
-                let fields: [(&str, &String); 4] = [
+                let fields: [(&str, &String); 3] = [
                     ("story", &m.story),
-                    ("description", &m.description),
                     ("goal", &m.goal),
                     ("title", &m.title),
                 ];

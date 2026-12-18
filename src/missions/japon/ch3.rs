@@ -9,7 +9,6 @@ pub fn missions() -> Vec<Mission> {
             chapter_title: "Exploration du domaine".into(),
             act: 1,
             title: "Fichiers cachés des quartiers".into(),
-            description: "Le sceau secret est un fichier caché.".into(),
             story: "Le moine Tetsuo vous croise dans le couloir des scribes, l'air
 préoccupé: « Seigneur, le sceau secret du domaine est conservé dans
 vos quartiers. Son nom commence par un point: une liste ordinaire
@@ -62,7 +61,6 @@ Seigneur. Le domaine vous est transparent. »"
             chapter_title: "Exploration du domaine".into(),
             act: 1,
             title: "Trouver un registre".into(),
-            description: "Trouvez registre_riz.txt dans tout le château.".into(),
             story: "Dame Kaguya feuillette fébrilement son pupitre: « Seigneur, le
 registre du riz a disparu! Le fichier registre_riz.txt était là ce
 matin, et maintenant plus rien. Sans lui, impossible de dire ce
@@ -116,7 +114,6 @@ Seigneur. Grâce à vous, le domaine ne perd plus rien. »"
             chapter_title: "Exploration du domaine".into(),
             act: 1,
             title: "Poids des greniers".into(),
-            description: "Quelle taille occupent les greniers?".into(),
             story: "Le marchand Genji vous reçoit devant les greniers, tablettes à la
 main: « Seigneur, les cours du riz montent et le clan du sud veut
 acheter notre récolte. »
@@ -171,7 +168,6 @@ Nous pourrons négocier le riz en connaissance de cause. »"
             chapter_title: "Exploration du domaine".into(),
             act: 1,
             title: "Monter au donjon".into(),
-            description: "Rejoignez le donjon pour le conseil de guerre.".into(),
             story: "Un garde essoufflé surgit dans vos quartiers: « Seigneur Hattori
 convoque immédiatement les chefs au conseil de guerre! Les espions
 du clan rival ont été vus près du portail est. »
@@ -216,7 +212,6 @@ nous sommes prêts. »"
             chapter_title: "Exploration du domaine".into(),
             act: 1,
             title: "Ordre du soir".into(),
-            description: "Écrivez l'ordre du soir dans un fichier.".into(),
             story: "Dame Kaguya arrive dans vos quartiers, un rouleau à la main: «
 Seigneur, avant la nuit, chaque service doit recevoir ses ordres.
 Le portail doit être fermé à la nuit tombée: c'est la consigne que

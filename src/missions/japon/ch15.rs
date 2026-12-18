@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "15.1".into(), chapter: 15, chapter_title: "Le coffre-fort du donjon".into(), act: 4,
             title: "Verrouiller le coffre".into(),
-            description: "Le coffre-fort ne doit être lisible que par vous: 700.".into(),
             story: "Le capitaine des gardes: « Seigneur, les sceaux du domaine
 dorment dans le coffre-fort du donjon, dans le dossier
 /donjon/coffre-fort. Tant que ce dossier reste ouvert à
@@ -39,7 +38,6 @@ leur place pour la cérémonie.".into(),
         Mission {
             id: "15.2".into(), chapter: 15, chapter_title: "Le coffre-fort du donjon".into(), act: 4,
             title: "Lire les sceaux".into(),
-            description: "Lisez le fichier des sceaux du coffre-fort.".into(),
             story: "Seigneur Hattori: « Maintenant que le coffre est fermé,
 ouvrez-le pour moi: je veux entendre la liste des sceaux
 du domaine, celle qui dort dans
@@ -71,7 +69,6 @@ alors quels serments engager devant les envoyés.".into(),
         Mission {
             id: "15.3".into(), chapter: 15, chapter_title: "Le coffre-fort du donjon".into(), act: 4,
             title: "Code du coffre aux archives".into(),
-            description: "Le code du coffre est aussi aux archives.".into(),
             story: "Dame Kaguya: « Seigneur, le code du coffre-fort n'est pas
 gravé sur le bois: il est consigné dans les archives
 secrètes, dans /archives/secret/code_coffre.txt. Je dois
@@ -103,7 +100,6 @@ les envoyés du clan voisin.".into(),
         Mission {
             id: "15.4".into(), chapter: 15, chapter_title: "Le coffre-fort du donjon".into(), act: 4,
             title: "Note au registre des impôts".into(),
-            description: "Ajoutez une ligne au registre des impôts.".into(),
             story: "Dame Kaguya: « Seigneur, le village du haut n'a pas payé
 sa part de la récolte: dix koku de retard. Consignez le
 retard à la FIN du registre des impôts, dans
@@ -137,7 +133,6 @@ seront à nouveau exacts.".into(),
         Mission {
             id: "15.5".into(), chapter: 15, chapter_title: "Le coffre-fort du donjon".into(), act: 4,
             title: "Fiche du coffre".into(),
-            description: "Métadonnées du dossier coffre-fort.".into(),
             story: "Le capitaine des gardes: « Seigneur, avant de fermer le
 rapport de la nuit, il me faut la fiche complète du
 dossier /donjon/coffre-fort: sa taille, ses permissions,

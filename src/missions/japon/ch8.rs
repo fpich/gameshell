@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "8.1".into(), chapter: 8, chapter_title: "Navigation et disques".into(), act: 2,
             title: "Priorité basse".into(),
-            description: "La surveillance des greniers ne doit pas gêner la forge.".into(),
             story: "Le forgeron vous cherche dans la cour, le souffle court: « Seigneur, les températures du four montent et je ne peux pas m'arrêter: la lame du capitaine doit être trempée avant la tombée de la nuit. Mais il faut savoir ce que pèsent nos réserves. »
 
 Il plante son marteau dans le sol: « Comptez-moi ce que pèsent les greniers, à /greniers sur la racine du domaine, d'un seul coup, et en taille lisible. Le château doit savoir ce qui lui reste. »
@@ -29,7 +28,6 @@ Le pesage a tourné en douceur, sans gêner la forge: le château connaît ses r
         Mission {
             id: "8.2".into(), chapter: 8, chapter_title: "Navigation et disques".into(), act: 2,
             title: "Espace des réserves".into(),
-            description: "Quelle place reste sur les réserves?".into(),
             story: "Dame Kaguya vous fait venir dans la salle des cartes, un rouleau de riz sous le bras: « Seigneur, les pluies approchent. Avant qu'elles ne coupent les routes, je dois savoir si les réserves du château tiendront l'hiver. »
 
 Elle déroule une carte du domaine: « Encore une fois, tout se joue sur la place disponible. Dites-moi ce qui reste sur nos réserves, celles du château entier: la place globale, pas un dossier particulier. »
@@ -52,7 +50,6 @@ La place restante est désormais connue: le château peut préparer la saison fr
         Mission {
             id: "8.3".into(), chapter: 8, chapter_title: "Navigation et disques".into(), act: 2,
             title: "Taille par grenier".into(),
-            description: "Taille de chaque grenier.".into(),
             story: "Le marchand Genji vous attend au pied des greniers, balances et tablettes à la main: « Seigneur, le clan du sud veut acheter séparément chacune de nos réserves: le riz, le blé, le saké et le miso. »
 
 Il désigne les bâtiments: « J'ai besoin d'un poids pour CHACUN des greniers, pas un total. Une valeur par réserve, pour que chaque marchandise soit négociée pour elle-même. »
@@ -75,7 +72,6 @@ Chaque grenier a maintenant son poids inscrit dans les comptes du commerce, prê
         Mission {
             id: "8.4".into(), chapter: 8, chapter_title: "Navigation et disques".into(), act: 2,
             title: "Remonter d'un niveau".into(),
-            description: "Depuis /archives/lettres, revenez à la racine.".into(),
             story: "Dame Kaguya vous croise dans la cour, un registre à la main: « Seigneur, le registre des lettres du clan est rangé dans la salle des archives: /archives/lettres. Allez l'y chercher. »
 
 Elle poursuit: « Et une fois là-bas, revenez-moi au point de départ du domaine, à la racine, là d'où partent tous les chemins du château. Je vous y attends. »
@@ -98,7 +94,6 @@ La racine du château est retrouvée: les archives sont derrière vous, et tous 
         Mission {
             id: "8.5".into(), chapter: 8, chapter_title: "Navigation et disques".into(), act: 2,
             title: "Le home du seigneur".into(),
-            description: "Revenez dans vos quartiers avec ~.".into(),
             story: "La journée touche à sa fin et Dame Kaguya vous raccompagne dans la cour: « Seigneur, vous avez parcouru la moitié du domaine aujourd'hui: archives, greniers, salles des cartes. »
 
 Elle désigne les toits au-delà des remparts: « Vos quartiers personnels vous attendent, là-haut, avec vos rouleaux et votre repos. Rejoignez-les directement, sans retraverser toutes les salles. »

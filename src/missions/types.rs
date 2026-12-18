@@ -22,7 +22,6 @@ pub struct Mission {
     pub chapter_title: String,
     pub act: u32,
     pub title: String,
-    pub description: String,
     pub story: String,
     pub goal: String, // Objectif en langage naturel (affiché au joueur)
     pub bloom_level: String,

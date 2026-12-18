@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "16.1".into(), chapter: 16, chapter_title: "Inventaire complet".into(), act: 4,
             title: "Racine du château".into(),
-            description: "Listez la racine du château.".into(),
             story: "Dame Kaguya: « Seigneur, avant le conseil de guerre, je
 veux la liste complète des lieux du château: chaque
 quartier, chaque bâtiment, depuis la racine du domaine.
@@ -39,7 +38,6 @@ répartir les gardes en connaissance de cause.".into(),
         Mission {
             id: "16.2".into(), chapter: 16, chapter_title: "Inventaire complet".into(), act: 4,
             title: "Tous les fichiers cachés".into(),
-            description: "Liste détaillée de la racine, cachés compris.".into(),
             story: "Le moine Tetsuo: « Seigneur, l'inventaire ne sera
 complet que si rien ne reste dans l'ombre. Montrez-moi
 le contenu de la racine du château dans son entier:
@@ -72,7 +70,6 @@ conseil.".into(),
         Mission {
             id: "16.3".into(), chapter: 16, chapter_title: "Inventaire complet".into(), act: 4,
             title: "Tous les .txt".into(),
-            description: "Listez tous les fichiers .txt du château.".into(),
             story: "Dame Kaguya: « Seigneur, il me faut le compte exact de
 tous les documents du domaine dont le nom se termine
 par .txt. Certains reposent dans les archives, d'autres
@@ -104,7 +101,6 @@ en route.".into(),
         Mission {
             id: "16.4".into(), chapter: 16, chapter_title: "Inventaire complet".into(), act: 4,
             title: "État des remparts".into(),
-            description: "Lisez l'état des remparts.".into(),
             story: "Le capitaine des gardes: « Seigneur, une ronde a repéré
 des fissures sur le rempart est. Avant de mobiliser les
 équipes, je dois connaître l'état exact du mur: ce qui
@@ -136,7 +132,6 @@ la fissure ne s'élargisse pendant la nuit.".into(),
         Mission {
             id: "16.5".into(), chapter: 16, chapter_title: "Inventaire complet".into(), act: 4,
             title: "Stock de riz".into(),
-            description: "Lisez le registre du riz.".into(),
             story: "Le marchand Genji: « Seigneur, les greniers du château,
 voilà ce qui décide de l'hiver. Avant de conclure mes
 achats auprès des villages, je dois connaître le stock

@@ -6,7 +6,6 @@ pub fn missions() -> Vec<Mission> {
         Mission {
             id: "5.1".into(), chapter: 5, chapter_title: "Diagnostic reseau".into(), act: 2,
             title: "Carte réseau du NOC".into(),
-            description: "Configuration réseau complète de Nexus.".into(),
             story: "Rosa: « Netrunner, la nuit a été agitée: des connexions suspectes ont tenté de forcer le serveur SSH du NOC. Tant que nous n'aurons pas une carte exacte du réseau, nous ne saurons pas ce qui a été touché ni par où.
 
 Le NOC est le cœur de Neon-9: quatre baies de serveurs, une passerelle vers le FAI et des postes qui dialoguent sur le réseau local. Avant de relancer la surveillance, je veux l'état complet des interfaces de ce poste: le nom de chacune et l'adresse qu'elle porte.
@@ -25,7 +24,6 @@ Affichez le détail des interfaces du NOC avec leurs adresses IP, comme on lit l
         Mission {
             id: "5.2".into(), chapter: 5, chapter_title: "Diagnostic reseau".into(), act: 2,
             title: "Table de routage".into(),
-            description: "Par où passe le trafic vers le FAI?".into(),
             story: "Karl: « La carte des interfaces est bonne. Question suivante: quand un paquet doit quitter le NOC, à quelle machine est-il confié en premier?
 
 Tout le trafic du cluster vers l'extérieur passe par une passerelle unique. Si cette route par défaut est erronée, nos serveurs répondent à des machines qu'on ne contrôle pas, et le FAI ne reçoit plus rien de nous.
@@ -46,7 +44,6 @@ Quand nous saurons par où part le trafic, nous vérifierons que nos interfaces 
         Mission {
             id: "5.3".into(), chapter: 5, chapter_title: "Diagnostic reseau".into(), act: 2,
             title: "Liens réseau".into(),
-            description: "État des interfaces physiques.".into(),
             story: "Karl: « La passerelle 10.0.0.1, cohérent avec nos plans. Mais une adresse ne prouve rien: il faut savoir si les interfaces du NOC sont vraiment actives.
 
 La nuit dernière, le commutateur a signalé un lien instable. Si l'interface principale de ce poste était descendue, le cluster serait isolé sans que personne ne le remarque.
@@ -67,7 +64,6 @@ Si tout est UP, on s'intéressera aux machines vues sur le réseau local pendant
         Mission {
             id: "5.4".into(), chapter: 5, chapter_title: "Diagnostic reseau".into(), act: 2,
             title: "Voisins ARP".into(),
-            description: "Quelles machines sont sur le réseau local?".into(),
             story: "Rosa: « L'interface est active, parfait. Reste une question essentielle: quelles machines ont dialogué avec le NOC sur le réseau local pendant l'attaque?
 
 Un diagnostic ne s'arrête pas aux interfaces: il faut savoir qui est joignable en direct, sans passer par la passerelle. Le poste garde en mémoire les machines qui ont répondu récemment sur le segment local, avec leur adresse.
@@ -90,7 +86,6 @@ Avec cette liste, nous saurons qui était présent sur le LAN pendant la tentati
         Mission {
             id: "5.5".into(), chapter: 5, chapter_title: "Diagnostic reseau".into(), act: 2,
             title: "Test de liaison vers le FAI".into(),
-            description: "Le FAI (10.0.0.254) répond-il?".into(),
             story: "Rosa: « Toutes les briques du diagnostic sont en place. Il reste le lien le plus important: la liaison vers le FAI.
 
 Le fournisseur nous signale des paquets perdus dans la nuit. Son routeur est joignable sur notre réseau à l'adresse 10.0.0.254. Avant de le rappeler, je veux une preuve que ce lien répond, et qu'il répond de façon régulière.
