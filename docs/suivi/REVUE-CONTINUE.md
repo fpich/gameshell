@@ -78,6 +78,13 @@
   - chown sans file_owner : limitation de conception (nom joueur dynamique,
     pas de substitution $USER dans les checks) — pas corrigeable sans nouvelle fonctionnalité
 
+### Lot 6 — Playtests étendus ch1-10 (3 campagnes)
+- Script générateur de playtest depuis required_commands (corrigé : $USER expansé par le shell du jeu)
+- **C1 : 48/50** (2 missions ssh interactives non testables en pipe — le banc AUTO les couvre)
+- **C2 : 50/50**, **C3 : 50/50** — 0 échec
+- Scan exhaustif final : toutes les redirections de contenu (`>`, `>>` avec echo/grep/cat/tail)
+  ont maintenant un `config_contains` ✅
+
 ## Fausses alertes des sous-agents (vérifiées par le parent)
 
 | Mission | Alerte agent | Verdict parent |
