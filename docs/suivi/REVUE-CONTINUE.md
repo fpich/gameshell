@@ -176,3 +176,42 @@
   le goal guide. Acceptable per A4.
 - Codes phase 2 : tous découvrables dans les fichiers lus par le joueur
   (vérifié en passe 1, re-vérifié en passe 2).
+
+---
+
+## 🛠️ PASSE 3 — Améliorations structurelles (goal-82598a1f7382651c)
+
+Suite à la revue honnête, trois lots d'amélioration, chacun validé par
+105/105 cargo + 57/57 suite avant commit.
+
+### Lot A (a4b8399) — code mort supprimé
+- `bloom_question` : champ jamais lu (ni jeu ni tests) → retiré de types.rs
+  + 300 occurrences dans les 60 fichiers de missions.
+- `output_contains` : type de check défini mais utilisé par aucune mission →
+  bloc retiré du moteur (types inconnus toujours refusés per A17).
+
+### Lot B (9d198ee) — champ Mission.description supprimé
+- Jamais affiché au joueur (seuls story et goal le sont) → retiré de
+  types.rs + 300 occurrences. Les 25 Skill.description (affichées) préservées
+  (pattern de suppression strict sur l'indentation 12 vs 16 espaces après
+  détection d'une sur-suppression en cours de route, restaurée puis refaite).
+- Test C3 : compte désormais story+goal (textes réellement AFFICHÉS) au lieu
+  de story+description — plus fidèle à la règle « 20+ lignes AFFICHÉES ».
+- Tests C13/mojibake : description retirée des textes scannés.
+- C3 19.3 : story allongée d'une phrase (seule mission < 20 lignes avec le
+  nouveau comptage).
+
+### Lot C (5d3516d) — 4 checks permissifs resserrés (campagne 1)
+- C1 10.1 / 12.1 (`ip addr`) : + check `addr`
+- C1 10.5 / 12.4 (`ss -tlnp`) : + check `-tlnp`
+- C2/C3 avaient déjà ces doubles checks ; preuve statique dans parse.rs que
+  `ip route` ne matche pas `addr` (ni objet ni abréviation).
+
+### Dette technique restante (assuminée, documentée)
+- Checks `command_executed` sur base seule pour des options secondaires
+  (ex: `wc` vs `wc -l`, `du` vs `du -sh`) : choix de design règle A4 pour ne
+  pas frustrer ; les state checks attrapent les mauvais usages quand possible.
+- `chown` sans `file_owner` : nom de joueur dynamique, pas de substitution
+  $USER dans les checks — limitation de conception.
+- Style narratif « confirmation dans la story » : choix de style des 3
+  campagnes, pas un bug.
